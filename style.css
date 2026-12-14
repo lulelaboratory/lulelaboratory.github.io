@@ -1,23 +1,113 @@
 /* ==========================================================================
    lulelaboratory.github.io — editorial single column
 
-   1. Tokens (light / dark)      6. Recent
-   2. Base & utilities           7. Ruled cells (research areas, software)
-   3. Top bar                    8. Bibliography (publications, patents)
-   4. Hero                       9. Experience, education block, footer
-   5. Sections & area filter    10. Responsive, motion, print
+   1. Fonts & tokens (light / dark)   6. Recent
+   2. Base, links & utilities         7. Ruled cells (research areas, software)
+   3. Top bar                         8. Bibliography (publications, patents)
+   4. Hero                            9. Experience, education block, footer
+   5. Sections & area filter         10. Responsive, touch, motion,
+                                         forced colours, print
 
    Serif for content, sans for labels and dates, mono for identifiers.
-   One accent colour; everything else is ink on paper.
+   One accent colour (rust) for links and markers. Each research area also
+   owns one quiet hue, used only for small marks that sit next to its name.
    ========================================================================== */
 
-/* 1. Tokens ---------------------------------------------------------------- */
+/* 1. Fonts & tokens -------------------------------------------------------- */
+
+/* Metric-matched stand-ins for the two web fonts: a local face scaled to the
+   web font's average glyph width and given its ascent and descent, so lines
+   break in nearly the same places and text hardly moves when the web font
+   arrives. Georgia covers Windows, macOS and iOS; the Times-compatible faces
+   cover most Linux and ChromeOS systems; Arial and its metric twins stand in
+   for Inter. The Times and Arial figures were measured on this page's own
+   text; Georgia's are derived from its published metrics. The regular serif
+   stand-ins reach up to weight 550, so the name (h1) waits in a regular cut
+   rather than a bold one. */
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  font-weight: 400 550;
+  src: local("Georgia");
+  size-adjust: 100.7%;
+  ascent-override: 102.88%;
+  descent-override: 33.27%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  font-weight: 600 700;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 87.26%;
+  ascent-override: 118.73%;
+  descent-override: 38.39%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  font-style: italic;
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  size-adjust: 91.65%;
+  ascent-override: 113.04%;
+  descent-override: 36.55%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Fallback Times";
+  font-weight: 400 550;
+  src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 110.5%;
+  ascent-override: 93.76%;
+  descent-override: 30.32%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Fallback Times";
+  font-weight: 600 700;
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("Tinos Bold");
+  size-adjust: 104.6%;
+  ascent-override: 99.04%;
+  descent-override: 32.03%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Fallback Times";
+  font-style: italic;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("Tinos Italic");
+  size-adjust: 102.06%;
+  ascent-override: 101.51%;
+  descent-override: 32.82%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 106.7%;
+  ascent-override: 90.79%;
+  descent-override: 22.61%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  size-adjust: 101.8%;
+  ascent-override: 95.16%;
+  descent-override: 23.69%;
+  line-gap-override: 0%;
+}
 
 :root {
   color-scheme: light;
 
   --bg: #fbf9f5;
-  --bg-bar: rgba(251, 249, 245, 0.88);
+  --bg-bar: rgba(251, 249, 245, 0.94);
   --surface: #f3efe7;
   --tint: #f6e9e1;
   --ink: #1c1a17;
@@ -27,19 +117,31 @@
   --rule-strong: #c8c0b0;
   --accent: #9b391d;
   --accent-strong: #762810;
-  --underline: rgba(155, 57, 29, 0.38);
+  --underline: rgba(155, 57, 29, 0.7);
   --shadow: rgba(28, 26, 23, 0.14);
   --show-moon: block;
   --show-sun: none;
 
-  --serif: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* One hue per research area. Mid-tones on purpose: each keeps at least 3:1
+     against the page and against a pressed (inverted) filter chip. The blue
+     and the plum are far enough apart in hue to stay distinct for red-green
+     colour-blind readers; the name next to each mark does the rest. */
+  --area-semiconductor: #3d6d99;
+  --area-ai-science: #a0507a;
+  --area-geometry: #94700f;
+  --area-chemistry: #4c7a48;
+  --area: var(--rule-strong);
+
+  --serif: "Source Serif 4", "Source Serif 4 Fallback", "Source Serif 4 Fallback Times", "Noto Serif", Georgia, serif;
+  --sans: Inter, "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "JetBrains Mono", "Liberation Mono", monospace;
 
   --page: 54rem;
   --gutter: 1.5rem;
   --bar-h: 3.5rem;
   --meta-col: 9.5rem;
+  --measure: 40rem; /* shared by an entry's title, citation and summary */
+  --tap: 2.75rem;   /* smallest comfortable touch target (44px) */
 }
 
 /* Dark tokens are listed twice on purpose: once for the system preference
@@ -48,7 +150,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #151412;
-    --bg-bar: rgba(21, 20, 18, 0.88);
+    --bg-bar: rgba(21, 20, 18, 0.94);
     --surface: #1f1d1a;
     --tint: #2c1e18;
     --ink: #ece7dd;
@@ -58,17 +160,21 @@
     --rule-strong: #4d483f;
     --accent: #eba086;
     --accent-strong: #f5bca8;
-    --underline: rgba(235, 160, 134, 0.42);
+    --underline: rgba(235, 160, 134, 0.55);
     --shadow: rgba(0, 0, 0, 0.5);
     --show-moon: none;
     --show-sun: block;
+    --area-semiconductor: #5584b0;
+    --area-ai-science: #b9678f;
+    --area-geometry: #a47b20;
+    --area-chemistry: #5f8e58;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #151412;
-  --bg-bar: rgba(21, 20, 18, 0.88);
+  --bg-bar: rgba(21, 20, 18, 0.94);
   --surface: #1f1d1a;
   --tint: #2c1e18;
   --ink: #ece7dd;
@@ -78,13 +184,24 @@
   --rule-strong: #4d483f;
   --accent: #eba086;
   --accent-strong: #f5bca8;
-  --underline: rgba(235, 160, 134, 0.42);
+  --underline: rgba(235, 160, 134, 0.55);
   --shadow: rgba(0, 0, 0, 0.5);
   --show-moon: none;
   --show-sun: block;
+  --area-semiconductor: #5584b0;
+  --area-ai-science: #b9678f;
+  --area-geometry: #a47b20;
+  --area-chemistry: #5f8e58;
 }
 
-/* 2. Base & utilities ------------------------------------------------------ */
+/* Anything that carries data-area (research-area cell, entry, filter chip,
+   Recent row) gets that area's hue as --area. */
+[data-area="semiconductor"] { --area: var(--area-semiconductor); }
+[data-area="ai-science"] { --area: var(--area-ai-science); }
+[data-area="geometry"] { --area: var(--area-geometry); }
+[data-area="chemistry"] { --area: var(--area-chemistry); }
+
+/* 2. Base, links & utilities ----------------------------------------------- */
 
 *,
 *::before,
@@ -152,8 +269,14 @@ button {
   display: none !important;
 }
 
+/* Two link treatments, and only two.
+   Body links carry a name or sit inside a sentence (contact links, Recent,
+   patent numbers): ink-coloured text on an accent underline.
+   Utility links stand alone (DOIs, code, "Related", "Show all"): accent
+   colour, small sans or mono, underlined on hover.
+   The top bar's brand and section links are navigation, styled with the bar. */
 a {
-  color: var(--accent);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
@@ -162,8 +285,36 @@ a {
 }
 
 a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.links a,
+.related a,
+.link-button {
+  color: var(--accent);
+  text-decoration-color: transparent;
+}
+
+.links a:hover,
+.related a:hover,
+.link-button:hover {
   color: var(--accent-strong);
   text-decoration-color: currentColor;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 :focus-visible {
@@ -176,9 +327,13 @@ main:focus {
   outline: none;
 }
 
-/* External links: a small arrow glued to the last word (it cannot wrap alone). */
+/* External links: a small arrow glued to the last word (it cannot wrap alone).
+   The word joiner that does the gluing gets empty alternative text, so it stays
+   out of the link's accessible name; the first line is for browsers without
+   that syntax. */
 a[target="_blank"]::after {
   content: "\2060";
+  content: "\2060" / "";
   margin-left: 0.28em;
   padding-left: 0.62em;
   background-color: currentColor;
@@ -192,12 +347,13 @@ a[target="_blank"]::after {
   margin-inline: auto;
 }
 
-/* keeps short compounds such as "π-complex" on one line */
+/* keeps short atomic tokens such as "π-complex" or a page range on one line */
 .nw {
   white-space: nowrap;
 }
 
-.visually-hidden {
+/* for screen readers only */
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -243,30 +399,28 @@ a[target="_blank"]::after {
   stroke-linejoin: round;
 }
 
-/* Small uppercase label used for "Contact", "Focus Areas", "Related", the filter. */
-.label {
+/* Small uppercase label used for "Contact", "Focus Areas", "Related", the
+   filter, and the short area name that opens a research-area cell. */
+.label,
+.area__key {
   font: 600 0.6875rem/1.4 var(--sans);
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.link-button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--underline);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.link-button:hover {
-  color: var(--accent-strong);
-  text-decoration-color: currentColor;
+/* The area mark: a dot in the area's hue, always beside (or labelled with)
+   the area's name. Drawn as a border, so it also prints and survives
+   forced-colours mode. */
+.area-tag::before,
+.area__key::before,
+.chip[data-area]::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border: 0.25rem solid var(--area);
+  border-radius: 50%;
 }
 
 /* 3. Top bar --------------------------------------------------------------- */
@@ -294,6 +448,9 @@ a[target="_blank"]::after {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
   margin-right: auto;
   color: var(--ink);
   font-weight: 600;
@@ -315,11 +472,12 @@ a[target="_blank"]::after {
 
 .nav__list a {
   --link-h: 2.125rem;
+  --link-pad: 0.5rem;
   position: relative;
   display: flex;
   align-items: center;
   height: var(--link-h);
-  padding-inline: 0.5rem;
+  padding-inline: var(--link-pad);
   border-radius: 3px;
   color: var(--muted);
   font: 500 0.875rem/1 var(--sans);
@@ -343,8 +501,8 @@ a[target="_blank"]::after {
 .nav__list a[aria-current]::after {
   content: "";
   position: absolute;
-  left: 0.5rem;
-  right: 0.5rem;
+  left: var(--link-pad);
+  right: var(--link-pad);
   bottom: calc((var(--link-h) - var(--bar-h)) / 2 - 1px);
   height: 2px;
   background: var(--accent);
@@ -353,6 +511,7 @@ a[target="_blank"]::after {
 .nav__toggle,
 .theme-toggle {
   display: none;
+  flex: none;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--rule-strong);
@@ -371,6 +530,7 @@ a[target="_blank"]::after {
 .theme-toggle {
   width: 2.25rem;
   height: 2.25rem;
+  padding: 0;
   border-radius: 50%;
   font-size: 1.0625rem;
 }
@@ -379,6 +539,8 @@ a[target="_blank"]::after {
   display: inline-flex;
 }
 
+/* Which icon shows is decided here, from the theme tokens, so it is already
+   right before script.js runs: moon in the light theme, sun in the dark one. */
 .theme-toggle .icon--moon {
   display: var(--show-moon);
 }
@@ -403,13 +565,24 @@ a[target="_blank"]::after {
   transform: rotate(180deg);
 }
 
-/* 4. Hero ------------------------------------------------------------------ */
+/* 4. Hero ------------------------------------------------------------------
+   Source order is identity, contact, intro, focus areas (the phone order).
+   From 48rem up the grid sets contact and focus areas beside the intro. */
 
 .hero {
-  padding-block: 3.75rem 3.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "identity identity"
+    "intro    contact"
+    "intro    focus";
+  column-gap: 3.5rem;
+  padding-block: 3rem;
 }
 
 .identity {
+  grid-area: identity;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
@@ -417,6 +590,9 @@ a[target="_blank"]::after {
     "photo meta";
   column-gap: 2.25rem;
   row-gap: 0.875rem;
+  margin-bottom: 1.875rem;
+  padding-bottom: 2.125rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .portrait {
@@ -431,12 +607,15 @@ a[target="_blank"]::after {
   outline-offset: 5px;
 }
 
+/* The name has a cut of its own: Source Serif 4 at its display optical size,
+   weight 550, requested for these letters only (see index.html). No other rule
+   uses 550, so that small file is never asked for anything else. */
 h1 {
   grid-area: name;
   align-self: end;
   margin-left: -0.03em; /* optical: pull the L's stem onto the text edge */
   font-size: 4rem;
-  font-weight: 600;
+  font-weight: 550;
   line-height: 0.95;
   letter-spacing: -0.028em;
 }
@@ -474,19 +653,6 @@ h1 {
   font-size: 0.9375rem;
 }
 
-.hero__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 15rem;
-  grid-template-areas:
-    "intro contact"
-    "focus focus";
-  column-gap: 4rem;
-  row-gap: 2.5rem;
-  margin-top: 2.5rem;
-  padding-top: 2.25rem;
-  border-top: 1px solid var(--rule);
-}
-
 .intro {
   grid-area: intro;
 }
@@ -503,24 +669,41 @@ h1 {
 
 .contact {
   grid-area: contact;
-  padding-top: 0.4375rem;
+  padding-top: 0.4375rem; /* the label's cap height meets the intro's first line */
 }
 
+/* A two-column icon grid at every size; the e-mail address takes a full row. */
 .contact__list {
-  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  column-gap: 0.75rem;
+  margin-top: 0.4375rem;
   font: 0.9375rem/1.3 var(--sans);
 }
 
-.contact__list li + li {
-  margin-top: 0.5625rem;
+.contact__email {
+  grid-column: 1 / -1;
 }
 
 .contact__list a {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
+  max-width: 100%;
+  min-height: 2rem;
   color: var(--ink);
   text-decoration: none;
+}
+
+/* body-link treatment: the underline sits on the words, not on the icon */
+.contact__list a span {
+  min-width: 0;
+  overflow-wrap: anywhere; /* a long address must never widen the page */
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.15s ease;
 }
 
 .contact__list a::after {
@@ -533,33 +716,46 @@ h1 {
 }
 
 .contact__list a:hover {
-  color: var(--accent-strong);
+  color: var(--accent);
 }
 
 .contact__list a:hover span {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-decoration-color: currentColor;
 }
 
 .focus {
   grid-area: focus;
+  margin-top: 1.75rem;
 }
 
-/* Wide screens: five ruled columns. Narrower: a ruled list (see Responsive). */
+/* Numbered 01–05; the numerals share the column of the contact icons. */
 .focus__list {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  column-gap: 1.25rem;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   color: var(--ink-2);
   font-size: 0.875rem;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .focus__list li {
-  padding-top: 0.625rem;
-  border-top: 1px solid var(--rule-strong);
+  display: grid;
+  grid-template-columns: 1.6875rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 0.25rem;
+  text-wrap: balance;
+}
+
+.focus__list li::before,
+.bib > .entry::before {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.focus__list li::before {
+  content: attr(data-n);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 /* 5. Sections & area filter ------------------------------------------------ */
@@ -587,7 +783,7 @@ h2 {
   font-size: 1.875rem;
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.022em;
 }
 
 .section > h2,
@@ -612,7 +808,7 @@ h3 {
   font-size: 1.3125rem;
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.014em;
 }
 
 .filter {
@@ -624,11 +820,36 @@ h3 {
   display: block;
 }
 
+.filter__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+}
+
+.filter__hint,
+.filter__status,
+.filter-note,
+.filter-empty {
+  color: var(--muted);
+  font: 0.8125rem/1.5 var(--sans);
+}
+
+.filter__hint {
+  font-size: 0.75rem;
+}
+
+/* always on its own line under the chips, so nothing jumps when the text
+   grows from "all" to an area's full name */
+.filter__status {
+  flex-basis: 100%;
+}
+
 .filter__row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.25rem;
+  gap: 0.625rem 1.25rem;
   margin-top: 0.625rem;
 }
 
@@ -639,14 +860,27 @@ h3 {
 }
 
 .chip {
-  padding: 0.5rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 2rem;
+  padding: 0 0.75rem;
   border: 1px solid var(--rule-strong);
   border-radius: 3px;
   background: transparent;
   color: var(--ink-2);
   font: 500 0.8125rem/1 var(--sans);
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+/* how many entries the area has; filled in by script.js */
+.chip__count {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
 .chip:hover {
@@ -660,11 +894,9 @@ h3 {
   color: var(--bg);
 }
 
-.filter__status,
-.filter-note,
-.filter-empty {
-  color: var(--muted);
-  font: 0.8125rem/1.5 var(--sans);
+.chip[aria-pressed="true"] .chip__count {
+  color: inherit;
+  opacity: 0.8;
 }
 
 .filter-note strong {
@@ -692,10 +924,11 @@ h3 {
 
 /* 6. Recent ---------------------------------------------------------------- */
 
+/* date | area | item — the area column stays empty for rows without one */
 .recent li {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  column-gap: 1rem;
+  grid-template-columns: 4.25rem 6.5rem minmax(0, 1fr);
+  column-gap: 0.75rem;
   align-items: baseline;
   padding-block: 0.6875rem;
   border-top: 1px solid var(--rule);
@@ -711,20 +944,16 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
+.recent .area-tag {
+  grid-column: 2;
+}
+
 .recent p {
+  grid-column: 3;
   color: var(--ink-2);
   font-size: 1rem;
   line-height: 1.45;
-}
-
-.recent a {
-  color: var(--ink);
-  text-decoration-color: var(--underline);
-}
-
-.recent a:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+  text-wrap: pretty; /* no single word left alone on a second line */
 }
 
 /* 7. Ruled cells (research areas, software) -------------------------------- */
@@ -738,18 +967,23 @@ h3 {
   border-bottom: 1px solid var(--rule);
 }
 
+/* content runs from the top of each cell; nothing is pinned to its bottom */
 .cell {
-  display: flex;
-  flex-direction: column;
   padding-block: 1.5rem 1.875rem;
   border-top: 1px solid var(--rule);
 }
 
-.area__index {
-  color: var(--accent);
-  font: 600 0.75rem/1 var(--sans);
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
+/* a research area opens with a rule in its own hue */
+.area {
+  padding-top: calc(1.5rem - 1px);
+  border-top: 2px solid var(--area);
+}
+
+/* the area's short name, as on the filter chips and the entry tags */
+.area__key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .area h3 {
@@ -769,50 +1003,66 @@ h3 {
   margin-top: 1.25rem;
 }
 
+/* Related entries: full-width rows on hairlines, a "further down this page"
+   arrow at the row's edge. */
 .related {
   margin-top: 0.4375rem;
-  font: 500 0.875rem/1.4 var(--sans);
+  border-top: 1px solid var(--rule);
+  font: 500 0.875rem/1.35 var(--sans);
 }
 
+.related li + li {
+  border-top: 1px solid var(--rule);
+}
+
+/* The link reaches a little past the column on both sides, so the focus ring
+   (drawn on the box: rows are stacked, there is no room for an offset) clears
+   the label and the arrow. */
 .related a {
-  text-decoration-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.25rem;
+  margin-inline: -0.375rem;
+  padding: 0.4375rem 0.375rem;
+  text-wrap: balance;
 }
 
-.related a:hover {
-  text-decoration-color: currentColor;
+.related a:focus-visible {
+  outline-offset: 0;
 }
 
-.related li {
-  position: relative;
-  padding: 0.1875rem 0 0.1875rem 1.25rem;
-}
-
-/* a small "jump down the page" arrow before each related link */
-.related li::before {
+.related a::after {
   content: "";
-  position: absolute;
-  left: 0;
-  top: 0.4375rem;
+  flex: none;
   width: 0.75rem;
   height: 0.75rem;
   background-color: var(--muted);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2v8M2.75 6.75 6 10l3.25-3.25'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2v8M2.75 6.75 6 10l3.25-3.25'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.related a:hover::after {
+  background-color: currentColor;
+  transform: translateY(2px);
 }
 
 .tool .entry__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.375rem 0.75rem;
 }
 
 .tool h3 {
   margin: 0.75rem 0 0.5rem;
+  text-wrap: balance;
 }
 
 .tool__stack {
-  margin-top: auto;
-  padding-top: 1rem;
+  margin-top: 0.75rem;
   color: var(--muted);
   font: 0.8125rem/1.5 var(--sans);
 }
@@ -846,12 +1096,7 @@ h3 {
   border-top: 1px solid var(--rule);
 }
 
-.bib {
-  counter-reset: bib;
-}
-
 .bib > .entry {
-  counter-increment: bib;
   display: grid;
   grid-template-columns: 0 minmax(0, 1fr) var(--meta-col);
   align-items: baseline;
@@ -859,21 +1104,25 @@ h3 {
   border-top: 1px solid var(--rule);
 }
 
-/* hanging number, set in the left margin on wide screens */
+/* The entry's number is written in the markup (data-n), so it stays the same
+   while a filter hides its neighbours. It hangs in the left margin on wide
+   screens. */
 .bib > .entry::before {
-  content: counter(bib);
+  content: attr(data-n);
   grid-column: 1;
   grid-row: 1;
   justify-self: end;
   margin-right: 1.125rem;
-  color: var(--muted);
-  font: 500 0.8125rem/1 var(--sans);
-  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
 }
 
+/* title, citation line and summary share one measure, so their right edges agree */
 .bib .entry__body {
   grid-column: 2;
   grid-row: 1;
+  max-width: var(--measure);
 }
 
 .bib .entry__meta {
@@ -898,6 +1147,9 @@ h3 {
 }
 
 .area-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   color: var(--muted);
   font: 500 0.75rem/1.2 var(--sans);
   white-space: nowrap;
@@ -910,7 +1162,7 @@ h3 {
   font-style: normal;
   font-weight: 600;
   line-height: 1.36;
-  letter-spacing: -0.003em;
+  letter-spacing: -0.006em;
   text-wrap: pretty;
 }
 
@@ -919,7 +1171,15 @@ h3 {
   color: var(--ink-2);
   font-size: 1rem;
   line-height: 1.5;
-  text-wrap: pretty;
+}
+
+/* Authors, then the source. The source stays in one piece while it fits and
+   otherwise starts a line of its own, so a citation breaks between the two
+   rather than in the middle of "volume (issue), pages". */
+.entry__src {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
 }
 
 .entry__cite .me {
@@ -943,7 +1203,6 @@ a.patent-no::after {
 }
 
 .entry__summary {
-  max-width: 41rem;
   margin-top: 0.5rem;
   color: var(--ink-2);
   font-size: 0.9375rem;
@@ -962,6 +1221,7 @@ a.patent-no::after {
 .links .doi {
   font: 400 0.78125rem/1.6 var(--mono);
   letter-spacing: -0.01em;
+  overflow-wrap: anywhere; /* a long identifier must never widen the page */
 }
 
 /* Brief highlight on the entry a link has just jumped to. */
@@ -980,6 +1240,24 @@ a.patent-no::after {
 .job:target,
 .group:target {
   animation: target-flash 2.4s ease-out 0.2s 1 backwards;
+}
+
+/* where the numeral hangs in the margin, the flash reaches out to include it */
+@keyframes target-flash-numbered {
+  from {
+    background-color: var(--tint);
+    box-shadow: 0 0 0 0.75rem var(--tint), -1.5rem 0 0 0.75rem var(--tint);
+  }
+  to {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.75rem transparent, -1.5rem 0 0 0.75rem transparent;
+  }
+}
+
+@media (min-width: 64rem) {
+  .bib > .entry:target {
+    animation-name: target-flash-numbered;
+  }
 }
 
 /* 9. Experience, education block, footer ------------------------------------ */
@@ -1073,7 +1351,7 @@ a.patent-no::after {
 .section--compact h2 {
   margin-bottom: 1rem;
   font-size: 1.375rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.014em;
 }
 
 .compact__side h2:not(:first-child) {
@@ -1160,36 +1438,11 @@ a.patent-no::after {
   }
 
   .hero {
-    padding-block: 3.5rem 3.25rem;
+    column-gap: 2.5rem;
   }
 
-  .hero__body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    grid-template-areas:
-      "intro intro"
-      "contact focus";
-    column-gap: 3rem;
-    row-gap: 2.5rem;
-  }
-
-  .contact {
-    padding-top: 0;
-  }
-
-  .focus__list {
-    display: block;
-    margin-top: 0.625rem;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-
-  .focus__list li {
-    padding-block: 0.4375rem;
-    border-top-color: var(--rule);
-  }
-
-  .focus__list li:last-child {
-    padding-bottom: 0;
+  .intro p {
+    font-size: 1.0625rem;
   }
 
   .cells {
@@ -1201,13 +1454,53 @@ a.patent-no::after {
   }
 }
 
-/* Phones: section menu instead of the link row (needs JavaScript; without it
-   the links simply wrap under the name and the bar is not sticky). */
+/* Below 48rem: the hero stacks in source order (identity, contact, intro,
+   focus areas) and the link row becomes a section menu. The menu needs
+   JavaScript; without it the links simply wrap under the name and the bar is
+   not sticky. */
 @media (max-width: 47.99rem) {
+  .hero {
+    display: block;
+  }
+
+  .identity {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  /* contact links directly under the role and location lines, as a ruled band */
+  .contact {
+    margin-top: 1.5rem;
+    padding-block: 0.375rem;
+    border-block: 1px solid var(--rule);
+  }
+
+  .contact .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .contact__list {
+    margin-top: 0;
+  }
+
+  .intro {
+    margin-top: 1.75rem;
+  }
+
   .js .nav__toggle {
     display: inline-flex;
   }
 
+  /* Never taller than the space under the bar: in a short viewport (a phone
+     on its side, a desktop window at 400% zoom) the menu scrolls inside
+     itself, so every link can be reached and seen. */
   .js .nav__list {
     display: none;
     position: absolute;
@@ -1216,6 +1509,10 @@ a.patent-no::after {
     right: 0;
     flex-direction: column;
     gap: 0;
+    max-height: calc(100vh - var(--bar-h) - 1px);
+    max-height: calc(100dvh - var(--bar-h) - 1px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.375rem var(--gutter) 0.875rem;
     background: var(--bg);
     border-bottom: 1px solid var(--rule);
@@ -1226,13 +1523,17 @@ a.patent-no::after {
     display: flex;
   }
 
+  .js .nav__list li {
+    flex: none;
+  }
+
   .js .nav__list li + li {
     border-top: 1px solid var(--rule);
   }
 
   .js .nav__list a {
-    --link-h: 2.75rem;
-    padding-inline: 0.875rem;
+    --link-h: var(--tap);
+    --link-pad: 0.875rem;
     font-size: 0.9375rem;
   }
 
@@ -1256,7 +1557,7 @@ a.patent-no::after {
   html:not(.js) .topbar__inner {
     flex-wrap: wrap;
     gap: 0;
-    padding-block: 0.625rem 0.375rem;
+    padding-block: 0.25rem 0.375rem;
   }
 
   html:not(.js) .nav {
@@ -1278,10 +1579,23 @@ a.patent-no::after {
   }
 }
 
+/* Wide phone to small tablet: the band is wide enough for three columns sized
+   to their links, so it is two rows deep and not a half-empty four. */
+@media (min-width: 35rem) and (max-width: 47.99rem) {
+  .contact__list {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    column-gap: 2.25rem;
+  }
+
+  .contact__email {
+    grid-column: auto;
+  }
+}
+
 @media (max-width: 39.99rem) {
   :root {
     --gutter: 1.25rem;
-    --bar-h: 3.25rem;
   }
 
   body {
@@ -1289,11 +1603,11 @@ a.patent-no::after {
   }
 
   .topbar__inner {
-    gap: 0.625rem;
+    gap: 0.5rem;
   }
 
   .hero {
-    padding-block: 2.25rem 2.75rem;
+    padding-block: 2rem 2.5rem;
   }
 
   .identity {
@@ -1321,10 +1635,12 @@ a.patent-no::after {
     font-size: 1rem;
   }
 
-  .hero__body {
-    margin-top: 1.75rem;
-    padding-top: 1.75rem;
-    row-gap: 2rem;
+  .contact {
+    margin-top: 1.25rem;
+  }
+
+  .intro {
+    margin-top: 1.5rem;
   }
 
   .intro p {
@@ -1332,30 +1648,14 @@ a.patent-no::after {
     line-height: 1.62;
   }
 
-  .hero__body {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "intro"
-      "contact"
-      "focus";
+  .focus__list {
+    font-size: 0.9375rem;
   }
 
-  .contact__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
-  }
-
-  .contact__list li + li {
-    margin-top: 0;
-  }
-
-  .contact__email {
-    flex-basis: 100%;
-  }
-
+  /* Section openers, tightened: the short bar and hairline, then the heading,
+     then the content. The first row's own top rule is dropped. */
   .section {
-    padding-block: 2.5rem 2.75rem;
+    padding-block: 1.75rem 2.5rem;
   }
 
   h2 {
@@ -1364,7 +1664,7 @@ a.patent-no::after {
 
   .section > h2,
   .section__head {
-    margin-bottom: 1.375rem;
+    margin-bottom: 0.625rem;
   }
 
   h3,
@@ -1372,9 +1672,24 @@ a.patent-no::after {
     font-size: 1.1875rem;
   }
 
+  .recent li:first-child,
+  .job:first-of-type,
+  .edu li:first-child,
+  .plain li:first-child {
+    border-top: 0;
+  }
+
+  /* date and area on one line (the area drops under the date if the line is
+     too short for both), the item under them */
   .recent li {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.125rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 0.625rem;
+  }
+
+  .recent p {
+    flex-basis: 100%;
+    min-width: 0; /* a long word breaks instead of widening the row */
   }
 
   .cells {
@@ -1382,30 +1697,86 @@ a.patent-no::after {
     background: none;
   }
 
-  .cell {
-    padding-block: 1.375rem 1.625rem;
+  /* one column: a hairline between cells, none above the first one showing */
+  .cell,
+  .area {
+    padding-block: 1.375rem 1.5rem;
+    border-top: 0;
+  }
+
+  .cell:not(.is-filtered) ~ .cell:not(.is-filtered) {
+    border-top: 1px solid var(--rule);
+  }
+
+  /* between research areas that divider is the area's own rule, as on wide
+     screens; the first area, right under the heading, opens with its dot */
+  .cells > .area.cell ~ .area.cell {
+    padding-top: calc(1.375rem - 1px);
+    border-top: 2px solid var(--area);
+  }
+
+  .section > .cells > .cell:first-child {
+    padding-top: 0.5rem;
+  }
+
+  /* A section ends on its last line of text, with no trailing rule or padding
+     of its own, so the space above every section rule is about the same. */
+  .recent li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .section > .cells {
+    border-bottom: 0;
+  }
+
+  .section > .cells > .cell:last-child,
+  .section > .bib > .entry:last-child {
+    padding-bottom: 0;
+  }
+
+  .section > .bib > .entry:nth-last-child(1 of :not(.is-filtered)) {
+    padding-bottom: 0;
+  }
+
+  .section > .cells > .area:last-child .related {
+    margin-bottom: -0.6875rem; /* the last 44px row carries its own space */
+  }
+
+  /* the "Area: … Show all" note always goes under the heading, never beside it */
+  .filter-note {
+    flex-basis: 100%;
   }
 
   .filter {
-    margin-bottom: 2rem;
+    margin: 0 0 1.5rem;
   }
 
   .group + .group {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .group__head {
+    padding-bottom: 0;
   }
 
   .bib > .entry {
     grid-template-columns: 1.5rem minmax(0, 1fr);
     row-gap: 0.5rem;
     padding-block: 1.125rem 1.25rem;
+    border-top: 0;
+  }
+
+  .bib > .entry:not(.is-filtered) ~ .entry:not(.is-filtered) {
+    border-top: 1px solid var(--rule);
   }
 
   .bib .entry__meta {
     grid-column: 2;
     grid-row: 1;
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: center;
-    gap: 0.625rem;
+    gap: 0.375rem 0.75rem;
   }
 
   .bib .entry__body {
@@ -1416,10 +1787,44 @@ a.patent-no::after {
     font-size: 1.0625rem;
   }
 
+  /* The column is too narrow to keep the source in one piece: it runs on
+     after the authors and the citation wraps as ordinary text. */
+  .entry__cite {
+    text-wrap: pretty;
+  }
+
+  .entry__src {
+    display: inline;
+    text-wrap: inherit;
+  }
+
+  /* An entry with more than one link (the preprints): the links would stack
+     at this width anyway, so they are set as ruled rows like the Related
+     lists, with the arrow at the row's edge. */
+  .bib .links:has(li + li) {
+    display: block;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .bib .links:has(li + li) li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .bib .links:has(li + li) a {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
   .job {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0.1875rem;
     padding-block: 1.25rem 1.5rem;
+  }
+
+  .job:first-of-type {
+    padding-top: 0.5rem;
   }
 
   .job__dates {
@@ -1442,14 +1847,168 @@ a.patent-no::after {
 
   .compact {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
   }
 
   .section--compact h2 {
+    margin-bottom: 0.25rem;
     font-size: 1.25rem;
+  }
+
+  .compact__side h2:not(:first-child) {
+    margin-top: 2rem;
   }
 
   .footer__inner {
     padding-block: 1.5rem 2.25rem;
+  }
+}
+
+/* Very narrow, or a very large default font size: one column of contact
+   links, and nothing may refuse to wrap. */
+@media (max-width: 19.99rem) {
+  .contact__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chip {
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding-block: 0.375rem;
+    row-gap: 0.125rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .nw,
+  .entry__cite .me,
+  .chip,
+  .badge,
+  .area-tag,
+  .job__dates,
+  .roles__dates,
+  .edu__dates {
+    white-space: normal;
+  }
+
+  .area-tag,
+  .area__key,
+  .links a {
+    overflow-wrap: anywhere;
+  }
+
+  .nav__toggle .nav__current {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nav__toggle {
+    padding-inline: 0.625rem;
+  }
+
+  .edu li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .edu__dates {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* Touch ---------------------------------------------------------------------
+   On small screens and coarse pointers every stand-alone link or button is at
+   least 44px tall. The extra height is padding inside the control, and the
+   spacing around it is taken back, so the vertical rhythm stays the same. */
+
+@media (max-width: 47.99rem), (pointer: coarse) {
+  :root {
+    --bar-h: 3.5rem;
+  }
+
+  .skip-link {
+    padding-block: 0.9375rem;
+  }
+
+  .theme-toggle {
+    width: var(--tap);
+    height: var(--tap);
+  }
+
+  .nav__toggle {
+    height: var(--tap);
+  }
+
+  .nav__list a {
+    --link-h: var(--tap);
+  }
+
+  .contact__list a,
+  .related a,
+  .chip {
+    min-height: var(--tap);
+  }
+
+  .chip {
+    padding-inline: 0.875rem;
+  }
+
+  .links {
+    gap: 0 1.5rem;
+    margin-top: 0;
+    margin-bottom: -0.6875rem;
+  }
+
+  .tool .links {
+    margin-top: 0;
+  }
+
+  .links a,
+  .link-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  .filter-note,
+  .filter-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+
+  .filter-empty {
+    padding-block: 0.125rem;
+  }
+
+  .filter-empty .link-button,
+  .filter-note strong {
+    margin: 0;
+  }
+
+  /* Links inside a sentence get the same reach: vertical padding on an inline
+     box enlarges the hit area without moving any text. It is dropped while a
+     keyboard focus ring shows, so the ring still hugs the words. The link is
+     lifted above the lines around it, or their text would take the taps that
+     land on its padding. */
+  .recent a,
+  .patent-no,
+  .group__closing a {
+    position: relative;
+    z-index: 1;
+  }
+
+  .recent a:not(:focus-visible),
+  .patent-no:not(:focus-visible),
+  .group__closing a:not(:focus-visible) {
+    padding-block: 0.75rem;
   }
 }
 
@@ -1481,6 +2040,53 @@ a.patent-no::after {
   }
 }
 
+@media (prefers-reduced-motion: reduce) and (min-width: 64rem) {
+  .bib > .entry:target {
+    box-shadow: 0 0 0 0.75rem var(--tint), -1.5rem 0 0 0.75rem var(--tint);
+  }
+}
+
+/* Forced colours (Windows high contrast) ------------------------------------
+   Backgrounds are replaced by the system there, so state that is carried by a
+   fill needs another carrier. */
+
+@media (forced-colors: active) {
+  /* pressed filter chip: the system's selection colours */
+  .chip[aria-pressed="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .chip[aria-pressed="true"]::before {
+    border-color: HighlightText;
+  }
+
+  .chip[aria-pressed="true"] .chip__count {
+    opacity: 1;
+  }
+
+  /* current section: a real border instead of the filled marker; the padding
+     gives way to it, so the link keeps its width and nothing shifts */
+  .nav__list a[aria-current] {
+    padding-inline: calc(var(--link-pad) - 1px);
+    border: 1px solid CanvasText;
+  }
+
+  .nav__list a[aria-current]::after {
+    content: none;
+  }
+
+  /* icons painted through a mask: give them a system colour */
+  a[target="_blank"]::after,
+  .related a::after,
+  .related a:hover::after {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}
+
 /* Print: a clean, compact CV ---------------------------------------------- */
 
 @media print {
@@ -1503,11 +2109,21 @@ a.patent-no::after {
     --accent: #000;
     --accent-strong: #000;
     --underline: transparent;
+    --area-semiconductor: #3d6d99;
+    --area-ai-science: #a0507a;
+    --area-geometry: #94700f;
+    --area-chemistry: #4c7a48;
     --gutter: 0rem;
   }
 
+  /* 9pt and an unbroken Patents section: on A4 the CV is three pages, the
+     breaks falling before Publications and before Software. */
   html {
-    font-size: 9.5pt;
+    font-size: 9pt;
+  }
+
+  #patents {
+    break-inside: avoid;
   }
 
   body {
@@ -1521,7 +2137,8 @@ a.patent-no::after {
   .filter-note,
   .filter-empty,
   .related,
-  .area .label {
+  .area .label,
+  .recent .area-tag {
     display: none !important;
   }
 
@@ -1529,7 +2146,8 @@ a.patent-no::after {
     width: 100%;
   }
 
-  a {
+  a,
+  .links a {
     color: inherit;
     text-decoration: none;
   }
@@ -1564,38 +2182,64 @@ a.patent-no::after {
     word-break: normal;
   }
 
+  /* identity across the top, intro beside the contact addresses,
+     focus areas in a row underneath */
   .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "identity identity"
+      "intro    contact"
+      "focus    focus";
+    column-gap: 2rem;
     padding-block: 0 1.25rem;
+  }
+
+  .identity {
+    grid-template-areas:
+      "photo name"
+      "photo meta";
+    column-gap: 1.5rem;
+    row-gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
   }
 
   .portrait {
     width: 5.25rem;
     height: 5.25rem;
+    margin: 0;
     outline: none;
   }
 
   h1 {
+    align-self: end;
     font-size: 2.6rem;
   }
 
-  .hero__body {
-    grid-template-columns: minmax(0, 1fr) 19rem;
-    grid-template-areas:
-      "intro contact"
-      "focus focus";
-    column-gap: 2rem;
-    row-gap: 0.9rem;
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-  }
-
-  .contact {
-    padding-top: 0.25rem;
+  .intro {
+    margin-top: 0;
   }
 
   .intro p {
     font-size: 1.05rem;
     line-height: 1.45;
+  }
+
+  .contact {
+    margin-top: 0;
+    padding-block: 0.25rem 0;
+    border: 0;
+  }
+
+  .contact .label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip-path: none;
   }
 
   .contact__list {
@@ -1610,6 +2254,7 @@ a.patent-no::after {
 
   .contact__list a {
     display: block;
+    min-height: 0;
   }
 
   .contact__list .icon {
@@ -1621,15 +2266,27 @@ a.patent-no::after {
     display: block;
   }
 
+  .focus {
+    margin-top: 0.9rem;
+  }
+
   .focus__list {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     column-gap: 1rem;
     margin-top: 0.4rem;
+    font-size: 0.875rem;
   }
 
   .focus__list li {
+    display: block;
     padding-block: 0.3rem 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .focus__list li::before {
+    display: block;
+    margin-bottom: 0.1rem;
   }
 
   .section {
@@ -1653,8 +2310,17 @@ a.patent-no::after {
     break-after: avoid;
   }
 
-  .recent li {
+  .recent li,
+  .recent li:first-child {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
     padding-block: 0.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .recent p {
+    grid-column: 2;
   }
 
   .cells {
@@ -1663,8 +2329,15 @@ a.patent-no::after {
     background: none;
   }
 
-  .cell {
+  .cell,
+  .section > .cells > .cell:first-child {
     padding-block: 0.6rem 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .area,
+  .section > .cells > .area:first-child {
+    border-top: 2px solid var(--area);
   }
 
   .area h3,
@@ -1681,7 +2354,7 @@ a.patent-no::after {
   }
 
   .tool__stack {
-    padding-top: 0.4rem;
+    margin-top: 0.4rem;
   }
 
   .group + .group {
@@ -1695,7 +2368,9 @@ a.patent-no::after {
 
   .bib > .entry {
     grid-template-columns: 1.6rem minmax(0, 1fr) 6.5rem;
+    row-gap: 0;
     padding-block: 0.45rem 0.5rem;
+    border-top: 1px solid var(--rule);
   }
 
   .bib > .entry::before {
@@ -1714,6 +2389,7 @@ a.patent-no::after {
   .bib .entry__body {
     grid-column: 2;
     grid-row: 1;
+    max-width: none;
   }
 
   .entry__title {
@@ -1722,19 +2398,27 @@ a.patent-no::after {
   }
 
   .entry__summary {
-    max-width: none;
     margin-top: 0.2rem;
     font-size: 0.9rem;
     line-height: 1.4;
   }
 
-  .links {
-    margin-top: 0.2rem;
+  .links,
+  .tool .links {
+    gap: 0.1rem 1.25rem;
+    margin-block: 0.2rem 0;
   }
 
-  .job {
+  .links a {
+    display: inline;
+    min-height: 0;
+  }
+
+  .job,
+  .job:first-of-type {
     grid-template-columns: minmax(0, 1fr) auto;
     padding-block: 0.6rem 0.7rem;
+    border-top: 1px solid var(--rule);
   }
 
   .job__dates {
@@ -1744,6 +2428,15 @@ a.patent-no::after {
   .roles,
   .bullets {
     margin-top: 0.3rem;
+  }
+
+  .roles li {
+    display: flex;
+    padding-block: 0.1rem;
+  }
+
+  .roles__dates {
+    display: inline;
   }
 
   .bullets {
@@ -1759,13 +2452,20 @@ a.patent-no::after {
     column-gap: 2rem;
   }
 
+  .section--compact h2 {
+    margin-bottom: 0.5rem;
+  }
+
   .compact__side h2:not(:first-child) {
     margin-top: 0.9rem;
   }
 
   .edu li,
-  .plain li {
+  .plain li,
+  .edu li:first-child,
+  .plain li:first-child {
     padding-block: 0.25rem;
+    border-top: 1px solid var(--rule);
   }
 
   .footer {

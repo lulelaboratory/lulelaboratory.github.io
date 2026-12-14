@@ -5,7 +5,12 @@
    2. Section menu on small screens
    3. Active-section highlight in the top bar
    4. Area filter for publications, patents and software
-   5. Time at TSMC, computed from the start date */
+   5. Time at TSMC, computed from the start date
+
+   Each part is started on its own at the bottom of the file, so a failure in
+   one of them cannot stop the others. The last statement tells the inline
+   script in index.html that this file ran; if it never does, the page drops
+   back to its no-JavaScript layout. */
 
 (() => {
   'use strict';
@@ -14,13 +19,25 @@
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 
-  /* 1. Theme toggle ------------------------------------------------------- */
+  // matchMedia can be missing altogether, and older Safari only has addListener.
+  const media = (query) => (typeof window.matchMedia === 'function' ? window.matchMedia(query) : null);
+
+  const onMediaChange = (list, handler) => {
+    if (!list) return;
+    if (typeof list.addEventListener === 'function') list.addEventListener('change', handler);
+    else if (typeof list.addListener === 'function') list.addListener(handler);
+  };
+
+  /* 1. Theme toggle -------------------------------------------------------
+     The sun / moon icon is switched by the stylesheet, so it is right before
+     this runs; the script only keeps the pressed state and the browser chrome
+     colour in step. */
 
   function initTheme() {
     const button = $('.theme-toggle');
     if (!button) return;
 
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const systemDark = media('(prefers-color-scheme: dark)');
     const themeMetas = $$('meta[name="theme-color"]').map((meta) => ({
       meta,
       initial: meta.getAttribute('content'),
@@ -29,7 +46,7 @@
     const current = () => {
       const forced = root.getAttribute('data-theme');
       if (forced === 'light' || forced === 'dark') return forced;
-      return systemDark.matches ? 'dark' : 'light';
+      return systemDark && systemDark.matches ? 'dark' : 'light';
     };
 
     const sync = () => {
@@ -51,7 +68,7 @@
       sync();
     });
 
-    systemDark.addEventListener('change', sync);
+    onMediaChange(systemDark, sync);
     sync();
   }
 
@@ -92,6 +109,11 @@
 
     nav.addEventListener('focusout', (event) => {
       if (menuIsOpen() && event.relatedTarget && !nav.contains(event.relatedTarget)) setMenu(false);
+    });
+
+    // The menu only exists below 48rem (see style.css): reset it when the link row returns.
+    onMediaChange(media('(min-width: 48rem)'), (event) => {
+      if (event.matches && menuIsOpen()) setMenu(false);
     });
   }
 
@@ -144,7 +166,9 @@
 
   function initFilter() {
     const filter = $('#area-filter');
-    const entries = $$('[data-area]');
+    // Only the entries are filtered; chips, research-area cells and Recent rows
+    // carry data-area too, for their colour mark.
+    const entries = $$('.entry[data-area]');
     if (!filter || !entries.length) return;
 
     const chips = $$('[data-filter]', filter);
@@ -153,40 +177,69 @@
     const sections = $$('[data-filter-section]');
     let currentArea = 'all';
 
+    // Short names come from the chips, full names from the research-area headings.
+    const shortNames = {};
+    const fullNames = {};
+    chips.forEach((chip) => {
+      shortNames[chip.dataset.filter] = chip.textContent.trim();
+    });
+    $$('.area[data-area]').forEach((cell) => {
+      const heading = $('h3', cell);
+      if (heading) fullNames[cell.dataset.area] = heading.textContent.trim();
+    });
+
+    // Per-area counts are read from the markup, so they cannot drift from it.
+    chips.forEach((chip) => {
+      const key = chip.dataset.filter;
+      const total = key === 'all' ? entries.length : entries.filter((entry) => entry.dataset.area === key).length;
+      const count = document.createElement('span');
+      const unit = document.createElement('span');
+      count.className = 'chip__count';
+      count.textContent = String(total);
+      unit.className = 'sr-only';
+      unit.textContent = total === 1 ? ' entry' : ' entries';
+      count.appendChild(unit);
+      chip.appendChild(document.createTextNode(' '));
+      chip.appendChild(count);
+    });
+
     const visibleIn = (scope) =>
-      $$('[data-area]', scope).filter((entry) => !entry.classList.contains('is-filtered')).length;
+      $$('.entry[data-area]', scope).filter((entry) => !entry.classList.contains('is-filtered')).length;
 
     function apply(area) {
       currentArea = area;
       const filtered = area !== 'all';
-      let label = '';
 
       chips.forEach((chip) => {
-        const on = chip.dataset.filter === area;
-        chip.setAttribute('aria-pressed', String(on));
-        if (on) label = chip.textContent.trim();
+        chip.setAttribute('aria-pressed', String(chip.dataset.filter === area));
       });
 
       entries.forEach((entry) => {
         entry.classList.toggle('is-filtered', filtered && entry.dataset.area !== area);
       });
 
-      // A group (Preprints, Journal articles) with nothing left hides with its heading.
+      // A group with nothing left hides altogether: Preprints and Journal
+      // articles with their headings, the Patents and Software lists as lists
+      // (so no empty list is left behind for assistive technology).
       groups.forEach((group) => group.classList.toggle('is-empty', visibleIn(group) === 0));
 
       sections.forEach((section) => {
         const empty = $('.filter-empty', section);
         const note = $('.filter-note', section);
-        if (empty) empty.hidden = visibleIn(section) > 0;
+        const count = visibleIn(section);
+        if (empty) empty.hidden = count > 0;
         if (note) {
-          $('[data-filter-name]', note).textContent = label;
-          note.hidden = !filtered;
+          $('[data-filter-name]', note).textContent = filtered ? shortNames[area] || '' : '';
+          // An emptied section already says so and offers the reset: no second one.
+          note.hidden = !filtered || count === 0;
         }
       });
 
-      status.textContent = filtered
-        ? `Showing ${visibleIn(document)} of ${entries.length} entries`
-        : '';
+      if (status) {
+        status.textContent = filtered
+          ? `Showing ${visibleIn(document)} of ${entries.length} — ${fullNames[area] || shortNames[area] || area}`
+          : `Showing all ${entries.length} entries`;
+      }
     }
 
     chips.forEach((chip) => {
@@ -244,7 +297,9 @@
       if (!match) return;
 
       const now = new Date();
-      // Counted as on a CV: the first and the current month are both included.
+      // Inclusive month count, on purpose: the first and the current month both
+      // count, so Feb 2022 to Dec 2026 reads "4 yrs 11 mos". This matches the
+      // owner's previous site and LinkedIn; do not "correct" it to elapsed months.
       const months =
         (now.getFullYear() - Number(match[1])) * 12 + (now.getMonth() + 1 - Number(match[2])) + 1;
       if (months < 1) return;
@@ -258,9 +313,16 @@
     });
   }
 
-  initTheme();
-  initMenu();
-  initScrollSpy();
-  initFilter();
-  initDuration();
+  [initTheme, initMenu, initScrollSpy, initFilter, initDuration].forEach((init) => {
+    try {
+      init();
+    } catch (error) {
+      if (window.console && typeof console.error === 'function') console.error(error);
+    }
+  });
+
+  // Reached only if this file was delivered whole and the engine could run it.
+  // The inline script in index.html checks for "js-ready" once the document
+  // has been parsed and removes "js" (the no-JavaScript layout) if it is missing.
+  root.classList.add('js', 'js-ready');
 })();
