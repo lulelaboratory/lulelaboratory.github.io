@@ -1,557 +1,2496 @@
-/* ================================================================
-   lulelaboratory.github.io — academic, research-clean
-   Palette: deep indigo accent (#1f3a5f) on near-white.
-   ================================================================ */
+/* ==========================================================================
+   lulelaboratory.github.io — editorial single column
 
-:root {
-  --ink: #111418;
-  --ink-soft: #3a3f47;
-  --muted: #6b7280;
-  --rule: #e5e7eb;
-  --rule-soft: #f0f2f5;
-  --bg: #ffffff;
-  --bg-soft: #f7f8fa;
-  --accent: #1f3a5f;
-  --accent-2: #335c8a;
-  --accent-hover: #2c5284;
-  --accent-tint: #eaf0f8;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --max-main: 820px;
-  --sidebar: 300px;
-  --gap: 64px;
-  --radius: 12px;
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --serif: 'Source Serif 4', 'Source Serif Pro', Charter, 'Iowan Old Style', Georgia, serif;
+   1. Fonts & tokens (light / dark)   6. Recent
+   2. Base, links & utilities         7. Ruled cells (research areas, software)
+   3. Top bar                         8. Bibliography (publications, patents)
+   4. Hero                            9. Experience, education block, footer
+   5. Sections & area filter         10. Responsive, touch, motion,
+                                         forced colours, print
+
+   Serif for content, sans for labels and dates, mono for identifiers.
+   One accent colour (rust) for links and markers. Each research area also
+   owns one quiet hue, used only for small marks that sit next to its name.
+   ========================================================================== */
+
+/* 1. Fonts & tokens -------------------------------------------------------- */
+
+/* Metric-matched stand-ins for the two web fonts: a local face scaled to the
+   web font's average glyph width and given its ascent and descent, so lines
+   break in nearly the same places and text hardly moves when the web font
+   arrives. Georgia covers Windows, macOS and iOS; the Times-compatible faces
+   cover most Linux and ChromeOS systems; Arial and its metric twins stand in
+   for Inter. The Times and Arial figures were measured on this page's own
+   text; Georgia's are derived from its published metrics. The regular serif
+   stand-ins reach up to weight 550, so the name (h1) waits in a regular cut
+   rather than a bold one. */
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  font-weight: 400 550;
+  src: local("Georgia");
+  size-adjust: 100.7%;
+  ascent-override: 102.88%;
+  descent-override: 33.27%;
+  line-gap-override: 0%;
 }
 
-/* Reset — defensive so cached older rules can't leak through */
-*, *::before, *::after { box-sizing: border-box; }
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  font-weight: 600 700;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 87.26%;
+  ascent-override: 118.73%;
+  descent-override: 38.39%;
+  line-gap-override: 0%;
+}
 
-html { scroll-behavior: smooth; }
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  font-style: italic;
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  size-adjust: 91.65%;
+  ascent-override: 113.04%;
+  descent-override: 36.55%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Fallback Times";
+  font-weight: 400 550;
+  src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 110.5%;
+  ascent-override: 93.76%;
+  descent-override: 30.32%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Fallback Times";
+  font-weight: 600 700;
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("Tinos Bold");
+  size-adjust: 104.6%;
+  ascent-override: 99.04%;
+  descent-override: 32.03%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Fallback Times";
+  font-style: italic;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("Tinos Italic");
+  size-adjust: 102.06%;
+  ascent-override: 101.51%;
+  descent-override: 32.82%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 106.7%;
+  ascent-override: 90.79%;
+  descent-override: 22.61%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  size-adjust: 101.8%;
+  ascent-override: 95.16%;
+  descent-override: 23.69%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+
+  --bg: #fbf9f5;
+  --bg-bar: rgba(251, 249, 245, 0.94);
+  --surface: #f3efe7;
+  --tint: #f6e9e1;
+  --ink: #1c1a17;
+  --ink-2: #45413b;
+  --muted: #6a645b;
+  --rule: #e2dccf;
+  --rule-strong: #c8c0b0;
+  --accent: #9b391d;
+  --accent-strong: #762810;
+  --underline: rgba(155, 57, 29, 0.7);
+  --shadow: rgba(28, 26, 23, 0.14);
+  --show-moon: block;
+  --show-sun: none;
+
+  /* One hue per research area. Mid-tones on purpose: each keeps at least 3:1
+     against the page and against a pressed (inverted) filter chip. The blue
+     and the plum are far enough apart in hue to stay distinct for red-green
+     colour-blind readers; the name next to each mark does the rest. */
+  --area-semiconductor: #3d6d99;
+  --area-ai-science: #a0507a;
+  --area-geometry: #94700f;
+  --area-chemistry: #4c7a48;
+  --area: var(--rule-strong);
+
+  --serif: "Source Serif 4", "Source Serif 4 Fallback", "Source Serif 4 Fallback Times", "Noto Serif", Georgia, serif;
+  --sans: Inter, "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "JetBrains Mono", "Liberation Mono", monospace;
+
+  --page: 54rem;
+  --gutter: 1.5rem;
+  --bar-h: 3.5rem;
+  --meta-col: 9.5rem;
+  --measure: 40rem; /* shared by an entry's title, citation and summary */
+  --tap: 2.75rem;   /* smallest comfortable touch target (44px) */
+}
+
+/* Dark tokens are listed twice on purpose: once for the system preference
+   (unless the visitor forced light), once for a manual choice. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #151412;
+    --bg-bar: rgba(21, 20, 18, 0.94);
+    --surface: #1f1d1a;
+    --tint: #2c1e18;
+    --ink: #ece7dd;
+    --ink-2: #cbc5b9;
+    --muted: #a29c90;
+    --rule: #33302a;
+    --rule-strong: #4d483f;
+    --accent: #eba086;
+    --accent-strong: #f5bca8;
+    --underline: rgba(235, 160, 134, 0.55);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --show-moon: none;
+    --show-sun: block;
+    --area-semiconductor: #5584b0;
+    --area-ai-science: #b9678f;
+    --area-geometry: #a47b20;
+    --area-chemistry: #5f8e58;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151412;
+  --bg-bar: rgba(21, 20, 18, 0.94);
+  --surface: #1f1d1a;
+  --tint: #2c1e18;
+  --ink: #ece7dd;
+  --ink-2: #cbc5b9;
+  --muted: #a29c90;
+  --rule: #33302a;
+  --rule-strong: #4d483f;
+  --accent: #eba086;
+  --accent-strong: #f5bca8;
+  --underline: rgba(235, 160, 134, 0.55);
+  --shadow: rgba(0, 0, 0, 0.5);
+  --show-moon: none;
+  --show-sun: block;
+  --area-semiconductor: #5584b0;
+  --area-ai-science: #b9678f;
+  --area-geometry: #a47b20;
+  --area-chemistry: #5f8e58;
+}
+
+/* Anything that carries data-area (research-area cell, entry, filter chip,
+   Recent row) gets that area's hue as --area. */
+[data-area="semiconductor"] { --area: var(--area-semiconductor); }
+[data-area="ai-science"] { --area: var(--area-ai-science); }
+[data-area="geometry"] { --area: var(--area-geometry); }
+[data-area="chemistry"] { --area: var(--area-chemistry); }
+
+/* 2. Base, links & utilities ----------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar-h) + 1.75rem);
+}
 
 body {
   margin: 0;
-  padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: left;
-}
-
-h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote {
-  margin: 0;
-  padding: 0;
-  text-align: left;
-}
-
-ul, ol { list-style: none; }
-
-img { max-width: 100%; display: block; }
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color .15s ease, border-color .15s ease;
-}
-
-a:hover {
-  color: var(--accent-hover);
-  border-bottom-color: currentColor;
-}
-
-/* ================================================================
-   Top accent bar — thin gradient strip across the page.
-   ================================================================ */
-body::before {
-  content: "";
-  display: block;
-  height: 4px;
-  background: linear-gradient(90deg, #1f3a5f 0%, #335c8a 50%, #5e81ac 100%);
-}
-
-/* ================================================================
-   Page grid
-   ================================================================ */
-.page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 56px 40px 40px;
-  display: grid;
-  grid-template-columns: var(--sidebar) 1fr;
-  gap: var(--gap);
-  align-items: start;
-}
-
-/* ================================================================
-   Sidebar
-   ================================================================ */
-.sidebar {
-  position: sticky;
-  top: 32px;
-  align-self: start;
-}
-
-.portrait {
-  width: 200px;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 50%;
-  display: block;
-  margin: 0 0 20px;
-  padding: 4px;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-  box-shadow: var(--shadow-md);
-}
-
-.name {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 2.1rem;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin-bottom: 6px;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
 }
 
-.role {
-  font-weight: 600;
-  color: var(--ink);
-  font-size: 0.98rem;
-  line-height: 1.4;
-  margin-bottom: 2px;
+h1, h2, h3, p, ul, ol {
+  margin: 0;
 }
 
-.tagline {
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-  line-height: 1.45;
-  margin-bottom: 4px;
-}
-
-.location {
-  color: var(--muted);
-  font-size: 0.88rem;
-  margin-bottom: 18px;
-}
-
-.contact {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px 0 18px;
-  margin-bottom: 20px;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.92rem;
-}
-
-.contact a {
-  color: var(--ink-soft);
-  word-break: break-word;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  line-height: 1.35;
-  padding: 2px 0;
-}
-
-.contact a::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-  opacity: 0.55;
-}
-
-.contact a:hover {
-  color: var(--accent);
-  border-bottom: 1px solid transparent;
-}
-
-.contact a:hover::before { opacity: 1; }
-
-.side-block {
-  margin-bottom: 22px;
-}
-
-.side-block h2 {
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 10px;
-}
-
-.side-block ul {
+ul[role="list"],
+ol[role="list"] {
   list-style: none;
   padding: 0;
 }
 
-.side-block li {
-  font-size: 0.92rem;
-  padding: 3px 0;
-  color: var(--ink-soft);
-  line-height: 1.45;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-.side-block .muted {
+sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  bottom: -0.22em;
+}
+
+cite {
+  font-style: italic;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Two link treatments, and only two.
+   Body links carry a name or sit inside a sentence (contact links, Recent,
+   patent numbers): ink-coloured text on an accent underline.
+   Utility links stand alone (DOIs, code, "Related", "Show all"): accent
+   colour, small sans or mono, underlined on hover.
+   The top bar's brand and section links are navigation, styled with the bar. */
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.links a,
+.related a,
+.link-button {
+  color: var(--accent);
+  text-decoration-color: transparent;
+}
+
+.links a:hover,
+.related a:hover,
+.link-button:hover {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* External links: a small arrow glued to the last word (it cannot wrap alone).
+   The word joiner that does the gluing gets empty alternative text, so it stays
+   out of the link's accessible name; the first line is for browsers without
+   that syntax. */
+a[target="_blank"]::after {
+  content: "\2060";
+  content: "\2060" / "";
+  margin-left: 0.28em;
+  padding-left: 0.62em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.75 9.25 9 3M4.25 2.75h5v5'/%3E%3C/svg%3E") center 58% / 0.62em 0.62em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.75 9.25 9 3M4.25 2.75h5v5'/%3E%3C/svg%3E") center 58% / 0.62em 0.62em no-repeat;
+  opacity: 0.8;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+/* keeps short atomic tokens such as "π-complex" or a page range on one line */
+.nw {
+  white-space: nowrap;
+}
+
+/* for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 0.875rem;
+  background: var(--ink);
+  color: var(--bg);
+  font: 500 0.875rem/1 var(--sans);
+  text-decoration: none;
+  border-radius: 3px;
+  transform: translateY(-300%);
+}
+
+.skip-link:hover {
+  color: var(--bg);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Small uppercase label used for "Contact", "Focus Areas", "Related", the
+   filter, and the short area name that opens a research-area cell. */
+.label,
+.area__key {
+  font: 600 0.6875rem/1.4 var(--sans);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--muted);
-  font-size: 0.82rem;
 }
 
-/* ================================================================
-   Main column
-   ================================================================ */
-.main {
-  max-width: var(--max-main);
-  min-width: 0;
+/* The area mark: a dot in the area's hue, always beside (or labelled with)
+   the area's name. Drawn as a border, so it also prints and survives
+   forced-colours mode. */
+.area-tag::before,
+.area__key::before,
+.chip[data-area]::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border: 0.25rem solid var(--area);
+  border-radius: 50%;
 }
 
-.section-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-  padding: 14px 0;
-  margin-bottom: 8px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.86rem;
+/* 3. Top bar --------------------------------------------------------------- */
+
+.topbar {
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: saturate(180%) blur(8px);
-  -webkit-backdrop-filter: saturate(180%) blur(8px);
-  z-index: 20;
+  z-index: 50;
+  background: var(--bg-bar);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--rule);
 }
 
-.section-nav a {
-  color: var(--muted);
-  border-bottom: none;
-  padding: 4px 0;
-  font-weight: 500;
-  position: relative;
+/* opaque while the section menu is open, so the page does not show through */
+.topbar:has(.nav.is-open) {
+  background: var(--bg);
 }
 
-.section-nav a:hover { color: var(--accent); }
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: var(--bar-h);
+}
 
-.section-nav a.active {
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-right: auto;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1.1875rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brand:hover {
   color: var(--accent);
 }
 
-.section-nav a.active::after {
+.nav__list {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0;
+}
+
+.nav__list a {
+  --link-h: 2.125rem;
+  --link-pad: 0.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--link-h);
+  padding-inline: var(--link-pad);
+  border-radius: 3px;
+  color: var(--muted);
+  font: 500 0.875rem/1 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__list a:focus-visible {
+  outline-offset: 0;
+}
+
+.nav__list a:hover {
+  color: var(--ink);
+}
+
+.nav__list a[aria-current] {
+  color: var(--ink);
+}
+
+/* the marker sits on the bar's bottom rule, under the link text */
+.nav__list a[aria-current]::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: -15px;
+  left: var(--link-pad);
+  right: var(--link-pad);
+  bottom: calc((var(--link-h) - var(--bar-h)) / 2 - 1px);
   height: 2px;
   background: var(--accent);
-  border-radius: 1px;
 }
+
+.nav__toggle,
+.theme-toggle {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav__toggle:hover,
+.theme-toggle:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.theme-toggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.0625rem;
+}
+
+.js .theme-toggle {
+  display: inline-flex;
+}
+
+/* Which icon shows is decided here, from the theme tokens, so it is already
+   right before script.js runs: moon in the light theme, sun in the dark one. */
+.theme-toggle .icon--moon {
+  display: var(--show-moon);
+}
+
+.theme-toggle .icon--sun {
+  display: var(--show-sun);
+}
+
+.nav__toggle {
+  gap: 0.375rem;
+  height: 2.25rem;
+  padding: 0 0.625rem 0 0.875rem;
+  border-radius: 999px;
+  font: 500 0.875rem/1 var(--sans);
+}
+
+.nav__toggle .icon {
+  transition: transform 0.2s ease;
+}
+
+.nav__toggle[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+/* 4. Hero ------------------------------------------------------------------
+   Source order is identity, contact, intro, focus areas (the phone order).
+   From 48rem up the grid sets contact and focus areas beside the intro. */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "identity identity"
+    "intro    contact"
+    "intro    focus";
+  column-gap: 3.5rem;
+  padding-block: 3rem;
+}
+
+.identity {
+  grid-area: identity;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "photo name"
+    "photo meta";
+  column-gap: 2.25rem;
+  row-gap: 0.875rem;
+  margin-bottom: 1.875rem;
+  padding-bottom: 2.125rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.portrait {
+  grid-area: photo;
+  align-self: center;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+  outline: 1px solid var(--rule-strong);
+  outline-offset: 5px;
+}
+
+/* The name has a cut of its own: Source Serif 4 at its display optical size,
+   weight 550, requested for these letters only (see index.html). No other rule
+   uses 550, so that small file is never asked for anything else. */
+h1 {
+  grid-area: name;
+  align-self: end;
+  margin-left: -0.03em; /* optical: pull the L's stem onto the text edge */
+  font-size: 4rem;
+  font-weight: 550;
+  line-height: 0.95;
+  letter-spacing: -0.028em;
+}
+
+.identity__meta {
+  grid-area: meta;
+  align-self: start;
+  font-family: var(--sans);
+}
+
+.role {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.secondary {
+  margin-top: 0.125rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.location .icon {
+  font-size: 0.9375rem;
+}
+
+.intro {
+  grid-area: intro;
+}
+
+.intro p {
+  font-size: 1.125rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.intro p + p {
+  margin-top: 0.95em;
+}
+
+.contact {
+  grid-area: contact;
+  padding-top: 0.4375rem; /* the label's cap height meets the intro's first line */
+}
+
+/* A two-column icon grid at every size; the e-mail address takes a full row. */
+.contact__list {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  column-gap: 0.75rem;
+  margin-top: 0.4375rem;
+  font: 0.9375rem/1.3 var(--sans);
+}
+
+.contact__email {
+  grid-column: 1 / -1;
+}
+
+.contact__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 100%;
+  min-height: 2rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* body-link treatment: the underline sits on the words, not on the icon */
+.contact__list a span {
+  min-width: 0;
+  overflow-wrap: anywhere; /* a long address must never widen the page */
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.contact__list a::after {
+  content: none;
+}
+
+.contact__list .icon {
+  color: var(--accent);
+  font-size: 1.0625rem;
+}
+
+.contact__list a:hover {
+  color: var(--accent);
+}
+
+.contact__list a:hover span {
+  text-decoration-color: currentColor;
+}
+
+.focus {
+  grid-area: focus;
+  margin-top: 1.75rem;
+}
+
+/* Numbered 01–05; the numerals share the column of the contact icons. */
+.focus__list {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.focus__list li {
+  display: grid;
+  grid-template-columns: 1.6875rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 0.25rem;
+  text-wrap: balance;
+}
+
+.focus__list li::before,
+.bib > .entry::before {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.focus__list li::before {
+  content: attr(data-n);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* 5. Sections & area filter ------------------------------------------------ */
 
 .section {
-  padding: 36px 0 28px;
-  scroll-margin-top: 80px;
+  position: relative;
+  padding-block: 3.25rem 3.75rem;
+  border-top: 1px solid var(--rule);
+  /* a jump from the nav parks the section rule just under the bar */
+  scroll-margin-top: -0.875rem;
 }
 
-.section + .section {
+/* A short heavy rule over the hairline marks the start of each section
+   (a border, not a background, so that it also prints). */
+.section::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 2.5rem;
+  border-top: 2px solid var(--ink);
+}
+
+h2 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+
+.section > h2,
+.section__head {
+  margin-bottom: 1.75rem;
+}
+
+h2.label {
+  font: 600 0.6875rem/1.4 var(--sans);
+  letter-spacing: 0.09em;
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+h3 {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.014em;
+}
+
+.filter {
+  display: none;
+  margin: -0.375rem 0 2.5rem;
+}
+
+.js .filter {
+  display: block;
+}
+
+.filter__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+}
+
+.filter__hint,
+.filter__status,
+.filter-note,
+.filter-empty {
+  color: var(--muted);
+  font: 0.8125rem/1.5 var(--sans);
+}
+
+.filter__hint {
+  font-size: 0.75rem;
+}
+
+/* always on its own line under the chips, so nothing jumps when the text
+   grows from "all" to an area's full name */
+.filter__status {
+  flex-basis: 100%;
+}
+
+.filter__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1.25rem;
+  margin-top: 0.625rem;
+}
+
+.filter__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 0.8125rem/1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+/* how many entries the area has; filled in by script.js */
+.chip__count {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.chip[aria-pressed="true"] .chip__count {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.filter-note strong {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.filter-empty {
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule);
+  font-size: 0.875rem;
+}
+
+.filter-empty .link-button {
+  margin-left: 0.375rem;
+}
+
+@media screen {
+  .is-filtered,
+  .is-empty {
+    display: none !important;
+  }
+}
+
+/* 6. Recent ---------------------------------------------------------------- */
+
+/* date | area | item — the area column stays empty for rows without one */
+.recent li {
+  display: grid;
+  grid-template-columns: 4.25rem 6.5rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 0.6875rem;
   border-top: 1px solid var(--rule);
 }
 
-.section h2 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.75rem;
-  color: var(--ink);
-  letter-spacing: -0.015em;
-  margin-bottom: 20px;
-  position: relative;
-  padding-left: 16px;
-  text-align: left;
+.recent li:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 
-.section h2::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.3em;
-  bottom: 0.3em;
-  width: 4px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
-}
-
-.section p {
-  margin-bottom: 14px;
-  color: var(--ink-soft);
-  text-align: left;
-}
-
-.section p:last-child { margin-bottom: 0; }
-
-/* ================================================================
-   Experience
-   ================================================================ */
-.entry {
-  margin-bottom: 32px;
-  padding-left: 16px;
-  border-left: 2px solid var(--rule-soft);
-}
-
-.entry:last-child { margin-bottom: 0; }
-
-.entry-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 6px;
-}
-
-.entry-head h3 {
-  font-size: 1.12rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.sub-entry {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin: 6px 0 2px;
-}
-
-.sub-entry h4 {
-  font-size: 0.98rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-}
-
-.meta {
-  font-size: 0.84rem;
+.recent time {
   color: var(--muted);
+  font: 500 0.8125rem/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.recent .area-tag {
+  grid-column: 2;
+}
+
+.recent p {
+  grid-column: 3;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.45;
+  text-wrap: pretty; /* no single word left alone on a second line */
+}
+
+/* 7. Ruled cells (research areas, software) -------------------------------- */
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4.5rem;
+  /* one vertical hairline down the middle, independent of how many cells show */
+  background: linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* content runs from the top of each cell; nothing is pinned to its bottom */
+.cell {
+  padding-block: 1.5rem 1.875rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* a research area opens with a rule in its own hue */
+.area {
+  padding-top: calc(1.5rem - 1px);
+  border-top: 2px solid var(--area);
+}
+
+/* the area's short name, as on the filter chips and the entry tags */
+.area__key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.area h3 {
+  margin: 0.625rem 0 0.625rem;
+  text-wrap: balance;
+}
+
+.area__text,
+.tool__text {
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.area .label {
+  margin-top: 1.25rem;
+}
+
+/* Related entries: full-width rows on hairlines, a "further down this page"
+   arrow at the row's edge. */
+.related {
+  margin-top: 0.4375rem;
+  border-top: 1px solid var(--rule);
+  font: 500 0.875rem/1.35 var(--sans);
+}
+
+.related li + li {
+  border-top: 1px solid var(--rule);
+}
+
+/* The link reaches a little past the column on both sides, so the focus ring
+   (drawn on the box: rows are stacked, there is no room for an offset) clears
+   the label and the arrow. */
+.related a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.25rem;
+  margin-inline: -0.375rem;
+  padding: 0.4375rem 0.375rem;
+  text-wrap: balance;
+}
+
+.related a:focus-visible {
+  outline-offset: 0;
+}
+
+.related a::after {
+  content: "";
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2v8M2.75 6.75 6 10l3.25-3.25'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2v8M2.75 6.75 6 10l3.25-3.25'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.related a:hover::after {
+  background-color: currentColor;
+  transform: translateY(2px);
+}
+
+.tool .entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+}
+
+.tool h3 {
+  margin: 0.75rem 0 0.5rem;
+  text-wrap: balance;
+}
+
+.tool__stack {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font: 0.8125rem/1.5 var(--sans);
+}
+
+.tool .links {
+  margin-top: 0.375rem;
+}
+
+/* 8. Bibliography (publications, patents) ---------------------------------- */
+
+.group + .group {
+  margin-top: 3.25rem;
+}
+
+.group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.875rem;
+}
+
+.group__note,
+.group__closing {
+  color: var(--muted);
+  font: 0.8125rem/1.5 var(--sans);
+}
+
+.group__closing {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.bib > .entry {
+  display: grid;
+  grid-template-columns: 0 minmax(0, 1fr) var(--meta-col);
+  align-items: baseline;
+  padding-block: 1.25rem 1.375rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* The entry's number is written in the markup (data-n), so it stays the same
+   while a filter hides its neighbours. It hangs in the left margin on wide
+   screens. */
+.bib > .entry::before {
+  content: attr(data-n);
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  margin-right: 1.125rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* title, citation line and summary share one measure, so their right edges agree */
+.bib .entry__body {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: var(--measure);
+}
+
+.bib .entry__meta {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4375rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.4375rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  color: var(--ink-2);
+  font: 600 0.6875rem/1 var(--sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.area-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--muted);
+  font: 500 0.75rem/1.2 var(--sans);
+  white-space: nowrap;
+}
+
+.entry__title {
+  display: block;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+
+.entry__cite {
+  margin-top: 0.3125rem;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Authors, then the source. The source stays in one piece while it fits and
+   otherwise starts a line of its own, so a citation breaks between the two
+   rather than in the middle of "volume (issue), pages". */
+.entry__src {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+.entry__cite .me {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.entry__cite strong {
+  font-weight: 600;
+}
+
+.patent-no {
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+
+/* inside a sentence, before a comma: no trailing arrow */
+a.patent-no::after {
+  content: none;
+}
+
+.entry__summary {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.375rem;
+  margin-top: 0.5625rem;
+  font: 500 0.8125rem/1.5 var(--sans);
+}
+
+.links .doi {
+  font: 400 0.78125rem/1.6 var(--mono);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere; /* a long identifier must never widen the page */
+}
+
+/* Brief highlight on the entry a link has just jumped to. */
+@keyframes target-flash {
+  from {
+    background-color: var(--tint);
+    box-shadow: 0 0 0 0.75rem var(--tint);
+  }
+  to {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.75rem transparent;
+  }
+}
+
+.entry:target,
+.job:target,
+.group:target {
+  animation: target-flash 2.4s ease-out 0.2s 1 backwards;
+}
+
+/* where the numeral hangs in the margin, the flash reaches out to include it */
+@keyframes target-flash-numbered {
+  from {
+    background-color: var(--tint);
+    box-shadow: 0 0 0 0.75rem var(--tint), -1.5rem 0 0 0.75rem var(--tint);
+  }
+  to {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.75rem transparent, -1.5rem 0 0 0.75rem transparent;
+  }
+}
+
+@media (min-width: 64rem) {
+  .bib > .entry:target {
+    animation-name: target-flash-numbered;
+  }
+}
+
+/* 9. Experience, education block, footer ------------------------------------ */
+
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  align-items: baseline;
+  padding-block: 1.5rem 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.job:last-of-type {
+  padding-bottom: 0;
+}
+
+.job h3 {
+  font-size: 1.375rem;
+}
+
+.job__dates,
+.roles__dates,
+.edu__dates {
+  color: var(--muted);
+  font: 0.8125rem/1.4 var(--sans);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.entry ul {
-  margin-top: 10px;
-  padding-left: 18px;
-  list-style: disc;
-  color: var(--ink-soft);
+.job__dates {
+  text-align: right;
 }
 
-.entry li {
-  margin-bottom: 5px;
-  padding-left: 2px;
+.roles {
+  grid-column: 1 / -1;
+  margin-top: 0.625rem;
 }
 
-/* ================================================================
-   Education
-   ================================================================ */
-.education {
-  list-style: none;
-  padding: 0;
-}
-
-.education li {
+.roles li {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--rule);
-  color: var(--ink-soft);
   flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 0.1875rem;
 }
 
-.education li:last-child { border-bottom: none; }
-
-.education strong { color: var(--ink); font-weight: 600; }
-
-/* ================================================================
-   Publications & Patents
-   ================================================================ */
-.pub-list {
-  list-style: decimal;
-  padding-left: 22px;
+.roles__title {
+  font: 500 0.9375rem/1.45 var(--sans);
 }
 
-.pub-list li {
-  margin-bottom: 16px;
-  color: var(--ink-soft);
-  padding-left: 4px;
-  line-height: 1.55;
+.bullets {
+  grid-column: 1 / -1;
+  max-width: 46rem;
+  margin-top: 0.875rem;
+  padding-left: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-.pub-list li::marker {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-#patents .pub-list { list-style: none; padding-left: 0; }
-#patents .pub-list li { padding-left: 0; }
-
-.pub-title {
-  display: block;
-  color: var(--ink);
-  font-weight: 500;
-  margin-bottom: 2px;
-}
-
-.pub-authors,
-.pub-venue {
-  display: block;
-  font-size: 0.92rem;
-}
-
-.pub-venue em { color: var(--ink); font-style: italic; }
-
-.doi {
-  display: inline-block;
-  margin-top: 2px;
-  font-size: 0.82rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  padding: 2px 8px;
-  background: var(--accent-tint);
-  border-radius: 4px;
-  border: none !important;
-}
-
-.doi:hover {
-  background: #dce6f2;
-  border: none !important;
-}
-
-.note {
-  margin-top: 18px;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-/* ================================================================
-   Projects
-   ================================================================ */
-.project-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.project {
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  padding: 22px 24px;
-  background: var(--bg);
-  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+.bullets li {
   position: relative;
-  overflow: hidden;
+  padding-left: 1.375rem;
+  text-wrap: pretty;
 }
 
-.project::before {
+.bullets li + li {
+  margin-top: 0.375rem;
+}
+
+/* a short dash instead of a disc */
+.bullets li::before {
   content: "";
   position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
-  opacity: 0;
-  transition: opacity .2s ease;
+  left: 0;
+  top: 0.8em;
+  width: 0.625rem;
+  border-top: 1px solid var(--muted);
 }
 
-.project:hover {
-  border-color: var(--accent-2);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+.compact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: 4.5rem;
+  row-gap: 2.5rem;
 }
 
-.project:hover::before { opacity: 1; }
-
-.project h3 {
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 10px;
+.section--compact h2 {
+  margin-bottom: 1rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.014em;
 }
 
-.project p {
-  font-size: 0.94rem;
-  margin-bottom: 10px;
-  color: var(--ink-soft);
+.compact__side h2:not(:first-child) {
+  margin-top: 2.25rem;
 }
 
-.project .stack {
-  font-size: 0.8rem;
-  color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  margin-bottom: 4px;
-}
-
-.project-links {
-  margin-top: 4px;
-  font-size: 0.9rem;
-}
-
-.project-links a { font-weight: 500; }
-
-/* ================================================================
-   Footer
-   ================================================================ */
-.footer {
-  padding: 28px 0 0;
-  margin-top: 20px;
+.edu li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.6875rem;
   border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.86rem;
-  text-align: left;
 }
 
-.footer p { margin: 0; }
+.edu__school {
+  grid-column: 1;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
 
-/* ================================================================
-   Responsive
-   ================================================================ */
-@media (max-width: 900px) {
-  :root { --gap: 40px; }
-  .page {
-    grid-template-columns: 1fr;
-    padding: 40px 24px;
+.edu__degree {
+  grid-column: 1;
+  margin-top: 0.125rem;
+  color: var(--ink-2);
+  font: 0.875rem/1.45 var(--sans);
+}
+
+.edu__dates {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.plain li {
+  padding-block: 0.6875rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.plain__note {
+  color: var(--muted);
+  font: 0.875rem/1.4 var(--sans);
+}
+
+.edu li:last-child,
+.plain li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.footer {
+  margin-top: 1rem;
+  color: var(--muted);
+  font: 0.8125rem/1.5 var(--sans);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.75rem 3rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* 10. Responsive ----------------------------------------------------------- */
+
+/* No room in the margin: bring the hanging numbers inside the column. */
+@media (max-width: 63.99rem) {
+  .bib > .entry {
+    grid-template-columns: 1.875rem minmax(0, 1fr) var(--meta-col);
   }
-  .sidebar {
+
+  .bib > .entry::before {
+    justify-self: start;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 53.99rem) {
+  .nav__list {
+    gap: 0.125rem;
+  }
+
+  .hero {
+    column-gap: 2.5rem;
+  }
+
+  .intro p {
+    font-size: 1.0625rem;
+  }
+
+  .cells {
+    column-gap: 3.5rem;
+  }
+
+  .compact {
+    column-gap: 3.5rem;
+  }
+}
+
+/* Below 48rem: the hero stacks in source order (identity, contact, intro,
+   focus areas) and the link row becomes a section menu. The menu needs
+   JavaScript; without it the links simply wrap under the name and the bar is
+   not sticky. */
+@media (max-width: 47.99rem) {
+  .hero {
+    display: block;
+  }
+
+  .identity {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  /* contact links directly under the role and location lines, as a ruled band */
+  .contact {
+    margin-top: 1.5rem;
+    padding-block: 0.375rem;
+    border-block: 1px solid var(--rule);
+  }
+
+  .contact .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .contact__list {
+    margin-top: 0;
+  }
+
+  .intro {
+    margin-top: 1.75rem;
+  }
+
+  .js .nav__toggle {
+    display: inline-flex;
+  }
+
+  /* Never taller than the space under the bar: in a short viewport (a phone
+     on its side, a desktop window at 400% zoom) the menu scrolls inside
+     itself, so every link can be reached and seen. */
+  .js .nav__list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100vh - var(--bar-h) - 1px);
+    max-height: calc(100dvh - var(--bar-h) - 1px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.375rem var(--gutter) 0.875rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 1.25rem 1.5rem -1.25rem var(--shadow);
+  }
+
+  .js .nav.is-open .nav__list {
+    display: flex;
+  }
+
+  .js .nav__list li {
+    flex: none;
+  }
+
+  .js .nav__list li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .js .nav__list a {
+    --link-h: var(--tap);
+    --link-pad: 0.875rem;
+    font-size: 0.9375rem;
+  }
+
+  .js .nav__list a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .js .nav__list a[aria-current]::after {
+    top: 0.875rem;
+    bottom: 0.875rem;
+    left: 0;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  html:not(.js) .topbar {
     position: static;
-    padding-bottom: 8px;
+  }
+
+  html:not(.js) .topbar__inner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-block: 0.25rem 0.375rem;
+  }
+
+  html:not(.js) .nav {
+    flex-basis: 100%;
+  }
+
+  html:not(.js) .nav__list {
+    flex-wrap: wrap;
+    gap: 0 0.125rem;
+    margin-inline: -0.5rem;
+  }
+
+  html:not(.js) .nav__list a[aria-current]::after {
+    bottom: 0.25rem;
+  }
+
+  html:not(.js) {
+    scroll-padding-top: 1rem;
+  }
+}
+
+/* Wide phone to small tablet: the band is wide enough for three columns sized
+   to their links, so it is two rows deep and not a half-empty four. */
+@media (min-width: 35rem) and (max-width: 47.99rem) {
+  .contact__list {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    column-gap: 2.25rem;
+  }
+
+  .contact__email {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  :root {
+    --gutter: 1.25rem;
+  }
+
+  body {
+    font-size: 1rem;
+  }
+
+  .topbar__inner {
+    gap: 0.5rem;
+  }
+
+  .hero {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .identity {
+    grid-template-areas:
+      "photo name"
+      "meta meta";
+    column-gap: 1.125rem;
+    row-gap: 1.125rem;
+    align-items: center;
+  }
+
+  .portrait {
+    width: 4.75rem;
+    height: 4.75rem;
+    outline-offset: 4px;
+    margin: 5px;
+  }
+
+  h1 {
+    align-self: center;
+    font-size: 2.875rem;
+  }
+
+  .role {
+    font-size: 1rem;
+  }
+
+  .contact {
+    margin-top: 1.25rem;
+  }
+
+  .intro {
+    margin-top: 1.5rem;
+  }
+
+  .intro p {
+    font-size: 1.0625rem;
+    line-height: 1.62;
+  }
+
+  .focus__list {
+    font-size: 0.9375rem;
+  }
+
+  /* Section openers, tightened: the short bar and hairline, then the heading,
+     then the content. The first row's own top rule is dropped. */
+  .section {
+    padding-block: 1.75rem 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.625rem;
+  }
+
+  .section > h2,
+  .section__head {
+    margin-bottom: 0.625rem;
+  }
+
+  h3,
+  .job h3 {
+    font-size: 1.1875rem;
+  }
+
+  .recent li:first-child,
+  .job:first-of-type,
+  .edu li:first-child,
+  .plain li:first-child {
+    border-top: 0;
+  }
+
+  /* date and area on one line (the area drops under the date if the line is
+     too short for both), the item under them */
+  .recent li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 0.625rem;
+  }
+
+  .recent p {
+    flex-basis: 100%;
+    min-width: 0; /* a long word breaks instead of widening the row */
+  }
+
+  .cells {
+    grid-template-columns: minmax(0, 1fr);
+    background: none;
+  }
+
+  /* one column: a hairline between cells, none above the first one showing */
+  .cell,
+  .area {
+    padding-block: 1.375rem 1.5rem;
+    border-top: 0;
+  }
+
+  .cell:not(.is-filtered) ~ .cell:not(.is-filtered) {
+    border-top: 1px solid var(--rule);
+  }
+
+  /* between research areas that divider is the area's own rule, as on wide
+     screens; the first area, right under the heading, opens with its dot */
+  .cells > .area.cell ~ .area.cell {
+    padding-top: calc(1.375rem - 1px);
+    border-top: 2px solid var(--area);
+  }
+
+  .section > .cells > .cell:first-child {
+    padding-top: 0.5rem;
+  }
+
+  /* A section ends on its last line of text, with no trailing rule or padding
+     of its own, so the space above every section rule is about the same. */
+  .recent li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .section > .cells {
+    border-bottom: 0;
+  }
+
+  .section > .cells > .cell:last-child,
+  .section > .bib > .entry:last-child {
+    padding-bottom: 0;
+  }
+
+  .section > .bib > .entry:nth-last-child(1 of :not(.is-filtered)) {
+    padding-bottom: 0;
+  }
+
+  .section > .cells > .area:last-child .related {
+    margin-bottom: -0.6875rem; /* the last 44px row carries its own space */
+  }
+
+  /* the "Area: … Show all" note always goes under the heading, never beside it */
+  .filter-note {
+    flex-basis: 100%;
+  }
+
+  .filter {
+    margin: 0 0 1.5rem;
+  }
+
+  .group + .group {
+    margin-top: 2rem;
+  }
+
+  .group__head {
+    padding-bottom: 0;
+  }
+
+  .bib > .entry {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    row-gap: 0.5rem;
+    padding-block: 1.125rem 1.25rem;
+    border-top: 0;
+  }
+
+  .bib > .entry:not(.is-filtered) ~ .entry:not(.is-filtered) {
+    border-top: 1px solid var(--rule);
+  }
+
+  .bib .entry__meta {
+    grid-column: 2;
+    grid-row: 1;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0.375rem 0.75rem;
+  }
+
+  .bib .entry__body {
+    grid-row: 2;
+  }
+
+  .entry__title {
+    font-size: 1.0625rem;
+  }
+
+  /* The column is too narrow to keep the source in one piece: it runs on
+     after the authors and the citation wraps as ordinary text. */
+  .entry__cite {
+    text-wrap: pretty;
+  }
+
+  .entry__src {
+    display: inline;
+    text-wrap: inherit;
+  }
+
+  /* An entry with more than one link (the preprints): the links would stack
+     at this width anyway, so they are set as ruled rows like the Related
+     lists, with the arrow at the row's edge. */
+  .bib .links:has(li + li) {
+    display: block;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .bib .links:has(li + li) li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .bib .links:has(li + li) a {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.1875rem;
+    padding-block: 1.25rem 1.5rem;
+  }
+
+  .job:first-of-type {
+    padding-top: 0.5rem;
+  }
+
+  .job__dates {
+    text-align: left;
+  }
+
+  .roles {
+    margin-top: 0.75rem;
+  }
+
+  /* title over dates for every role, so the rows match */
+  .roles li {
+    display: block;
+    padding-block: 0.25rem;
+  }
+
+  .roles__dates {
+    display: block;
+  }
+
+  .compact {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+  }
+
+  .section--compact h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+  }
+
+  .compact__side h2:not(:first-child) {
+    margin-top: 2rem;
+  }
+
+  .footer__inner {
+    padding-block: 1.5rem 2.25rem;
+  }
+}
+
+/* Very narrow, or a very large default font size: one column of contact
+   links, and nothing may refuse to wrap. */
+@media (max-width: 19.99rem) {
+  .contact__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chip {
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding-block: 0.375rem;
+    row-gap: 0.125rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .nw,
+  .entry__cite .me,
+  .chip,
+  .badge,
+  .area-tag,
+  .job__dates,
+  .roles__dates,
+  .edu__dates {
+    white-space: normal;
+  }
+
+  .area-tag,
+  .area__key,
+  .links a {
+    overflow-wrap: anywhere;
+  }
+
+  .nav__toggle .nav__current {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nav__toggle {
+    padding-inline: 0.625rem;
+  }
+
+  .edu li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .edu__dates {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* Touch ---------------------------------------------------------------------
+   On small screens and coarse pointers every stand-alone link or button is at
+   least 44px tall. The extra height is padding inside the control, and the
+   spacing around it is taken back, so the vertical rhythm stays the same. */
+
+@media (max-width: 47.99rem), (pointer: coarse) {
+  :root {
+    --bar-h: 3.5rem;
+  }
+
+  .skip-link {
+    padding-block: 0.9375rem;
+  }
+
+  .theme-toggle {
+    width: var(--tap);
+    height: var(--tap);
+  }
+
+  .nav__toggle {
+    height: var(--tap);
+  }
+
+  .nav__list a {
+    --link-h: var(--tap);
+  }
+
+  .contact__list a,
+  .related a,
+  .chip {
+    min-height: var(--tap);
+  }
+
+  .chip {
+    padding-inline: 0.875rem;
+  }
+
+  .links {
+    gap: 0 1.5rem;
+    margin-top: 0;
+    margin-bottom: -0.6875rem;
+  }
+
+  .tool .links {
+    margin-top: 0;
+  }
+
+  .links a,
+  .link-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  .filter-note,
+  .filter-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+
+  .filter-empty {
+    padding-block: 0.125rem;
+  }
+
+  .filter-empty .link-button,
+  .filter-note strong {
+    margin: 0;
+  }
+
+  /* Links inside a sentence get the same reach: vertical padding on an inline
+     box enlarges the hit area without moving any text. It is dropped while a
+     keyboard focus ring shows, so the ring still hugs the words. The link is
+     lifted above the lines around it, or their text would take the taps that
+     land on its padding. */
+  .recent a,
+  .patent-no,
+  .group__closing a {
+    position: relative;
+    z-index: 1;
+  }
+
+  .recent a:not(:focus-visible),
+  .patent-no:not(:focus-visible),
+  .group__closing a:not(:focus-visible) {
+    padding-block: 0.75rem;
+  }
+}
+
+/* Motion ------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* keep the jump target marked, without animating it */
+  .entry:target,
+  .job:target,
+  .group:target {
+    animation: none;
+    background-color: var(--tint);
+    box-shadow: 0 0 0 0.75rem var(--tint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 64rem) {
+  .bib > .entry:target {
+    box-shadow: 0 0 0 0.75rem var(--tint), -1.5rem 0 0 0.75rem var(--tint);
+  }
+}
+
+/* Forced colours (Windows high contrast) ------------------------------------
+   Backgrounds are replaced by the system there, so state that is carried by a
+   fill needs another carrier. */
+
+@media (forced-colors: active) {
+  /* pressed filter chip: the system's selection colours */
+  .chip[aria-pressed="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .chip[aria-pressed="true"]::before {
+    border-color: HighlightText;
+  }
+
+  .chip[aria-pressed="true"] .chip__count {
+    opacity: 1;
+  }
+
+  /* current section: a real border instead of the filled marker; the padding
+     gives way to it, so the link keeps its width and nothing shifts */
+  .nav__list a[aria-current] {
+    padding-inline: calc(var(--link-pad) - 1px);
+    border: 1px solid CanvasText;
+  }
+
+  .nav__list a[aria-current]::after {
+    content: none;
+  }
+
+  /* icons painted through a mask: give them a system colour */
+  a[target="_blank"]::after,
+  .related a::after,
+  .related a:hover::after {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}
+
+/* Print: a clean, compact CV ---------------------------------------------- */
+
+@media print {
+  @page {
+    margin: 14mm 15mm;
+  }
+
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --tint: transparent;
+    --ink: #000;
+    --ink-2: #222;
+    --muted: #555;
+    --rule: #cfcfcf;
+    --rule-strong: #999;
+    --accent: #000;
+    --accent-strong: #000;
+    --underline: transparent;
+    --area-semiconductor: #3d6d99;
+    --area-ai-science: #a0507a;
+    --area-geometry: #94700f;
+    --area-chemistry: #4c7a48;
+    --gutter: 0rem;
+  }
+
+  /* 9pt and an unbroken Patents section: on A4 the CV is three pages, the
+     breaks falling before Publications and before Software. */
+  html {
+    font-size: 9pt;
+  }
+
+  #patents {
+    break-inside: avoid;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+
+  .skip-link,
+  .topbar,
+  .filter,
+  .filter-note,
+  .filter-empty,
+  .related,
+  .area .label,
+  .recent .area-tag {
+    display: none !important;
+  }
+
+  .wrap {
+    width: 100%;
+  }
+
+  a,
+  .links a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a[target="_blank"]::after {
+    content: " <" attr(href) ">";
+    margin: 0;
+    padding: 0;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    opacity: 1;
+    color: var(--muted);
+    font: 400 0.82em/1.3 var(--mono);
+    letter-spacing: -0.02em;
+    word-break: break-all;
+  }
+
+  /* these labels already spell out the identifier or address */
+  a.doi::after,
+  a.patent-no::after {
+    content: none;
+  }
+
+  a.same-site::after {
+    content: " <https://lulelaboratory.github.io/" attr(href) ">";
+  }
+
+  /* full-width lines: keep each address in one piece */
+  .group__closing a::after {
+    white-space: nowrap;
+    word-break: normal;
+  }
+
+  /* identity across the top, intro beside the contact addresses,
+     focus areas in a row underneath */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "identity identity"
+      "intro    contact"
+      "focus    focus";
+    column-gap: 2rem;
+    padding-block: 0 1.25rem;
+  }
+
+  .identity {
+    grid-template-areas:
+      "photo name"
+      "photo meta";
+    column-gap: 1.5rem;
+    row-gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--rule);
   }
-  .portrait {
-    width: 160px;
-    height: 160px;
-  }
-  .section-nav {
-    position: static;
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    margin-top: 8px;
-  }
-  .section-nav a.active::after { bottom: -8px; }
-}
 
-@media (max-width: 520px) {
-  body { font-size: 15px; }
-  .name { font-size: 1.7rem; }
-  .section h2 { font-size: 1.4rem; }
-  .page { padding: 28px 18px; }
-  .portrait { width: 140px; height: 140px; }
-  .entry { padding-left: 12px; }
-  .section { padding: 28px 0 22px; }
+  .portrait {
+    width: 5.25rem;
+    height: 5.25rem;
+    margin: 0;
+    outline: none;
+  }
+
+  h1 {
+    align-self: end;
+    font-size: 2.6rem;
+  }
+
+  .intro {
+    margin-top: 0;
+  }
+
+  .intro p {
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  .contact {
+    margin-top: 0;
+    padding-block: 0.25rem 0;
+    border: 0;
+  }
+
+  .contact .label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip-path: none;
+  }
+
+  .contact__list {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .contact__list li + li {
+    margin-top: 0.2rem;
+  }
+
+  .contact__list a {
+    display: block;
+    min-height: 0;
+  }
+
+  .contact__list .icon {
+    display: none;
+  }
+
+  .contact__list a[target="_blank"]::after {
+    content: attr(href);
+    display: block;
+  }
+
+  .focus {
+    margin-top: 0.9rem;
+  }
+
+  .focus__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 1rem;
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+  }
+
+  .focus__list li {
+    display: block;
+    padding-block: 0.3rem 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .focus__list li::before {
+    display: block;
+    margin-bottom: 0.1rem;
+  }
+
+  .section {
+    padding-block: 0.9rem 1rem;
+  }
+
+  h2,
+  .section--compact h2 {
+    font-size: 1.45rem;
+  }
+
+  .section > h2,
+  .section__head {
+    margin-bottom: 0.6rem;
+    break-after: avoid;
+  }
+
+  h3,
+  .job h3 {
+    font-size: 1.12rem;
+    break-after: avoid;
+  }
+
+  .recent li,
+  .recent li:first-child {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    padding-block: 0.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .recent p {
+    grid-column: 2;
+  }
+
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    background: none;
+  }
+
+  .cell,
+  .section > .cells > .cell:first-child {
+    padding-block: 0.6rem 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .area,
+  .section > .cells > .area:first-child {
+    border-top: 2px solid var(--area);
+  }
+
+  .area h3,
+  .tool h3 {
+    margin-block: 0.3rem;
+  }
+
+  .area__text,
+  .tool__text,
+  .entry__cite,
+  .bullets {
+    font-size: 0.95rem;
+    line-height: 1.42;
+  }
+
+  .tool__stack {
+    margin-top: 0.4rem;
+  }
+
+  .group + .group {
+    margin-top: 1rem;
+  }
+
+  .group__head {
+    padding-bottom: 0.3rem;
+    break-after: avoid;
+  }
+
+  .bib > .entry {
+    grid-template-columns: 1.6rem minmax(0, 1fr) 6.5rem;
+    row-gap: 0;
+    padding-block: 0.45rem 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .bib > .entry::before {
+    justify-self: start;
+    margin: 0;
+  }
+
+  .bib .entry__meta {
+    grid-column: 3;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.2rem;
+  }
+
+  .bib .entry__body {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .entry__title {
+    font-size: 1.02rem;
+    line-height: 1.3;
+  }
+
+  .entry__summary {
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .links,
+  .tool .links {
+    gap: 0.1rem 1.25rem;
+    margin-block: 0.2rem 0;
+  }
+
+  .links a {
+    display: inline;
+    min-height: 0;
+  }
+
+  .job,
+  .job:first-of-type {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 0.6rem 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .job__dates {
+    text-align: right;
+  }
+
+  .roles,
+  .bullets {
+    margin-top: 0.3rem;
+  }
+
+  .roles li {
+    display: flex;
+    padding-block: 0.1rem;
+  }
+
+  .roles__dates {
+    display: inline;
+  }
+
+  .bullets {
+    max-width: none;
+  }
+
+  .bullets li + li {
+    margin-top: 0.1rem;
+  }
+
+  .compact {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+
+  .section--compact h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .compact__side h2:not(:first-child) {
+    margin-top: 0.9rem;
+  }
+
+  .edu li,
+  .plain li,
+  .edu li:first-child,
+  .plain li:first-child {
+    padding-block: 0.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .footer {
+    margin-top: 0;
+  }
+
+  .footer__inner {
+    padding-block: 0.6rem 0;
+  }
+
+  .entry,
+  .job,
+  .cell,
+  .compact,
+  .recent li,
+  .edu li,
+  .plain li {
+    break-inside: avoid;
+  }
+
+  .entry:target,
+  .job:target,
+  .group:target {
+    animation: none;
+    background: none;
+    box-shadow: none;
+  }
 }

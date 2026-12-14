@@ -1,307 +1,654 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-adsense-account" content="ca-pub-7127569160391563" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Le Lu — Member of Technical Staff at TSMC. PhD in Chemistry (Tsinghua). Working on AI for Science and CMP simulation." />
-  <title>Le Lu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-adsense-account" content="ca-pub-7127569160391563" />
+  <title>Le Lu — AI for Science, CMP Simulation &amp; Discrete Geometry</title>
+  <meta name="description" content="Le Lu — Member of Technical Staff at TSMC, PhD in Chemistry (Tsinghua), MS-AI student at CU Boulder. AI for Science, CMP simulation, and discrete &amp; computational geometry." />
+  <link rel="canonical" href="https://lulelaboratory.github.io/" />
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Le Lu — AI for Science, CMP Simulation &amp; Discrete Geometry" />
+  <meta property="og:description" content="Le Lu — Member of Technical Staff at TSMC, PhD in Chemistry (Tsinghua), MS-AI student at CU Boulder. AI for Science, CMP simulation, and discrete &amp; computational geometry." />
+  <meta property="og:url" content="https://lulelaboratory.github.io/" />
+  <meta property="og:image" content="https://lulelaboratory.github.io/images/profile.jpg" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Before first paint: flag that scripting is on and apply a saved theme (no flash).
+       If script.js cannot load, or loads but does not run, drop the flag again so the
+       no-JavaScript layout shows. Other scripts failing (an ad tag, an extension) change nothing. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) { /* storage unavailable: keep following the system setting */ }
+      // script.js could not be fetched
+      document.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT' && /(^|\/)script\.js(\?|$)/.test(e.target.getAttribute('src') || '')) root.classList.remove('js'); }, true);
+      // script.js is deferred, so it has run by now; its last statement sets "js-ready"
+      document.addEventListener('DOMContentLoaded', function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); });
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20260418" />
+  <!-- Only the cuts the page uses: Inter 400/500/600; Source Serif 4 400/600 and
+       400 italic, at one fixed optical size (20) instead of the whole optical-size axis. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,20,400;0,20,600;1,20,400&amp;display=swap" rel="stylesheet" />
+  <!-- The name alone is set in the display optical size (60): a 2 kB file holding just its
+       distinct characters (space, L, e, u), at a weight (550) nothing else uses, so it
+       cannot stand in for the text cuts. -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@60,550&amp;text=%20Leu&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261214" />
+
+  <script src="script.js?v=20261214" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Le Lu",
+    "url": "https://lulelaboratory.github.io/",
+    "image": "https://lulelaboratory.github.io/images/profile.jpg",
+    "jobTitle": "Member of Technical Staff",
+    "worksFor": { "@type": "Organization", "name": "TSMC" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tsinghua University" },
+    "sameAs": [
+      "https://www.linkedin.com/in/lulelaboratory/",
+      "https://github.com/lulelaboratory",
+      "https://orcid.org/0000-0003-2022-9825",
+      "https://scholar.google.com/citations?user=kQF9vdgAAAAJ",
+      "https://lulelaboratory.blogspot.com/"
+    ]
+  }
+  </script>
 </head>
-<body>
-  <div class="page">
-    <aside class="sidebar">
-      <img class="portrait" src="images/profile.jpg" alt="Portrait of Le Lu" />
-      <h1 class="name">Le Lu</h1>
-      <p class="role">Member of Technical Staff @ TSMC</p>
-      <p class="tagline">PhD in Chemistry · AI for Science &amp; CMP Simulation</p>
-      <p class="location">Hsinchu City, Taiwan</p>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <span id="new-tab" hidden>opens in a new tab</span>
 
-      <nav class="contact" aria-label="Contact">
-        <a href="mailto:lulelaboratory@gmail.com">lulelaboratory@gmail.com</a>
-        <a href="https://www.linkedin.com/in/lulelaboratory/" rel="me noopener" target="_blank">LinkedIn</a>
-        <a href="https://github.com/lulelaboratory" rel="me noopener" target="_blank">GitHub</a>
-        <a href="https://orcid.org/0000-0003-2022-9825" rel="me noopener" target="_blank">ORCID</a>
-        <a href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ" rel="me noopener" target="_blank">Google Scholar</a>
-        <a href="https://lulelaboratory.blogspot.com/" rel="me noopener" target="_blank">Blog</a>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top">Le Lu</a>
+
+      <nav class="nav" aria-label="Sections">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+          <span class="sr-only">Sections: </span><span class="nav__current">Contents</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <ul class="nav__list" id="nav-list" role="list">
+          <li><a href="#recent">Recent</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#patents">Patents</a></li>
+          <li><a href="#software">Software</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+        </ul>
       </nav>
 
-      <section class="side-block">
-        <h2>Top Skills</h2>
-        <ul>
-          <li>Deep Learning Network Deployment</li>
-          <li>Data Science</li>
-          <li>Artificial Intelligence (AI)</li>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Toggle dark theme">
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z" /></svg>
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 1. Identity + intro -->
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="identity">
+        <img class="portrait" src="images/profile.jpg" alt="Portrait of Le Lu" width="756" height="756" decoding="async" fetchpriority="high" />
+        <h1 id="name">Le Lu</h1>
+        <div class="identity__meta">
+          <p class="role">Member of Technical Staff @ TSMC</p>
+          <p class="secondary">PhD in Chemistry · MS-AI student, University of Colorado Boulder</p>
+          <p class="location">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.25" /></svg>
+            Hsinchu City, Taiwan
+          </p>
+        </div>
+      </div>
+
+      <!-- Source order is the phone order: identity, contact, intro, focus areas.
+           Wider screens place contact and focus areas beside the intro (CSS grid). -->
+      <div class="contact">
+        <h2 class="label" id="contact-h">Contact</h2>
+        <ul class="contact__list" role="list" aria-labelledby="contact-h">
+          <li class="contact__email">
+            <a href="mailto:lulelaboratory@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7.5 8.5 6 8.5-6" /></svg>
+              <span>lulelaboratory@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/lulelaboratory/" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.6c0-1.9 1.1-3.1 2.6-3.1s2.4 1 2.4 3V17" /></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/lulelaboratory" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://orcid.org/0000-0003-2022-9825" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M8.5 10.5v5.5M8.5 7.7v.1M11.5 16v-5.5h1.9a2.75 2.75 0 0 1 0 5.5Z" /></svg>
+              <span>ORCID</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5Z" /><path d="M6.5 11.6V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.4M21.5 9.5v5" /></svg>
+              <span>Google Scholar</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://lulelaboratory.blogspot.com/" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19Z" /><path d="m14.5 6.5 3 3" /></svg>
+              <span>Blog</span>
+            </a>
+          </li>
         </ul>
-      </section>
+      </div>
 
-      <section class="side-block">
-        <h2>Languages</h2>
-        <ul>
-          <li>English <span class="muted">— Professional Working</span></li>
-          <li>Chinese <span class="muted">— Native or Bilingual</span></li>
-        </ul>
-      </section>
-
-      <section class="side-block">
-        <h2>Certifications</h2>
-        <ul>
-          <li>Chemical Technician Class C</li>
-          <li>NVIDIA Deep Learning Institute</li>
-        </ul>
-      </section>
-    </aside>
-
-    <main class="main">
-      <nav class="section-nav" aria-label="Section">
-        <a href="#summary">Summary</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#publications">Publications</a>
-        <a href="#patents">Patents</a>
-        <a href="#projects">Projects</a>
-        <a href="#tools">Web Tools</a>
-      </nav>
-
-      <section id="summary" class="section">
-        <h2>Summary</h2>
+      <div class="intro">
         <p>
           I work at the intersection of chemistry, computation, and
           semiconductor manufacturing. After earning my PhD in Chemistry from
           Tsinghua University, I joined TSMC in 2022 to tackle complex
-          material challenges at advanced technology nodes.
-        </p>
-        <p>
-          During my PhD in Professor Ruimao Hua's laboratory (2015–2021), I
-          developed new reaction methodologies and studied their mechanisms
-          with computational chemistry and spectroscopy. I directly observed
-          the π-complex intermediate in arene nitration, which led to the
-          efficient HNO<sub>3</sub>/HFIP room-temperature nitrating system. I
-          also invented the Monomer–Polymer–Monomer (MPM) method, enabling
-          recyclable polymers and the synthesis of 5-substituted benzofurans
-          relevant to the pharmaceutical industry.
-        </p>
-        <p>
-          Today my focus is AI for Science and CMP simulation: applying deep
+          material challenges at advanced technology nodes; today my focus
+          there is AI for Science and CMP simulation — applying deep
           learning, molecular simulation, and data-driven modeling to
-          understand material behavior at advanced nodes. I have 11 published
-          papers and hold multiple patents as the inventor.
+          understand material behavior.
         </p>
-      </section>
+        <p>
+          Alongside that, I am an MS student in Artificial Intelligence at
+          the University of Colorado Boulder (online), where I pursue
+          independent research in discrete and computational geometry.
+        </p>
+        <p>
+          I have 11 peer-reviewed publications, two recent preprints, and
+          hold multiple patents as an inventor.
+        </p>
+      </div>
 
-      <section id="experience" class="section">
-        <h2>Experience</h2>
+      <div class="focus">
+        <h2 class="label" id="focus-h">Focus Areas</h2>
+        <ol class="focus__list" role="list" aria-labelledby="focus-h">
+          <li data-n="01">CMP Process &amp; Materials (advanced nodes)</li>
+          <li data-n="02">Molecular Simulation &amp; ML Interatomic Potentials</li>
+          <li data-n="03">AI for Science / Scientific Machine Learning</li>
+          <li data-n="04">Reaction Mechanisms &amp; Computational Chemistry</li>
+          <li data-n="05">Discrete &amp; Computational Geometry</li>
+        </ol>
+      </div>
+    </section>
 
-        <article class="entry">
-          <header class="entry-head">
-            <h3>TSMC</h3>
-            <span class="meta">Feb 2022 – Present · 4 yrs 3 mos</span>
-          </header>
-          <div class="sub-entry">
-            <h4>Member of Technical Staff / Section Manager</h4>
-            <span class="meta">Jan 2026 – Present</span>
-          </div>
-          <div class="sub-entry">
-            <h4>Principal Engineer</h4>
-            <span class="meta">Feb 2022 – Jan 2026 · 4 yrs</span>
-          </div>
-          <ul>
-            <li>Address complex material challenges in advanced nodes;
-              notably enhanced the yield of N3.</li>
-            <li>Lead CMP process innovation and material simulation for
-              downstream yield impact.</li>
-            <li>Apply deep learning and data-driven modeling to fab
-              material problems (AI for Science).</li>
+    <!-- 2. Recent -->
+    <section class="section wrap" id="recent" aria-labelledby="recent-h">
+      <h2 id="recent-h">Recent</h2>
+      <ul class="recent" role="list">
+        <li data-area="geometry">
+          <time datetime="2026-08">Aug 2026</time>
+          <span class="area-tag">Geometry</span>
+          <p>Preprint: <a href="#pub-kissing-shells">Distance-spectral classification of twelve-point kissing shells in three dimensions</a></p>
+        </li>
+        <li data-area="geometry">
+          <time datetime="2026-08">Aug 2026</time>
+          <span class="area-tag">Geometry</span>
+          <p>Preprint: <a href="#pub-common-neighbour">Exact counterexamples to local common-neighbour rigidity in three dimensions</a></p>
+        </li>
+        <li data-area="semiconductor">
+          <time datetime="2026-01">Jan 2026</time>
+          <span class="area-tag">Semiconductor</span>
+          <p>US patent application published: <a href="#patent-target-substance">Method for Detecting Target Substance</a> (US20260023060A1)</p>
+        </li>
+        <li>
+          <time datetime="2026-01">Jan 2026</time>
+          <p>Became <a href="#experience">Member of Technical Staff / Section Manager at TSMC</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. Research areas -->
+    <section class="section wrap" id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research areas</h2>
+      <div class="cells">
+        <article class="cell area" data-area="semiconductor">
+          <p class="area__key">Semiconductor</p>
+          <h3>Semiconductor Materials &amp; CMP</h3>
+          <p class="area__text">
+            Materials challenges, chemical mechanical polishing (CMP) process
+            innovation and material simulation at advanced technology nodes,
+            at TSMC since 2022.
+          </p>
+          <p class="label" id="related-semiconductor">Related</p>
+          <ul class="related" role="list" aria-labelledby="related-semiconductor">
+            <li><a href="#exp-tsmc"><span>Experience <span aria-hidden="true">→</span> TSMC</span></a></li>
+            <li><a href="#patent-cmp-brush"><span>Patent “Brush for Cleaning Wafers After CMP”</span></a></li>
+            <li><a href="#patent-target-substance"><span>Patent “Method for Detecting Target Substance”</span></a></li>
           </ul>
         </article>
 
-        <article class="entry">
-          <header class="entry-head">
-            <h3>Prof. Ruimao Hua's Laboratory, Tsinghua University</h3>
-            <span class="meta">2015 – 2021</span>
-          </header>
-          <div class="sub-entry">
-            <h4>Graduate Researcher &amp; Research Assistant</h4>
-          </div>
-          <ul>
-            <li>Developed novel reaction methodologies and elucidated
-              mechanisms with computational chemistry and spectroscopy.</li>
-            <li>Directly observed the π-complex intermediate in arene
-              nitration, enabling the room-temperature
-              HNO<sub>3</sub>/HFIP system.</li>
-            <li>Invented the Monomer–Polymer–Monomer (MPM) method for
-              recyclable polymers and 5-substituted benzofurans.</li>
+        <article class="cell area" data-area="ai-science">
+          <p class="area__key">AI for Science</p>
+          <h3>AI for Science &amp; Molecular Simulation</h3>
+          <p class="area__text">
+            Deep learning, molecular dynamics and machine-learning interatomic
+            potentials (MLIPs) applied to material behaviour, plus open tools
+            for the simulation community.
+          </p>
+          <p class="label" id="related-ai-science">Related</p>
+          <ul class="related" role="list" aria-labelledby="related-ai-science">
+            <li><a href="#sw-mlip-hub"><span>MLIP Hub</span></a></li>
+            <li><a href="#sw-md-fragment-analyzer"><span>MD Fragment Analyzer</span></a></li>
+            <li><a href="#sw-slip-noslip-estimator"><span>Slip / No-Slip Estimator</span></a></li>
+            <li><a href="#sw-curve-fitting"><span>Curve Fitting Model Comparison Tool</span></a></li>
           </ul>
         </article>
-      </section>
 
-      <section id="education" class="section">
-        <h2>Education</h2>
-        <ul class="education">
-          <li>
-            <strong>Tsinghua University</strong> — PhD, Chemistry
-            <span class="meta">2018 – 2021</span>
-          </li>
-          <li>
-            <strong>MIT Professional Education</strong> — No Code AI &amp; Machine Learning
-            <span class="meta">Mar 2024 – Jun 2024</span>
-          </li>
-          <li>
-            <strong>Tsinghua University</strong> — MSc, Chemistry
-            <span class="meta">2015 – 2018</span>
-          </li>
-          <li>
-            <strong>Fu Jen Catholic University</strong> — BSc, Chemistry
-            <span class="meta">2011 – 2015</span>
-          </li>
-          <li>
-            <strong>Tsinghua University</strong> — Chemistry
-            <span class="meta">2013 – 2014</span>
-          </li>
-        </ul>
-      </section>
+        <article class="cell area" data-area="geometry">
+          <p class="area__key">Geometry</p>
+          <h3>Discrete &amp; Computational Geometry</h3>
+          <p class="area__text">
+            Computer-assisted, exactly verified results on sphere packings and
+            twelve-neighbour (kissing) configurations in three dimensions.
+            Independent research, carried out as an MS-AI student at the
+            University of Colorado Boulder.
+          </p>
+          <p class="label" id="related-geometry">Related</p>
+          <ul class="related" role="list" aria-labelledby="related-geometry">
+            <li><a href="#preprints"><span>Both preprints</span></a></li>
+          </ul>
+        </article>
 
-      <section id="publications" class="section">
-        <h2>Publications</h2>
-        <ol class="pub-list">
-          <li>
-            <span class="pub-title">HNO<sub>3</sub>/HFIP: A Nitrating System for Arenes with Direct Observation of π-Complex Intermediates.</span>
-            <span class="pub-authors">Le Lu, Hu Liu, Ruimao Hua.</span>
-            <span class="pub-venue"><em>Organic Letters</em> <strong>2018</strong>, 20 (11), 3197–3201.</span>
-            <a class="doi" href="https://doi.org/10.1021/acs.orglett.8b01028" target="_blank" rel="noopener">doi:10.1021/acs.orglett.8b01028</a>
+        <article class="cell area" data-area="chemistry">
+          <p class="area__key">Chemistry</p>
+          <h3>Organic Chemistry &amp; Reaction Mechanisms</h3>
+          <p class="area__text">
+            PhD work in Prof. Ruimao Hua's laboratory at Tsinghua University:
+            new reaction methodology and mechanisms studied with computational
+            chemistry and spectroscopy — the HNO<sub>3</sub>/HFIP
+            room-temperature nitrating system with direct observation of the
+            <span class="nw">π-complex</span> intermediate, and the Monomer–Polymer–Monomer (MPM)
+            method for recyclable polymers and <span class="nw">5-substituted</span> benzofurans.
+          </p>
+          <p class="label" id="related-chemistry">Related</p>
+          <ul class="related" role="list" aria-labelledby="related-chemistry">
+            <li><a href="#journal-articles"><span>The five journal articles</span></a></li>
+            <li><a href="#patent-polybenzofuran"><span>The two benzofuran patents</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Publications -->
+    <section class="section wrap" id="publications" aria-labelledby="publications-h" data-filter-section>
+      <h2 id="publications-h">Publications</h2>
+
+      <!-- Area filter: shown only when JavaScript is running. The script adds the
+           per-area counts to the chips and writes the status line. -->
+      <div class="filter" id="area-filter">
+        <p class="filter__head">
+          <span class="label" id="filter-label">Filter by area</span>
+          <span class="filter__hint" id="filter-hint">Applies to publications, patents and software</span>
+        </p>
+        <div class="filter__row">
+          <div class="filter__chips" role="group" aria-labelledby="filter-label" aria-describedby="filter-hint">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="semiconductor" data-area="semiconductor" aria-pressed="false">Semiconductor</button>
+            <button class="chip" type="button" data-filter="ai-science" data-area="ai-science" aria-pressed="false">AI for Science</button>
+            <button class="chip" type="button" data-filter="geometry" data-area="geometry" aria-pressed="false">Geometry</button>
+            <button class="chip" type="button" data-filter="chemistry" data-area="chemistry" aria-pressed="false">Chemistry</button>
+          </div>
+          <p class="filter__status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <p class="filter-empty" hidden>No publications in this area. <button class="link-button" type="button" data-filter-reset>Show all areas</button></p>
+
+      <div class="group" id="preprints" data-filter-group>
+        <div class="group__head">
+          <h3>Preprints</h3>
+          <p class="group__note">Independent research · sole author · affiliation: University of Colorado Boulder.</p>
+        </div>
+        <ol class="bib" role="list">
+          <li class="entry" id="pub-kissing-shells" data-area="geometry" data-n="1">
+            <p class="entry__meta"><span class="badge">Preprint</span> <span class="area-tag">Geometry</span></p>
+            <div class="entry__body">
+              <cite class="entry__title">Distance-spectral classification of twelve-point kissing shells in three dimensions.</cite>
+              <p class="entry__cite"><span class="entry__by"><strong class="me">Le Lu</strong>.</span> <span class="entry__src">Zenodo, <time datetime="2026-08-22">22 August 2026</time> (v1.0.0), <span class="nw">CC BY 4.0</span>.</span></p>
+              <p class="entry__summary">
+                Proves that a twelve-point set on the unit sphere whose
+                pairwise squared distances all lie in the close-packing set
+                {1, 2, 8/3, 3, 11/3, 4} is congruent to either the
+                cuboctahedral or the anticuboctahedral kissing shell, and
+                classifies how two such shells can be joined along a unit bond.
+              </p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.5281/zenodo.21963605" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.5281/zenodo.21963605</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.21963603" target="_blank" rel="noopener" aria-describedby="new-tab">Reproducibility package<span class="sr-only"> for Distance-spectral classification of twelve-point kissing shells</span></a></li>
+              </ul>
+            </div>
           </li>
-          <li>
-            <span class="pub-title">Dual XH–π Interaction of Hexafluoroisopropanol with Arenes.</span>
-            <span class="pub-authors">Le Lu, Ruimao Hua.</span>
-            <span class="pub-venue"><em>Molecules</em> <strong>2021</strong>.</span>
-            <a class="doi" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8347120/" target="_blank" rel="noopener">PMC8347120</a>
-          </li>
-          <li>
-            <span class="pub-title">A Monomer–Polymer–Monomer (MPM) Organic Synthesis Strategy: Synthesis and Application of Polybenzofuran for Functionalizing Benzene Ring of Benzofuran.</span>
-            <span class="pub-authors">Le Lu, Ruimao Hua.</span>
-            <span class="pub-venue"><em>Asian Journal of Organic Chemistry</em> <strong>2021</strong>.</span>
-            <a class="doi" href="https://doi.org/10.1002/ajoc.202100208" target="_blank" rel="noopener">doi:10.1002/ajoc.202100208</a>
-          </li>
-          <li>
-            <span class="pub-title">Biaryl Formation via Base-Promoted Direct Coupling Reactions of Arenes with Aryl Halides.</span>
-            <span class="pub-authors">Le Lu, Ruimao Hua, et al.</span>
-            <a class="doi" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8223439/" target="_blank" rel="noopener">PMC8223439</a>
-          </li>
-          <li>
-            <span class="pub-title">Conversion of β-glycopyranoside to α-glycopyranoside by photo-activated radical reaction.</span>
-            <span class="pub-authors">Le Lu et al.</span>
+
+          <li class="entry" id="pub-common-neighbour" data-area="geometry" data-n="2">
+            <p class="entry__meta"><span class="badge">Preprint</span> <span class="area-tag">Geometry</span></p>
+            <div class="entry__body">
+              <cite class="entry__title">Exact counterexamples to local common-neighbour rigidity in three dimensions.</cite>
+              <p class="entry__cite"><span class="entry__by"><strong class="me">Le Lu</strong>.</span> <span class="entry__src">Zenodo, <time datetime="2026-08-06">6 August 2026</time> (v1.0.0), <span class="nw">CC BY 4.0</span>.</span></p>
+              <p class="entry__summary">
+                Gives explicit, exactly verified configurations, below unit
+                separation, in which two bonded particles each have twelve
+                neighbours yet share only two or three common neighbours —
+                counterexamples to the robust form of a local step used in
+                routes to a three-dimensional crystallization theorem. The
+                exact Flatley–Theil conjecture at unit separation is not
+                refuted.
+              </p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.5281/zenodo.21793599" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.5281/zenodo.21793599</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.21793506" target="_blank" rel="noopener" aria-describedby="new-tab">Reproducibility package<span class="sr-only"> for Exact counterexamples to local common-neighbour rigidity</span></a></li>
+              </ul>
+            </div>
           </li>
         </ol>
-        <p class="note">
-          Total: 11 publications. Full list on
-          <a href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-          ·
-          <a href="https://orcid.org/0000-0003-2022-9825" target="_blank" rel="noopener">ORCID</a>.
-        </p>
-      </section>
+      </div>
 
-      <section id="patents" class="section">
-        <h2>Patents</h2>
-        <ul class="pub-list">
-          <li>
-            <span class="pub-title">Method for Detecting Target Substance.</span>
-            <span class="pub-authors">Inventor: L. Lu.</span>
-            <span class="pub-venue">US Patent <strong>US20260023060A1</strong>, 2026.</span>
-            <a class="doi" href="https://patents.google.com/patent/US20260023060A1" target="_blank" rel="noopener">US20260023060A1</a>
-          </li>
-          <li>
-            <span class="pub-title">Brush for Cleaning Wafers After Chemical Mechanical Polishing (CMP) Process.</span>
-            <span class="pub-authors">Inventors: Jhih-Fong Lin, Liqing Wen, Le Lu (DGC).</span>
-            <span class="pub-venue">US Patent <strong>US20240180324A1</strong>, 2024.</span>
-            <a class="doi" href="https://patents.google.com/patent/US20240180324A1" target="_blank" rel="noopener">US20240180324A1</a>
-          </li>
-          <li>
-            <span class="pub-title">Soluble polybenzofuran, preparation method thereof and application thereof in synthesizing 5-substituted benzofuran.</span>
-            <span class="pub-authors">Inventor: Le Lu.</span>
-          </li>
-          <li>
-            <span class="pub-title">Method for synthesizing multi-connected benzofuran and derivative thereof.</span>
-            <span class="pub-authors">Inventor: Le Lu.</span>
-          </li>
-        </ul>
-      </section>
-
-      <section id="projects" class="section">
-        <h2>Projects</h2>
-        <div class="project-grid">
-          <article class="project">
-            <h3>MLIP Hub</h3>
-            <p>
-              An interactive, curated catalog of machine-learning interatomic
-              potentials (MLIPs). Models are organized by architectural lineage
-              — descriptor, invariant and equivariant graph neural networks, and
-              transformer / foundation models — as a conceptual reference map
-              rather than a benchmark. Offers curated, force-directed, and
-              timeline (&ldquo;tree of life&rdquo;) layouts, detailed model cards
-              linking to code and papers, full-text search, and side-by-side
-              capability comparison with CSV export.
-            </p>
-            <p class="stack">Next.js · TypeScript · Tailwind CSS · Vercel</p>
-            <p class="project-links">
-              <a href="https://www.mliphub.com" target="_blank" rel="noopener">www.mliphub.com</a>
-              ·
-              <a href="https://github.com/lulelaboratory/mlip-landscape" target="_blank" rel="noopener">GitHub</a>
-            </p>
-          </article>
-
-          <article class="project">
-            <h3>MD Fragment Analyzer</h3>
-            <p>
-              Python tool for fragment analysis of molecular dynamics
-              trajectories. Computes interatomic distances, detects bonds
-              from covalent / van der Waals radii with a user-configurable
-              scale factor, and groups atoms into fragments via a union-find
-              algorithm. Supports periodic boundary conditions, Numba JIT
-              acceleration, multiprocessing, and optional CUDA GPU
-              acceleration, with a Tkinter GUI.
-            </p>
-            <p class="stack">Python · Numba · CUDA · Tkinter</p>
-            <p class="project-links">
-              <a href="https://github.com/lulelaboratory/MD_Fragment_Analyzer" target="_blank" rel="noopener">GitHub</a>
-              ·
-              <a href="https://doi.org/10.5281/zenodo.14962022" target="_blank" rel="noopener">Zenodo DOI</a>
-            </p>
-          </article>
-
-          <article class="project">
-            <h3>Slip / No-Slip Estimator</h3>
-            <p>
-              Python GUI that helps CFD users choose the appropriate
-              boundary condition — slip or no-slip — from molecular-scale
-              friction parameters, bridging MD-informed interfacial
-              behavior to continuum simulation.
-            </p>
-            <p class="stack">Python · GUI</p>
-            <p class="project-links">
-              <a href="https://github.com/lulelaboratory/slip-noslip-estimator" target="_blank" rel="noopener">GitHub</a>
-            </p>
-          </article>
+      <div class="group" id="journal-articles" data-filter-group>
+        <div class="group__head">
+          <h3>Journal articles</h3>
         </div>
-      </section>
+        <ol class="bib" role="list">
+          <li class="entry" id="pub-xh-pi" data-area="chemistry" data-n="1">
+            <p class="entry__meta"><span class="badge">Journal</span> <span class="area-tag">Chemistry</span></p>
+            <div class="entry__body">
+              <cite class="entry__title">Dual <span class="nw">XH–π</span> Interaction of Hexafluoroisopropanol with Arenes.</cite>
+              <p class="entry__cite"><span class="entry__by"><strong class="me">Le Lu</strong>, Ruimao Hua.</span> <span class="entry__src"><cite>Molecules</cite> <strong>2021</strong>, <span class="nw">26 (15)</span>, 4558.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.3390/molecules26154558" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.3390/molecules26154558</a></li>
+              </ul>
+            </div>
+          </li>
 
-      <section id="tools" class="section">
-        <h2>Web Tools</h2>
-        <p>
-          <a href="ModelsComparison_v1.02.html" target="_blank" rel="noopener">Curve Fitting Model Comparison Tool</a>
-          — an interactive page for comparing machine learning models on
-          curve fitting tasks.
+          <li class="entry" id="pub-mpm" data-area="chemistry" data-n="2">
+            <p class="entry__meta"><span class="badge">Journal</span> <span class="area-tag">Chemistry</span></p>
+            <div class="entry__body">
+              <cite class="entry__title">A Monomer–Polymer–Monomer (MPM) Organic Synthesis Strategy: Synthesis and Application of Polybenzofuran for Functionalizing Benzene Ring of Benzofuran.</cite>
+              <p class="entry__cite"><span class="entry__by"><strong class="me">Le Lu</strong>, Ruimao Hua.</span> <span class="entry__src"><cite>Asian Journal of Organic Chemistry</cite> <strong>2021</strong>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1002/ajoc.202100208" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1002/ajoc.202100208</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-biaryl" data-area="chemistry" data-n="3">
+            <p class="entry__meta"><span class="badge">Journal</span> <span class="area-tag">Chemistry</span></p>
+            <div class="entry__body">
+              <cite class="entry__title">Biaryl Formation via Base-Promoted Direct Coupling Reactions of Arenes with Aryl Halides.</cite>
+              <p class="entry__cite"><span class="entry__by">Muhammad Asif Iqbal, <strong class="me">Le Lu</strong>, Hina Mehmood, Ruimao Hua.</span> <span class="entry__src"><cite>ACS Omega</cite> <strong>2021</strong>, <span class="nw">6 (24)</span>, <span class="nw">15981–15987</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1021/acsomega.1c01736" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1021/acsomega.1c01736</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-hno3-hfip" data-area="chemistry" data-n="4">
+            <p class="entry__meta"><span class="badge">Journal</span> <span class="area-tag">Chemistry</span></p>
+            <div class="entry__body">
+              <cite class="entry__title">HNO<sub>3</sub>/HFIP: A Nitrating System for Arenes with Direct Observation of <span class="nw">π-Complex</span> Intermediates.</cite>
+              <p class="entry__cite"><span class="entry__by"><strong class="me">Le Lu</strong>, Hu Liu, Ruimao Hua.</span> <span class="entry__src"><cite>Organic Letters</cite> <strong>2018</strong>, <span class="nw">20 (11)</span>, <span class="nw">3197–3201</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1021/acs.orglett.8b01028" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1021/acs.orglett.8b01028</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-glycopyranoside" data-area="chemistry" data-n="5">
+            <p class="entry__meta"><span class="badge">Journal</span> <span class="area-tag">Chemistry</span></p>
+            <div class="entry__body">
+              <cite class="entry__title">Conversion of β-glycopyranoside to <span class="nw">α-glycopyranoside</span> by photo-activated radical reaction.</cite>
+              <p class="entry__cite"><span class="entry__by">Yu-Chen Lai, Chin-Hung Luo, Hsin-Chun Chou, Cheng-Jhang Yang, <strong class="me">Le Lu</strong>, Chien-Sheng Chen.</span> <span class="entry__src"><cite>Tetrahedron Letters</cite> <strong>2016</strong>, <span class="nw">57 (23)</span>, <span class="nw">2474–2477</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1016/j.tetlet.2016.04.064" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1016/j.tetlet.2016.04.064</a></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+        <p class="group__closing">
+          Selected from 11 peer-reviewed publications. Full list on
+          <a href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ" target="_blank" rel="noopener" aria-describedby="new-tab">Google Scholar</a>
+          ·
+          <a href="https://orcid.org/0000-0003-2022-9825" target="_blank" rel="noopener" aria-describedby="new-tab">ORCID</a>.
         </p>
-      </section>
+      </div>
+    </section>
 
-      <footer class="footer">
-        <p>&copy; 2026 Le Lu</p>
-      </footer>
-    </main>
-  </div>
+    <!-- 5. Patents -->
+    <section class="section wrap" id="patents" aria-labelledby="patents-h" data-filter-section>
+      <div class="section__head">
+        <h2 id="patents-h">Patents</h2>
+        <p class="filter-note" hidden>Area: <strong data-filter-name></strong> <button class="link-button" type="button" data-filter-reset>Show all<span class="sr-only"> areas</span></button></p>
+      </div>
+      <p class="filter-empty" hidden>No patents in this area. <button class="link-button" type="button" data-filter-reset>Show all areas</button></p>
 
-  <script src="script.js?v=20260418"></script>
+      <ol class="bib" role="list" data-filter-group>
+        <li class="entry" id="patent-target-substance" data-area="semiconductor" data-n="1">
+          <p class="entry__meta"><span class="badge">Patent</span> <span class="area-tag">Semiconductor</span></p>
+          <div class="entry__body">
+            <cite class="entry__title">Method for Detecting Target Substance.</cite>
+            <p class="entry__cite"><span class="entry__by">Inventor: <strong class="me">Le Lu</strong>.</span> <span class="entry__src"><span class="nw">US Patent Application</span> <a class="patent-no" href="https://patents.google.com/patent/US20260023060A1" target="_blank" rel="noopener" aria-describedby="new-tab">US20260023060A1</a>, 2026.</span></p>
+          </div>
+        </li>
+
+        <li class="entry" id="patent-cmp-brush" data-area="semiconductor" data-n="2">
+          <p class="entry__meta"><span class="badge">Patent</span> <span class="area-tag">Semiconductor</span></p>
+          <div class="entry__body">
+            <cite class="entry__title">Brush for Cleaning Wafers After Chemical Mechanical Polishing (CMP) Process.</cite>
+            <p class="entry__cite"><span class="entry__by">Inventors: Jhih-Fong Lin, Liqing Wen, <strong class="me">Le Lu</strong>.</span> <span class="entry__src"><span class="nw">US Patent Application</span> <a class="patent-no" href="https://patents.google.com/patent/US20240180324A1" target="_blank" rel="noopener" aria-describedby="new-tab">US20240180324A1</a>, 2024.</span></p>
+          </div>
+        </li>
+
+        <li class="entry" id="patent-polybenzofuran" data-area="chemistry" data-n="3">
+          <p class="entry__meta"><span class="badge">Patent</span> <span class="area-tag">Chemistry</span></p>
+          <div class="entry__body">
+            <cite class="entry__title">Soluble polybenzofuran, preparation method thereof and application thereof in synthesizing <span class="nw">5-substituted</span> benzofuran.</cite>
+            <p class="entry__cite">Inventor: <strong class="me">Le Lu</strong>.</p>
+          </div>
+        </li>
+
+        <li class="entry" id="patent-multi-benzofuran" data-area="chemistry" data-n="4">
+          <p class="entry__meta"><span class="badge">Patent</span> <span class="area-tag">Chemistry</span></p>
+          <div class="entry__body">
+            <cite class="entry__title">Method for synthesizing multi-connected benzofuran and derivative thereof.</cite>
+            <p class="entry__cite">Inventor: <strong class="me">Le Lu</strong>.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. Software & tools -->
+    <section class="section wrap" id="software" aria-labelledby="software-h" data-filter-section>
+      <div class="section__head">
+        <h2 id="software-h">Software &amp; tools</h2>
+        <p class="filter-note" hidden>Area: <strong data-filter-name></strong> <button class="link-button" type="button" data-filter-reset>Show all<span class="sr-only"> areas</span></button></p>
+      </div>
+      <p class="filter-empty" hidden>No software in this area. <button class="link-button" type="button" data-filter-reset>Show all areas</button></p>
+
+      <ul class="cells" role="list" data-filter-group>
+        <li class="cell entry tool" id="sw-mlip-hub" data-area="ai-science">
+          <p class="entry__meta"><span class="badge">Software</span> <span class="area-tag">AI for Science</span></p>
+          <h3>MLIP Hub</h3>
+          <p class="tool__text">
+            An interactive, curated catalog of machine-learning interatomic
+            potentials (MLIPs). Models are organized by architectural lineage
+            — descriptor, invariant and equivariant graph neural networks, and
+            transformer / foundation models — as a conceptual reference map
+            rather than a benchmark. Offers curated, force-directed, and
+            timeline (“tree of life”) layouts, detailed model cards linking to
+            code and papers, full-text search, and side-by-side capability
+            comparison with CSV export.
+          </p>
+          <p class="tool__stack"><span class="sr-only">Stack: </span>Next.js · TypeScript · Tailwind CSS · Vercel</p>
+          <ul class="links" role="list">
+            <li><a href="https://www.mliphub.com" target="_blank" rel="noopener" aria-describedby="new-tab">www.mliphub.com</a></li>
+            <li><a href="https://github.com/lulelaboratory/mlip-landscape" target="_blank" rel="noopener" aria-describedby="new-tab">GitHub<span class="sr-only">: MLIP Hub</span></a></li>
+          </ul>
+        </li>
+
+        <li class="cell entry tool" id="sw-md-fragment-analyzer" data-area="ai-science">
+          <p class="entry__meta"><span class="badge">Software</span> <span class="area-tag">AI for Science</span></p>
+          <h3>MD Fragment Analyzer</h3>
+          <p class="tool__text">
+            Python tool for fragment analysis of molecular dynamics
+            trajectories. Computes interatomic distances, detects bonds from
+            covalent / van der Waals radii with a user-configurable scale
+            factor, and groups atoms into fragments via a union-find
+            algorithm. Supports periodic boundary conditions, Numba JIT
+            acceleration, multiprocessing, and optional CUDA GPU acceleration,
+            with a Tkinter GUI.
+          </p>
+          <p class="tool__stack"><span class="sr-only">Stack: </span>Python · Numba · CUDA · Tkinter</p>
+          <ul class="links" role="list">
+            <li><a href="https://github.com/lulelaboratory/MD_Fragment_Analyzer" target="_blank" rel="noopener" aria-describedby="new-tab">GitHub<span class="sr-only">: MD Fragment Analyzer</span></a></li>
+            <li><a href="https://doi.org/10.5281/zenodo.14962022" target="_blank" rel="noopener" aria-describedby="new-tab">Zenodo DOI<span class="sr-only"> for MD Fragment Analyzer</span></a></li>
+          </ul>
+        </li>
+
+        <li class="cell entry tool" id="sw-slip-noslip-estimator" data-area="ai-science">
+          <p class="entry__meta"><span class="badge">Software</span> <span class="area-tag">AI for Science</span></p>
+          <h3>Slip / No-Slip Estimator</h3>
+          <p class="tool__text">
+            Python GUI that helps CFD users choose the appropriate boundary
+            condition — slip or <span class="nw">no-slip</span> — from molecular-scale friction
+            parameters, bridging MD-informed interfacial behavior to continuum
+            simulation.
+          </p>
+          <p class="tool__stack"><span class="sr-only">Stack: </span>Python · GUI</p>
+          <ul class="links" role="list">
+            <li><a href="https://github.com/lulelaboratory/slip-noslip-estimator" target="_blank" rel="noopener" aria-describedby="new-tab">GitHub<span class="sr-only">: Slip / No-Slip Estimator</span></a></li>
+          </ul>
+        </li>
+
+        <li class="cell entry tool" id="sw-curve-fitting" data-area="ai-science">
+          <p class="entry__meta"><span class="badge">Software</span> <span class="area-tag">AI for Science</span></p>
+          <h3>Curve Fitting Model Comparison Tool</h3>
+          <p class="tool__text">
+            An interactive in-browser page for comparing machine learning
+            models on curve fitting tasks.
+          </p>
+          <p class="tool__stack"><span class="sr-only">Stack: </span>JavaScript · TensorFlow.js · D3</p>
+          <ul class="links" role="list">
+            <li><a class="same-site" href="ModelsComparison_v1.02.html" target="_blank" rel="noopener" aria-describedby="new-tab">Open the tool<span class="sr-only">: Curve Fitting Model Comparison Tool</span></a></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 7. Experience -->
+    <section class="section wrap" id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+
+      <article class="job" id="exp-tsmc">
+        <h3>TSMC</h3>
+        <p class="job__dates">
+          <time datetime="2022-02">Feb 2022</time> – Present<span class="job__duration" data-since="2022-02"></span>
+        </p>
+        <ul class="roles" role="list">
+          <li><span class="roles__title">Member of Technical Staff / Section Manager</span> <span class="roles__dates">Jan 2026 – Present</span></li>
+          <li><span class="roles__title">Principal Engineer</span> <span class="roles__dates">Feb 2022 – Jan 2026</span></li>
+        </ul>
+        <ul class="bullets" role="list">
+          <li>Address complex material challenges in advanced nodes; notably enhanced the yield of N3.</li>
+          <li>Lead CMP process innovation and material simulation for downstream yield impact.</li>
+          <li>Apply deep learning and data-driven modeling to fab material problems (AI for Science).</li>
+        </ul>
+      </article>
+
+      <article class="job" id="exp-tsinghua">
+        <h3>Prof. Ruimao Hua's Laboratory, Tsinghua University</h3>
+        <p class="job__dates">2015 – 2021</p>
+        <ul class="roles" role="list">
+          <li><span class="roles__title">Graduate Researcher &amp; Research Assistant</span></li>
+        </ul>
+        <ul class="bullets" role="list">
+          <li>Developed novel reaction methodologies and elucidated mechanisms with computational chemistry and spectroscopy.</li>
+          <li>Directly observed the <span class="nw">π-complex</span> intermediate in arene nitration, enabling the room-temperature HNO<sub>3</sub>/HFIP system.</li>
+          <li>Invented the Monomer–Polymer–Monomer (MPM) method for recyclable polymers and <span class="nw">5-substituted</span> benzofurans.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 8. Education, courses & certifications, languages -->
+    <section class="section section--compact wrap" id="education" aria-label="Education, courses, certifications and languages">
+      <div class="compact">
+        <div>
+          <h2>Education</h2>
+          <ul class="edu" role="list">
+            <li>
+              <span class="edu__school">University of Colorado Boulder</span>
+              <span class="edu__degree">MS, Artificial Intelligence (online)</span>
+              <span class="edu__dates">In progress</span>
+            </li>
+            <li>
+              <span class="edu__school">Tsinghua University</span>
+              <span class="edu__degree">PhD, Chemistry</span>
+              <span class="edu__dates">2018 – 2021</span>
+            </li>
+            <li>
+              <span class="edu__school">Tsinghua University</span>
+              <span class="edu__degree">MSc, Chemistry</span>
+              <span class="edu__dates">2015 – 2018</span>
+            </li>
+            <li>
+              <span class="edu__school">Fu Jen Catholic University</span>
+              <span class="edu__degree">BSc, Chemistry</span>
+              <span class="edu__dates">2011 – 2015</span>
+            </li>
+            <li>
+              <span class="edu__school">Tsinghua University</span>
+              <span class="edu__degree">Chemistry</span>
+              <span class="edu__dates">2013 – 2014</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="compact__side">
+          <h2>Courses &amp; certifications</h2>
+          <ul class="plain" role="list">
+            <li>MIT Professional Education — No Code AI &amp; Machine Learning <span class="plain__note">(Mar 2024 – Jun 2024)</span></li>
+            <li>NVIDIA Deep Learning Institute</li>
+            <li>Chemical Technician Class C</li>
+          </ul>
+
+          <h2>Languages</h2>
+          <ul class="plain" role="list">
+            <li>English <span class="plain__note">— Professional working</span></li>
+            <li>Chinese <span class="plain__note">— Native or bilingual</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>&copy; 2026 Le Lu</p>
+      <p>Last updated <time datetime="2026-12">December 2026</time></p>
+    </div>
+  </footer>
 </body>
 </html>
