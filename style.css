@@ -251,6 +251,14 @@ sub {
   bottom: -0.22em;
 }
 
+sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: -0.4em;
+}
+
 cite {
   font-style: italic;
 }
