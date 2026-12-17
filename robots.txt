@@ -1,0 +1,5 @@
+# Every page may be crawled. The sitemap lists the pages and their languages.
+User-agent: *
+Allow: /
+
+Sitemap: https://lulelaboratory.github.io/sitemap.xml

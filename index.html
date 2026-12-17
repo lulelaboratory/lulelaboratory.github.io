@@ -4,19 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-adsense-account" content="ca-pub-7127569160391563" />
-  <title>Le Lu — AI for Science, CMP Simulation &amp; Discrete Geometry</title>
-  <meta name="description" content="Le Lu — Section Manager, Member of Technical Staff at TSMC. AI for Science &amp; CMP simulation, PhD in Chemistry (Tsinghua), and research in discrete &amp; computational geometry." />
+  <title>Le Lu (盧樂) — AI for Science, CMP Simulation &amp; Discrete Geometry</title>
+  <meta name="description" content="Le Lu (盧樂) — Section Manager, Member of Technical Staff at TSMC. AI for Science &amp; CMP simulation, PhD in Chemistry (Tsinghua), and research in discrete &amp; computational geometry." />
+  <meta name="author" content="Le Lu" />
   <link rel="canonical" href="https://lulelaboratory.github.io/" />
+  <!-- The same page in Chinese: tells search engines the two are translations
+       of each other, so each is shown to readers of its language. -->
+  <link rel="alternate" hreflang="en" href="https://lulelaboratory.github.io/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://lulelaboratory.github.io/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://lulelaboratory.github.io/" />
 
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
 
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Le Lu — AI for Science, CMP Simulation &amp; Discrete Geometry" />
-  <meta property="og:description" content="Le Lu — Section Manager, Member of Technical Staff at TSMC. AI for Science &amp; CMP simulation, PhD in Chemistry (Tsinghua), and research in discrete &amp; computational geometry." />
+  <meta property="og:site_name" content="Le Lu (盧樂)" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:title" content="Le Lu (盧樂) — AI for Science, CMP Simulation &amp; Discrete Geometry" />
+  <meta property="og:description" content="Le Lu (盧樂) — Section Manager, Member of Technical Staff at TSMC. AI for Science &amp; CMP simulation, PhD in Chemistry (Tsinghua), and research in discrete &amp; computational geometry." />
   <meta property="og:url" content="https://lulelaboratory.github.io/" />
   <meta property="og:image" content="https://lulelaboratory.github.io/images/profile.jpg" />
+  <meta property="og:image:width" content="756" />
+  <meta property="og:image:height" content="756" />
+  <meta property="og:image:alt" content="Portrait of Le Lu" />
+  <meta property="profile:first_name" content="Le" />
+  <meta property="profile:last_name" content="Lu" />
   <meta name="twitter:card" content="summary" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -48,27 +62,57 @@
        distinct characters (space, L, e, u), at a weight (550) nothing else uses, so it
        cannot stand in for the text cuts. -->
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@60,550&amp;text=%20Leu&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261215" />
+  <!-- The Chinese name beside it: Noto Serif TC at the same weight, holding only 盧 and 樂. -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@550&amp;text=%E7%9B%A7%E6%A8%82&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261217" />
 
-  <script src="script.js?v=20261215" defer></script>
+  <script src="script.js?v=20261217" defer></script>
 
+  <!-- Structured data for search engines: this is a profile page about one
+       person. alternateName lists the other spellings people search for
+       (Traditional and Simplified Chinese, family name first). Keep it in step
+       with zh/index.html. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Le Lu",
+    "@type": "ProfilePage",
     "url": "https://lulelaboratory.github.io/",
-    "image": "https://lulelaboratory.github.io/images/profile.jpg",
-    "jobTitle": "Section Manager, Member of Technical Staff",
-    "worksFor": { "@type": "Organization", "name": "TSMC" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tsinghua University" },
-    "sameAs": [
-      "https://www.linkedin.com/in/lulelaboratory/",
-      "https://github.com/lulelaboratory",
-      "https://orcid.org/0000-0003-2022-9825",
-      "https://scholar.google.com/citations?user=kQF9vdgAAAAJ",
-      "https://lulelaboratory.blogspot.com/"
-    ]
+    "inLanguage": "en",
+    "dateModified": "2026-12-17",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://lulelaboratory.github.io/#person",
+      "name": "Le Lu",
+      "alternateName": ["盧樂", "卢乐", "Lu Le"],
+      "givenName": "Le",
+      "familyName": "Lu",
+      "url": "https://lulelaboratory.github.io/",
+      "image": "https://lulelaboratory.github.io/images/profile.jpg",
+      "jobTitle": "Section Manager, Member of Technical Staff",
+      "worksFor": { "@type": "Organization", "name": "TSMC", "url": "https://www.tsmc.com/" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Tsinghua University" },
+        { "@type": "CollegeOrUniversity", "name": "Fu Jen Catholic University" }
+      ],
+      "address": { "@type": "PostalAddress", "addressLocality": "Hsinchu City", "addressCountry": "TW" },
+      "knowsAbout": [
+        "Chemical mechanical polishing (CMP)",
+        "AI for Science",
+        "Molecular simulation",
+        "Machine-learning interatomic potentials",
+        "Computational chemistry",
+        "Organic chemistry",
+        "Discrete and computational geometry"
+      ],
+      "knowsLanguage": ["en", "zh"],
+      "sameAs": [
+        "https://www.linkedin.com/in/lulelaboratory/",
+        "https://github.com/lulelaboratory",
+        "https://orcid.org/0000-0003-2022-9825",
+        "https://scholar.google.com/citations?user=kQF9vdgAAAAJ",
+        "https://lulelaboratory.blogspot.com/"
+      ]
+    }
   }
   </script>
 </head>
@@ -96,6 +140,8 @@
         </ul>
       </nav>
 
+      <a class="lang-switch" href="zh/" hreflang="zh-Hant" lang="zh-Hant" title="閱讀中文版">中文</a>
+
       <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Toggle dark theme">
         <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z" /></svg>
         <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
@@ -109,7 +155,7 @@
     <section class="hero wrap" aria-labelledby="name">
       <div class="identity">
         <img class="portrait" src="images/profile.jpg" alt="Portrait of Le Lu" width="756" height="756" decoding="async" fetchpriority="high" />
-        <h1 id="name">Le Lu</h1>
+        <h1 id="name">Le Lu <span class="name-alt" lang="zh-Hant">盧樂</span></h1>
         <div class="identity__meta">
           <p class="role"><span class="nw">Section Manager,</span> Member of Technical Staff <span class="nw">@ TSMC</span></p>
           <p class="secondary"><span class="nw">AI for Science &amp; CMP Simulation</span> · <span class="nw">PhD in Chemistry</span></p>

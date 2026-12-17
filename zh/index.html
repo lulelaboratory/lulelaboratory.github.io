@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-adsense-account" content="ca-pub-7127569160391563" />
+  <title>盧樂（Le Lu）— AI for Science、CMP 模擬與離散幾何</title>
+  <meta name="description" content="盧樂（Le Lu），台積電課經理、Member of Technical Staff。從事 AI for Science 與化學機械研磨（CMP）模擬，北京清華大學化學博士，並從事離散與計算幾何研究。" />
+  <meta name="author" content="盧樂 (Le Lu)" />
+  <link rel="canonical" href="https://lulelaboratory.github.io/zh/" />
+  <!-- The same page in English: tells search engines the two are translations
+       of each other, so each is shown to readers of its language. -->
+  <link rel="alternate" hreflang="en" href="https://lulelaboratory.github.io/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://lulelaboratory.github.io/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://lulelaboratory.github.io/" />
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Le Lu (盧樂)" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="盧樂（Le Lu）— AI for Science、CMP 模擬與離散幾何" />
+  <meta property="og:description" content="盧樂（Le Lu），台積電課經理、Member of Technical Staff。從事 AI for Science 與化學機械研磨（CMP）模擬，北京清華大學化學博士，並從事離散與計算幾何研究。" />
+  <meta property="og:url" content="https://lulelaboratory.github.io/zh/" />
+  <meta property="og:image" content="https://lulelaboratory.github.io/images/profile.jpg" />
+  <meta property="og:image:width" content="756" />
+  <meta property="og:image:height" content="756" />
+  <meta property="og:image:alt" content="盧樂的照片" />
+  <meta property="profile:first_name" content="Le" />
+  <meta property="profile:last_name" content="Lu" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Before first paint: flag that scripting is on and apply a saved theme (no flash).
+       If script.js cannot load, or loads but does not run, drop the flag again so the
+       no-JavaScript layout shows. Other scripts failing (an ad tag, an extension) change nothing. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) { /* storage unavailable: keep following the system setting */ }
+      // script.js could not be fetched
+      document.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT' && /(^|\/)script\.js(\?|$)/.test(e.target.getAttribute('src') || '')) root.classList.remove('js'); }, true);
+      // script.js is deferred, so it has run by now; its last statement sets "js-ready"
+      document.addEventListener('DOMContentLoaded', function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); });
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Only the cuts the page uses: Inter 400/500/600; Source Serif 4 400/600 and
+       400 italic, at one fixed optical size (20) instead of the whole optical-size axis. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,20,400;0,20,600;1,20,400&amp;display=swap" rel="stylesheet" />
+  <!-- The name alone is set in the display optical size (60): a 2 kB file holding just its
+       distinct characters (space, L, e, u), at a weight (550) nothing else uses, so it
+       cannot stand in for the text cuts. -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@60,550&amp;text=%20Leu&amp;display=swap" rel="stylesheet" />
+  <!-- The Chinese name: Noto Serif TC at the same weight, holding only 盧 and 樂. -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@550&amp;text=%E7%9B%A7%E6%A8%82&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=20261217" />
+
+  <script src="/script.js?v=20261217" defer></script>
+
+  <!-- Structured data for search engines: this is a profile page about one
+       person. alternateName lists the other spellings people search for
+       (Traditional and Simplified Chinese, family name first). Keep it in step
+       with index.html. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://lulelaboratory.github.io/zh/",
+    "inLanguage": "zh-Hant",
+    "dateModified": "2026-12-17",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://lulelaboratory.github.io/#person",
+      "name": "Le Lu",
+      "alternateName": ["盧樂", "卢乐", "Lu Le"],
+      "givenName": "Le",
+      "familyName": "Lu",
+      "url": "https://lulelaboratory.github.io/",
+      "image": "https://lulelaboratory.github.io/images/profile.jpg",
+      "jobTitle": "Section Manager, Member of Technical Staff",
+      "worksFor": { "@type": "Organization", "name": "TSMC", "url": "https://www.tsmc.com/" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Tsinghua University" },
+        { "@type": "CollegeOrUniversity", "name": "Fu Jen Catholic University" }
+      ],
+      "address": { "@type": "PostalAddress", "addressLocality": "Hsinchu City", "addressCountry": "TW" },
+      "knowsAbout": [
+        "Chemical mechanical polishing (CMP)",
+        "AI for Science",
+        "Molecular simulation",
+        "Machine-learning interatomic potentials",
+        "Computational chemistry",
+        "Organic chemistry",
+        "Discrete and computational geometry"
+      ],
+      "knowsLanguage": ["en", "zh"],
+      "sameAs": [
+        "https://www.linkedin.com/in/lulelaboratory/",
+        "https://github.com/lulelaboratory",
+        "https://orcid.org/0000-0003-2022-9825",
+        "https://scholar.google.com/citations?user=kQF9vdgAAAAJ",
+        "https://lulelaboratory.blogspot.com/"
+      ]
+    }
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <span id="new-tab" hidden>在新分頁開啟</span>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top">盧樂</a>
+
+      <nav class="nav" aria-label="章節">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+          <span class="sr-only">章節：</span><span class="nav__current">目錄</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <ul class="nav__list" id="nav-list" role="list">
+          <li><a href="#recent">近況</a></li>
+          <li><a href="#research">研究</a></li>
+          <li><a href="#publications">著作</a></li>
+          <li><a href="#patents">專利</a></li>
+          <li><a href="#software">軟體</a></li>
+          <li><a href="#experience">經歷</a></li>
+          <li><a href="#education">學歷</a></li>
+        </ul>
+      </nav>
+
+      <a class="lang-switch" href="/" hreflang="en" lang="en" title="Read this page in English">English</a>
+
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="深色主題" title="切換深色主題">
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z" /></svg>
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 1. Identity + intro -->
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="identity">
+        <img class="portrait" src="/images/profile.jpg" alt="盧樂的照片" width="756" height="756" decoding="async" fetchpriority="high" />
+        <h1 id="name">盧樂 <span class="name-alt" lang="en">Le Lu</span></h1>
+        <div class="identity__meta">
+          <p class="role"><span class="nw">台積電（TSMC）</span><span class="nw">課經理</span>、<span class="nw">Member of Technical Staff</span></p>
+          <p class="secondary"><span class="nw">AI for Science 與 CMP 模擬</span> · <span class="nw">化學博士</span></p>
+          <p class="location">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.25" /></svg>
+            台灣新竹市
+          </p>
+        </div>
+      </div>
+
+      <!-- Source order is the phone order: identity, contact, intro, focus areas.
+           Wider screens place contact and focus areas beside the intro (CSS grid). -->
+      <div class="contact">
+        <h2 class="label" id="contact-h">聯絡方式</h2>
+        <ul class="contact__list" role="list" aria-labelledby="contact-h">
+          <li class="contact__email">
+            <a href="mailto:lulelaboratory@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7.5 8.5 6 8.5-6" /></svg>
+              <span>lulelaboratory@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/lulelaboratory/" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.6c0-1.9 1.1-3.1 2.6-3.1s2.4 1 2.4 3V17" /></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/lulelaboratory" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://orcid.org/0000-0003-2022-9825" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M8.5 10.5v5.5M8.5 7.7v.1M11.5 16v-5.5h1.9a2.75 2.75 0 0 1 0 5.5Z" /></svg>
+              <span>ORCID</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5Z" /><path d="M6.5 11.6V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.4M21.5 9.5v5" /></svg>
+              <span>Google 學術</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://lulelaboratory.blogspot.com/" rel="me noopener" target="_blank" aria-describedby="new-tab">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19Z" /><path d="m14.5 6.5 3 3" /></svg>
+              <span>部落格</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="intro">
+        <p>
+          我的工作橫跨化學、計算與半導體製造。在北京清華大學取得化學博士學位後，我於 2022 年加入台積電，處理先進製程節點中複雜的材料問題；目前專注於
+          AI for Science 與 CMP 模擬——運用深度學習、分子模擬與資料驅動建模，理解材料的行為。
+        </p>
+        <p>
+          同時，我在美國科羅拉多大學波德分校攻讀人工智慧碩士，並從事離散與計算幾何的獨立研究。
+        </p>
+        <p>
+          我已發表 12 篇同儕審查論文與 3 篇預印本，並是多項專利的發明人。
+        </p>
+      </div>
+
+      <div class="focus">
+        <h2 class="label" id="focus-h">研究重點</h2>
+        <ol class="focus__list" role="list" aria-labelledby="focus-h">
+          <li data-n="01">CMP 製程與材料（先進製程節點）</li>
+          <li data-n="02">分子模擬與機器學習原子間位能</li>
+          <li data-n="03">AI for Science／科學機器學習</li>
+          <li data-n="04">反應機構與計算化學</li>
+          <li data-n="05">離散與計算幾何</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. Recent -->
+    <section class="section wrap" id="recent" aria-labelledby="recent-h">
+      <h2 id="recent-h">近況</h2>
+      <ul class="recent" role="list">
+        <li data-area="geometry">
+          <time datetime="2026-08">2026 年 8 月</time>
+          <span class="area-tag">幾何</span>
+          <p>預印本：<a href="#pub-kissing-shells" lang="en">Distance-spectral classification of twelve-point kissing shells in three dimensions</a></p>
+        </li>
+        <li data-area="geometry">
+          <time datetime="2026-08">2026 年 8 月</time>
+          <span class="area-tag">幾何</span>
+          <p>預印本：<a href="#pub-common-neighbour" lang="en">Exact counterexamples to local common-neighbour rigidity in three dimensions</a></p>
+        </li>
+        <li data-area="semiconductor">
+          <time datetime="2026-01">2026 年 1 月</time>
+          <span class="area-tag">半導體</span>
+          <p>美國專利申請案公開：<a href="#patent-target-substance" lang="en">Method for Detecting Target Substance</a>（US20260023060A1）</p>
+        </li>
+        <li>
+          <time datetime="2026-01">2026 年 1 月</time>
+          <p>升任<a href="#experience">台積電 Member of Technical Staff／課經理</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. Research areas -->
+    <section class="section wrap" id="research" aria-labelledby="research-h">
+      <h2 id="research-h">研究領域</h2>
+      <div class="cells">
+        <article class="cell area" data-area="semiconductor">
+          <svg class="icon area__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.6 20.9A9 9 0 1 1 13.4 20.9" /><path d="M10.6 20.9 12 19.6l1.4 1.3" /><path d="M8 6.5v11M12 3.5v15.6M16 6.5v11M6.5 8h11M3.5 12h17M6.5 16h11" /></svg>
+          <p class="area__key">半導體</p>
+          <h3>半導體材料與 CMP</h3>
+          <p class="area__text">
+            自 2022 年起於台積電，從事先進製程節點的材料問題、化學機械研磨（CMP）製程創新與材料模擬。
+          </p>
+          <p class="label" id="related-semiconductor">相關</p>
+          <ul class="related" role="list" aria-labelledby="related-semiconductor">
+            <li><a href="#exp-tsmc"><span>經歷 <span aria-hidden="true">→</span> 台積電</span></a></li>
+            <li><a href="#patent-cmp-brush"><span>專利「<span lang="en">Brush for Cleaning Wafers After CMP</span>」</span></a></li>
+            <li><a href="#patent-target-substance"><span>專利「<span lang="en">Method for Detecting Target Substance</span>」</span></a></li>
+          </ul>
+        </article>
+
+        <article class="cell area" data-area="ai-science">
+          <svg class="icon area__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6l7 3M5 6l7 9M5 12l7-3M5 12l7 3M5 18l7-9M5 18l7-3M12 9l7 3M12 15l7-3" /><circle class="node" cx="5" cy="6" r="1.9" /><circle class="node" cx="5" cy="12" r="1.9" /><circle class="node" cx="5" cy="18" r="1.9" /><circle class="node" cx="12" cy="9" r="1.9" /><circle class="node" cx="12" cy="15" r="1.9" /><circle class="node" cx="19" cy="12" r="1.9" /></svg>
+          <p class="area__key">AI for Science</p>
+          <h3>AI for Science 與分子模擬</h3>
+          <p class="area__text">
+            將深度學習、分子動力學與機器學習原子間位能（MLIP）應用於材料行為研究，並為模擬社群開發開源工具。
+          </p>
+          <p class="label" id="related-ai-science">相關</p>
+          <ul class="related" role="list" aria-labelledby="related-ai-science">
+            <li><a href="#sw-mlip-hub"><span>MLIP Hub</span></a></li>
+            <li><a href="#sw-md-fragment-analyzer"><span>MD Fragment Analyzer</span></a></li>
+            <li><a href="#sw-slip-noslip-estimator"><span>Slip / No-Slip Estimator</span></a></li>
+            <li><a href="#sw-curve-fitting"><span>Curve Fitting Model Comparison Tool</span></a></li>
+          </ul>
+        </article>
+
+        <article class="cell area" data-area="geometry">
+          <svg class="icon area__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 12 16.75 20.23H7.25L2.5 12l4.75-8.23h9.5Z" /><path d="M16.75 14.74H7.25L12 6.52Z" /><path d="M16.75 14.74 21.5 12M16.75 14.74v5.49M7.25 14.74v5.49M7.25 14.74 2.5 12M12 6.52 7.25 3.77M12 6.52l4.75-2.75" /></svg>
+          <p class="area__key">幾何</p>
+          <h3>離散與計算幾何</h3>
+          <p class="area__text">
+            以電腦輔助、經精確驗證的方法，研究三維空間中的球堆積與十二鄰居（kissing）構型。此為我在科羅拉多大學波德分校攻讀人工智慧碩士期間進行的獨立研究。
+          </p>
+          <p class="label" id="related-geometry">相關</p>
+          <ul class="related" role="list" aria-labelledby="related-geometry">
+            <li><a href="#pub-kissing-shells"><span>兩篇幾何預印本</span></a></li>
+          </ul>
+        </article>
+
+        <article class="cell area" data-area="chemistry">
+          <svg class="icon area__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.4 1.4 0 0 0 5.8 20.5h12.4a1.4 1.4 0 0 0 1.2-2.1L14 9.2V3" /><path d="M7 14.5h10" /><circle cx="10.5" cy="17.4" r="0.6" /><circle cx="13.8" cy="16.6" r="0.9" /></svg>
+          <p class="area__key">化學</p>
+          <h3>有機化學與反應機構</h3>
+          <p class="area__text">
+            於北京清華大學華瑞茂教授實驗室的博士研究：開發新的反應方法學，並以計算化學與光譜學研究反應機構——包括室溫
+            HNO<sub>3</sub>/HFIP 硝化系統及其 <span class="nw">π 錯合物</span>中間體的直接觀測，以及用於可回收聚合物與 <span class="nw">5-取代</span>苯并呋喃的「單體–聚合物–單體」（MPM）方法。
+          </p>
+          <p class="label" id="related-chemistry">相關</p>
+          <ul class="related" role="list" aria-labelledby="related-chemistry">
+            <li><a href="#journal-articles"><span>十二篇期刊論文</span></a></li>
+            <li><a href="#patent-polybenzofuran"><span>兩項苯并呋喃專利</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Publications -->
+    <section class="section wrap" id="publications" aria-labelledby="publications-h" data-filter-section>
+      <h2 id="publications-h">著作</h2>
+
+      <!-- Area filter: shown only when JavaScript is running. The script adds the
+           per-area counts to the chips and writes the status line. -->
+      <div class="filter" id="area-filter">
+        <p class="filter__head">
+          <span class="label" id="filter-label">依領域篩選</span>
+          <span class="filter__hint" id="filter-hint">套用於著作、專利與軟體</span>
+        </p>
+        <div class="filter__row">
+          <div class="filter__chips" role="group" aria-labelledby="filter-label" aria-describedby="filter-hint">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-filter="semiconductor" data-area="semiconductor" aria-pressed="false">半導體</button>
+            <button class="chip" type="button" data-filter="ai-science" data-area="ai-science" aria-pressed="false">AI for Science</button>
+            <button class="chip" type="button" data-filter="geometry" data-area="geometry" aria-pressed="false">幾何</button>
+            <button class="chip" type="button" data-filter="chemistry" data-area="chemistry" aria-pressed="false">化學</button>
+          </div>
+          <p class="filter__status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <p class="filter-empty" hidden>此領域沒有著作。<button class="link-button" type="button" data-filter-reset>顯示所有領域</button></p>
+
+      <div class="group" id="preprints" data-filter-group>
+        <div class="group__head">
+          <h3>預印本</h3>
+          <p class="group__note">獨立研究・單一作者。</p>
+        </div>
+        <ol class="bib" role="list">
+          <li class="entry" id="pub-kissing-shells" data-area="geometry" data-n="1">
+            <p class="entry__meta"><span class="badge">預印本</span> <span class="area-tag">幾何</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Distance-spectral classification of twelve-point kissing shells in three dimensions.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by"><strong class="me">Le Lu</strong> (University of Colorado Boulder).</span> <span class="entry__src">Zenodo, <time datetime="2026-08-22">22 August 2026</time> (v1.0.0), <span class="nw">CC BY 4.0</span>.</span></p>
+              <p class="entry__summary">
+                證明：若單位球面上的十二個點，其兩兩距離的平方全部落在密堆積集合
+                {1, 2, 8/3, 3, 11/3, 4} 之中，則此點集必與立方八面體或反立方八面體的
+                kissing 殼層全等；並對兩個這樣的殼層如何沿一條單位鍵相接加以分類。
+              </p>
+              <figure class="entry__fig entry__fig--drawing">
+                <svg class="shells" viewBox="0 0 400 200" role="img" aria-labelledby="fig-shells-cap">
+                <polygon class="f3" points="144.9,159.4 170.2,110.7 164.5,86.2"/>
+                <polygon class="f4" points="119.6,26.8 55.1,40.6 29.8,89.3 94.3,75.5"/>
+                <polygon class="f3" points="94.3,75.5 29.8,89.3 74.7,148.7"/>
+                <polygon class="f3" points="164.5,86.2 119.6,26.8 94.3,75.5"/>
+                <polygon class="f4" points="74.7,148.7 29.8,89.3 35.5,113.8 80.4,173.2"/>
+                <polygon class="f4" points="164.5,86.2 94.3,75.5 74.7,148.7 144.9,159.4"/>
+                <polygon class="f3" points="80.4,173.2 144.9,159.4 74.7,148.7"/>
+                <circle class="c" cx="100.0" cy="100.0" r="3"/>
+                <line class="h" x1="125.3" y1="51.3" x2="55.1" y2="40.6"/>
+                <line class="h" x1="125.3" y1="51.3" x2="105.7" y2="124.5"/>
+                <line class="h" x1="105.7" y1="124.5" x2="35.5" y2="113.8"/>
+                <line class="h" x1="55.1" y1="40.6" x2="35.5" y2="113.8"/>
+                <line class="h" x1="125.3" y1="51.3" x2="170.2" y2="110.7"/>
+                <line class="h" x1="125.3" y1="51.3" x2="119.6" y2="26.8"/>
+                <line class="h" x1="170.2" y1="110.7" x2="105.7" y2="124.5"/>
+                <line class="h" x1="105.7" y1="124.5" x2="80.4" y2="173.2"/>
+                <line class="e" x1="170.2" y1="110.7" x2="144.9" y2="159.4"/>
+                <line class="e" x1="170.2" y1="110.7" x2="164.5" y2="86.2"/>
+                <line class="e" x1="164.5" y1="86.2" x2="144.9" y2="159.4"/>
+                <line class="e" x1="55.1" y1="40.6" x2="119.6" y2="26.8"/>
+                <line class="e" x1="55.1" y1="40.6" x2="29.8" y2="89.3"/>
+                <line class="e" x1="29.8" y1="89.3" x2="94.3" y2="75.5"/>
+                <line class="e" x1="119.6" y1="26.8" x2="94.3" y2="75.5"/>
+                <line class="e" x1="119.6" y1="26.8" x2="164.5" y2="86.2"/>
+                <line class="e" x1="29.8" y1="89.3" x2="74.7" y2="148.7"/>
+                <line class="e" x1="94.3" y1="75.5" x2="74.7" y2="148.7"/>
+                <line class="e" x1="94.3" y1="75.5" x2="164.5" y2="86.2"/>
+                <line class="e" x1="35.5" y1="113.8" x2="29.8" y2="89.3"/>
+                <line class="e" x1="35.5" y1="113.8" x2="80.4" y2="173.2"/>
+                <line class="e" x1="80.4" y1="173.2" x2="74.7" y2="148.7"/>
+                <line class="e" x1="144.9" y1="159.4" x2="74.7" y2="148.7"/>
+                <line class="e" x1="144.9" y1="159.4" x2="80.4" y2="173.2"/>
+                <circle class="w" cx="105.7" cy="124.5" r="2.4"/>
+                <circle class="w" cx="125.3" cy="51.3" r="2.4"/>
+                <circle class="v" cx="35.5" cy="113.8" r="3.2"/>
+                <circle class="v" cx="170.2" cy="110.7" r="3.2"/>
+                <circle class="v" cx="55.1" cy="40.6" r="3.2"/>
+                <circle class="v" cx="80.4" cy="173.2" r="3.2"/>
+                <circle class="v" cx="119.6" cy="26.8" r="3.2"/>
+                <circle class="v" cx="144.9" cy="159.4" r="3.2"/>
+                <circle class="v" cx="29.8" cy="89.3" r="3.2"/>
+                <circle class="v" cx="164.5" cy="86.2" r="3.2"/>
+                <circle class="v" cx="74.7" cy="148.7" r="3.2"/>
+                <circle class="v" cx="94.3" cy="75.5" r="3.2"/>
+                <polygon class="f4" points="319.6,26.8 255.1,40.6 229.8,89.3 294.3,75.5"/>
+                <polygon class="f4" points="325.3,172.2 370.2,110.7 364.5,86.2 319.6,147.7"/>
+                <polygon class="f3" points="364.5,86.2 294.3,75.5 319.6,147.7"/>
+                <polygon class="f4" points="319.6,147.7 294.3,75.5 229.8,89.3 255.1,161.5"/>
+                <polygon class="f3" points="364.5,86.2 319.6,26.8 294.3,75.5"/>
+                <polygon class="f3" points="255.1,161.5 325.3,172.2 319.6,147.7"/>
+                <polygon class="f3" points="229.8,89.3 235.5,113.8 255.1,161.5"/>
+                <circle class="c" cx="300.0" cy="100.0" r="3"/>
+                <line class="h" x1="325.3" y1="51.3" x2="255.1" y2="40.6"/>
+                <line class="h" x1="325.3" y1="51.3" x2="305.7" y2="124.5"/>
+                <line class="h" x1="305.7" y1="124.5" x2="235.5" y2="113.8"/>
+                <line class="h" x1="255.1" y1="40.6" x2="235.5" y2="113.8"/>
+                <line class="h" x1="370.2" y1="110.7" x2="305.7" y2="124.5"/>
+                <line class="h" x1="305.7" y1="124.5" x2="325.3" y2="172.2"/>
+                <line class="h" x1="325.3" y1="51.3" x2="370.2" y2="110.7"/>
+                <line class="h" x1="325.3" y1="51.3" x2="319.6" y2="26.8"/>
+                <line class="e" x1="370.2" y1="110.7" x2="325.3" y2="172.2"/>
+                <line class="e" x1="255.1" y1="40.6" x2="319.6" y2="26.8"/>
+                <line class="e" x1="255.1" y1="40.6" x2="229.8" y2="89.3"/>
+                <line class="e" x1="229.8" y1="89.3" x2="294.3" y2="75.5"/>
+                <line class="e" x1="319.6" y1="26.8" x2="294.3" y2="75.5"/>
+                <line class="e" x1="370.2" y1="110.7" x2="364.5" y2="86.2"/>
+                <line class="e" x1="364.5" y1="86.2" x2="319.6" y2="147.7"/>
+                <line class="e" x1="325.3" y1="172.2" x2="319.6" y2="147.7"/>
+                <line class="e" x1="294.3" y1="75.5" x2="364.5" y2="86.2"/>
+                <line class="e" x1="294.3" y1="75.5" x2="319.6" y2="147.7"/>
+                <line class="e" x1="319.6" y1="26.8" x2="364.5" y2="86.2"/>
+                <line class="e" x1="229.8" y1="89.3" x2="255.1" y2="161.5"/>
+                <line class="e" x1="255.1" y1="161.5" x2="319.6" y2="147.7"/>
+                <line class="e" x1="325.3" y1="172.2" x2="255.1" y2="161.5"/>
+                <line class="e" x1="235.5" y1="113.8" x2="255.1" y2="161.5"/>
+                <line class="e" x1="235.5" y1="113.8" x2="229.8" y2="89.3"/>
+                <circle class="w" cx="305.7" cy="124.5" r="2.4"/>
+                <circle class="w" cx="325.3" cy="51.3" r="2.4"/>
+                <circle class="v" cx="235.5" cy="113.8" r="3.2"/>
+                <circle class="v" cx="370.2" cy="110.7" r="3.2"/>
+                <circle class="v" cx="255.1" cy="40.6" r="3.2"/>
+                <circle class="v" cx="325.3" cy="172.2" r="3.2"/>
+                <circle class="v" cx="255.1" cy="161.5" r="3.2"/>
+                <circle class="v" cx="319.6" cy="26.8" r="3.2"/>
+                <circle class="v" cx="229.8" cy="89.3" r="3.2"/>
+                <circle class="v" cx="364.5" cy="86.2" r="3.2"/>
+                <circle class="v" cx="319.6" cy="147.7" r="3.2"/>
+                <circle class="v" cx="294.3" cy="75.5" r="3.2"/>
+                </svg>
+                <figcaption id="fig-shells-cap">兩種殼層：十二個單位球與中心球相切，位於立方八面體（左，如面心立方堆積）與反立方八面體（右，如六方最密堆積）的頂點。為本頁繪製。</figcaption>
+              </figure>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.5281/zenodo.21963605" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.5281/zenodo.21963605</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.21963603" target="_blank" rel="noopener" aria-describedby="new-tab">可重現性資料包<span class="sr-only">（Distance-spectral classification of twelve-point kissing shells）</span></a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-common-neighbour" data-area="geometry" data-n="2">
+            <p class="entry__meta"><span class="badge">預印本</span> <span class="area-tag">幾何</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Exact counterexamples to local common-neighbour rigidity in three dimensions.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by"><strong class="me">Le Lu</strong> (University of Colorado Boulder).</span> <span class="entry__src">Zenodo, <time datetime="2026-08-06">6 August 2026</time> (v1.0.0), <span class="nw">CC BY 4.0</span>.</span></p>
+              <p class="entry__summary">
+                給出間距小於單位長度、經精確驗證的明確構型：兩個相鍵結的粒子各有十二個鄰居，卻只共享兩個或三個共同鄰居。這些構型是某個局部步驟之穩健形式的反例，而該步驟出現在通往三維結晶定理的論證路線中。單位間距下精確的
+                Flatley–Theil 猜想並未因此被否定。
+              </p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.5281/zenodo.21793599" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.5281/zenodo.21793599</a></li>
+                <li><a href="https://doi.org/10.5281/zenodo.21793506" target="_blank" rel="noopener" aria-describedby="new-tab">可重現性資料包<span class="sr-only">（Exact counterexamples to local common-neighbour rigidity）</span></a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-beirut" data-area="other" data-n="3">
+            <p class="entry__meta"><span class="badge">預印本</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Estimation of the Energy Released in the Beirut Explosion.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by"><strong class="me">Le Lu</strong>.</span> <span class="entry__src">ResearchGate, <time datetime="2020-08">August 2020</time>.</span></p>
+              <p class="entry__summary">
+                將 G. I. Taylor 的爆炸波標度律應用於 2020 年貝魯特爆炸的影片畫面，估計釋放的能量約為 2.65 × 10<sup>12</sup> J，約相當於 662 噸 TNT
+                或 2,070 噸硝酸銨。
+              </p>
+              <ul class="links" role="list">
+                <li><a href="https://www.researchgate.net/publication/343567801_Estimation_of_the_Energy_Released_in_the_Beirut_Explosion" target="_blank" rel="noopener" aria-describedby="new-tab">ResearchGate<span class="sr-only">：Estimation of the Energy Released in the Beirut Explosion</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="group" id="journal-articles" data-filter-group>
+        <div class="group__head">
+          <h3>期刊論文</h3>
+        </div>
+        <ol class="bib" role="list">
+          <li class="entry" id="pub-cyclopentaquinolines" data-area="chemistry" data-n="1">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Synthesis of Cyclopenta[<i>c</i>]quinolines by Palladium-Catalyzed Cyclization of 3-Bromoindoles with Internal Alkynes via Spirocyclic Cyclopentadiene Intermediates.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by">Biao Guo, Jiaying Lv, <strong class="me">Le Lu</strong>, Ruimao Hua.</span> <span class="entry__src"><cite>The Journal of Organic Chemistry</cite> <strong>2023</strong>, <span class="nw">88 (13)</span>, <span class="nw">8984–8991</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1021/acs.joc.3c00716" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1021/acs.joc.3c00716</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-benzofluorenes" data-area="chemistry" data-n="2">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Copper(I)-Catalyzed Syntheses of Benzo[<i>b</i>]fluorenes by the Cascade Reactions of 2-Alkynylbenzaldehyde <span class="nw"><i>N</i>-Tosylhydrazones</span> and Aromatic Terminal Alkynes.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by">Jiaying Lv, Huixin Liu, <strong class="me">Le Lu</strong>, Ruimao Hua.</span> <span class="entry__src"><cite>The Journal of Organic Chemistry</cite> <strong>2022</strong>, <span class="nw">87 (23)</span>, <span class="nw">16011–16018</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1021/acs.joc.2c02150" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1021/acs.joc.2c02150</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-xh-pi" data-area="chemistry" data-n="3">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Dual <span class="nw">XH–π</span> Interaction of Hexafluoroisopropanol with Arenes.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by"><strong class="me">Le Lu</strong>, Ruimao Hua.</span> <span class="entry__src"><cite>Molecules</cite> <strong>2021</strong>, <span class="nw">26 (15)</span>, 4558.</span></p>
+              <figure class="entry__fig">
+                <img src="/images/papers/molecules-2021-hfip-arene.webp" alt="計算所得的六氟異丙醇（HFIP）與苯的結合結構：(a) C–H 與 O–H 同時指向苯環的雙重 XH–π 錯合物，作用能 −7.49；(b) CH–π 錯合物，−5.84；(c) OH–π 錯合物，−6.11。圖中標示 2.44 至 2.63 Å 的接觸距離。" width="759" height="447" loading="lazy" decoding="async" />
+                <figcaption>論文圖 1：HFIP 與苯形成的雙重 XH–π、CH–π 與 OH–π 錯合物。© 2021 作者，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license" aria-describedby="new-tab">CC BY 4.0</a>。</figcaption>
+              </figure>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.3390/molecules26154558" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.3390/molecules26154558</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-mpm" data-area="chemistry" data-n="4">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">A Monomer–Polymer–Monomer (MPM) Organic Synthesis Strategy: Synthesis and Application of Polybenzofuran for Functionalizing Benzene Ring of Benzofuran.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by"><strong class="me">Le Lu</strong>, Ruimao Hua.</span> <span class="entry__src"><cite>Asian Journal of Organic Chemistry</cite> <strong>2021</strong>, <span class="nw">10 (8)</span>, <span class="nw">2137–2142</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1002/ajoc.202100208" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1002/ajoc.202100208</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-biaryl" data-area="chemistry" data-n="5">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Biaryl Formation via Base-Promoted Direct Coupling Reactions of Arenes with Aryl Halides.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by">Muhammad Asif Iqbal, <strong class="me">Le Lu</strong>, Hina Mehmood, Ruimao Hua.</span> <span class="entry__src"><cite>ACS Omega</cite> <strong>2021</strong>, <span class="nw">6 (24)</span>, <span class="nw">15981–15987</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1021/acsomega.1c01736" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1021/acsomega.1c01736</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-imidazoles" data-area="chemistry" data-n="6">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Base-Promoted Annulation of Amidoximes with Alkynes: Simple Access to <span class="nw">2,4-Disubstituted</span> Imidazoles.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by">Hina Mehmood, Muhammad Asif Iqbal, <strong class="me">Le Lu</strong>, Ruimao Hua.</span> <span class="entry__src"><cite>Molecules</cite> <strong>2020</strong>, <span class="nw">25 (16)</span>, 3621.</span></p>
+              <figure class="entry__fig entry__fig--wide">
+                <img src="/images/papers/molecules-2020-imidazole-profile.webp" alt="苯甲脒肟與苯乙炔在鹼促進下環化反應的自由能剖面（ΔG，kcal/mol，373.15 K）：從反應物（0.0）經過渡態 TS1（19.9）、TS2（63.3）與 TS3（−2.8），到產物 2,4-二苯基咪唑 3aa（−44.7），並畫出各中間體的結構。" width="736" height="420" loading="lazy" decoding="async" />
+                <figcaption>論文圖 2：環化反應的計算自由能剖面。© 2020 作者，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license" aria-describedby="new-tab">CC BY 4.0</a>。</figcaption>
+              </figure>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.3390/molecules25163621" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.3390/molecules25163621</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-syngas-aromatics" data-area="chemistry" data-n="7">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Two-way desorption coupling to enhance the conversion of syngas into aromatics by <span class="nw">MnO/H-ZSM-5</span>.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by">Syed Zulfiqar Ali Gilani, <strong class="me">Le Lu</strong>, Muhammad Tahir Arslan, Babar Ali, Qi Wang, Fei Wei.</span> <span class="entry__src"><cite>Catalysis Science &amp; Technology</cite> <strong>2020</strong>, <span class="nw">10 (10)</span>, <span class="nw">3366–3375</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1039/D0CY00275E" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1039/D0CY00275E</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-quinazolinone" data-area="chemistry" data-n="8">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Quinazolinone Synthesis through Base-Promoted S<sub>N</sub>Ar Reaction of <span class="nw"><i>ortho</i>-Fluorobenzamides</span> with Amides Followed by Cyclization.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by">Muhammad Asif Iqbal, <strong class="me">Le Lu</strong>, Hina Mehmood, Dost Muhammad Khan, Ruimao Hua.</span> <span class="entry__src"><cite>ACS Omega</cite> <strong>2019</strong>, <span class="nw">4 (5)</span>, <span class="nw">8207–8213</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1021/acsomega.9b00699" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1021/acsomega.9b00699</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-hno3-hfip" data-area="chemistry" data-n="9">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">HNO<sub>3</sub>/HFIP: A Nitrating System for Arenes with Direct Observation of <span class="nw">π-Complex</span> Intermediates.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by"><strong class="me">Le Lu</strong>, Huixin Liu, Ruimao Hua.</span> <span class="entry__src"><cite>Organic Letters</cite> <strong>2018</strong>, <span class="nw">20 (11)</span>, <span class="nw">3197–3201</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1021/acs.orglett.8b01028" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1021/acs.orglett.8b01028</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-fluoroarenes" data-area="chemistry" data-n="10">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Base-promoted nucleophilic fluoroarenes substitution of <span class="nw">C–F</span> bonds.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by">Ji Su, Qian Chen, <strong class="me">Le Lu</strong>, Yuan Ma, George Hong Lok Auyoung, Ruimao Hua.</span> <span class="entry__src"><cite>Tetrahedron</cite> <strong>2018</strong>, <span class="nw">74 (2)</span>, <span class="nw">303–307</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1016/j.tet.2017.11.067" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1016/j.tet.2017.11.067</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-pyrazoloisoquinolines" data-area="chemistry" data-n="11">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">[Cu(<i>malo</i>NHC)]-catalyzed synthesis of 2-aryl pyrazolo[5,1-<i>a</i>]isoquinolines by annulation of <i>N</i>′-(2-((trimethylsilyl)ethynyl)benzylidene)hydrazides with terminal aromatic alkynes.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by">Huixin Liu, <strong class="me">Le Lu</strong>, Ruimao Hua.</span> <span class="entry__src"><cite>Tetrahedron</cite> <strong>2017</strong>, <span class="nw">73 (45)</span>, <span class="nw">6428–6435</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1016/j.tet.2017.09.037" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1016/j.tet.2017.09.037</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="entry" id="pub-glycopyranoside" data-area="chemistry" data-n="12">
+            <p class="entry__meta"><span class="badge">期刊</span> <span class="area-tag">化學</span></p>
+            <div class="entry__body">
+              <cite class="entry__title" lang="en">Conversion of β-glycopyranoside to <span class="nw">α-glycopyranoside</span> by photo-activated radical reaction.</cite>
+              <p class="entry__cite" lang="en"><span class="entry__by">Yu-Chen Lai, Chin-Hung Luo, Hsin-Chun Chou, Cheng-Jhang Yang, <strong class="me">Le Lu</strong>, Chien-Sheng Chen.</span> <span class="entry__src"><cite>Tetrahedron Letters</cite> <strong>2016</strong>, <span class="nw">57 (23)</span>, <span class="nw">2474–2477</span>.</span></p>
+              <ul class="links" role="list">
+                <li><a class="doi" href="https://doi.org/10.1016/j.tetlet.2016.04.064" target="_blank" rel="noopener" aria-describedby="new-tab">doi:10.1016/j.tetlet.2016.04.064</a></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+        <p class="group__closing">
+          截至 2026 年 12 月的完整列表。亦可見於
+          <a href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ" target="_blank" rel="noopener" aria-describedby="new-tab">Google 學術</a>
+          ·
+          <a href="https://orcid.org/0000-0003-2022-9825" target="_blank" rel="noopener" aria-describedby="new-tab">ORCID</a>。
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Patents -->
+    <section class="section wrap" id="patents" aria-labelledby="patents-h" data-filter-section>
+      <div class="section__head">
+        <h2 id="patents-h">專利</h2>
+        <p class="filter-note" hidden>領域：<strong data-filter-name></strong> <button class="link-button" type="button" data-filter-reset>顯示全部<span class="sr-only">領域</span></button></p>
+      </div>
+      <p class="filter-empty" hidden>此領域沒有專利。<button class="link-button" type="button" data-filter-reset>顯示所有領域</button></p>
+
+      <ol class="bib" role="list" data-filter-group>
+        <li class="entry" id="patent-target-substance" data-area="semiconductor" data-n="1">
+          <p class="entry__meta"><span class="badge">專利</span> <span class="area-tag">半導體</span></p>
+          <div class="entry__body">
+            <cite class="entry__title" lang="en">Method for Detecting Target Substance.</cite>
+            <p class="entry__cite"><span class="entry__by">發明人：<strong class="me">盧樂</strong>。</span> <span class="entry__src"><span class="nw">美國專利申請案</span> <a class="patent-no" href="https://patents.google.com/patent/US20260023060A1" target="_blank" rel="noopener" aria-describedby="new-tab">US20260023060A1</a>，2026。</span></p>
+          </div>
+        </li>
+
+        <li class="entry" id="patent-cmp-brush" data-area="semiconductor" data-n="2">
+          <p class="entry__meta"><span class="badge">專利</span> <span class="area-tag">半導體</span></p>
+          <div class="entry__body">
+            <cite class="entry__title" lang="en">Brush for Cleaning Wafers After Chemical Mechanical Polishing (CMP) Process.</cite>
+            <p class="entry__cite"><span class="entry__by">發明人：<span lang="en">Jhih-Fong Lin, Liqing Wen</span>、<strong class="me">盧樂</strong>。</span> <span class="entry__src"><span class="nw">美國專利申請案</span> <a class="patent-no" href="https://patents.google.com/patent/US20240180324A1" target="_blank" rel="noopener" aria-describedby="new-tab">US20240180324A1</a>，2024。</span></p>
+          </div>
+        </li>
+
+        <li class="entry" id="patent-polybenzofuran" data-area="chemistry" data-n="3">
+          <p class="entry__meta"><span class="badge">專利</span> <span class="area-tag">化學</span></p>
+          <div class="entry__body">
+            <cite class="entry__title" lang="en">Soluble polybenzofuran, preparation method thereof and application thereof in synthesizing <span class="nw">5-substituted</span> benzofuran.</cite>
+            <p class="entry__cite"><span class="entry__by">發明人：華瑞茂、<strong class="me">盧樂</strong>。</span> <span class="entry__src"><span class="nw">中國專利</span> <a class="patent-no" href="https://patents.google.com/patent/CN111848930B/zh" target="_blank" rel="noopener" aria-describedby="new-tab">CN111848930B</a>。</span></p>
+          </div>
+        </li>
+
+        <li class="entry" id="patent-multi-benzofuran" data-area="chemistry" data-n="4">
+          <p class="entry__meta"><span class="badge">專利</span> <span class="area-tag">化學</span></p>
+          <div class="entry__body">
+            <cite class="entry__title" lang="en">Method for synthesizing multi-connected benzofuran and derivative thereof.</cite>
+            <p class="entry__cite"><span class="entry__by">發明人：華瑞茂、<strong class="me">盧樂</strong>。</span> <span class="entry__src"><span class="nw">中國專利</span> <a class="patent-no" href="https://patents.google.com/patent/CN111777581B/zh" target="_blank" rel="noopener" aria-describedby="new-tab">CN111777581B</a>。</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. Software & tools -->
+    <section class="section wrap" id="software" aria-labelledby="software-h" data-filter-section>
+      <div class="section__head">
+        <h2 id="software-h">軟體與工具</h2>
+        <p class="filter-note" hidden>領域：<strong data-filter-name></strong> <button class="link-button" type="button" data-filter-reset>顯示全部<span class="sr-only">領域</span></button></p>
+      </div>
+      <p class="filter-empty" hidden>此領域沒有軟體。<button class="link-button" type="button" data-filter-reset>顯示所有領域</button></p>
+
+      <ul class="cells" role="list" data-filter-group>
+        <li class="cell entry tool" id="sw-mlip-hub" data-area="ai-science">
+          <p class="entry__meta"><span class="badge">軟體</span> <span class="area-tag">AI for Science</span></p>
+          <figure class="shot"><img src="/images/shots/mlip-hub.webp" alt="瀏覽器中的 MLIP Hub：時間軸（生命之樹）檢視，各模型依年份排列在所屬架構家族的軌道上，模型之間以譜系連線相連，左側為版面、檢視與標籤篩選面板。" width="960" height="600" loading="lazy" decoding="async" /></figure>
+          <h3>MLIP Hub</h3>
+          <p class="tool__text">
+            互動式、經過整理的機器學習原子間位能（MLIP）目錄。模型依架構譜系編排——描述子、不變與等變圖神經網路，以及 Transformer／基礎模型——作為概念上的參考地圖，而非效能評比。提供人工整理、力導向與時間軸（「生命之樹」）三種版面，附有連結至程式碼與論文的詳細模型卡、全文搜尋，以及可匯出 CSV 的並排功能比較。
+          </p>
+          <p class="tool__stack"><span class="sr-only">技術：</span>Next.js · TypeScript · Tailwind CSS · Vercel</p>
+          <ul class="links" role="list">
+            <li><a href="https://www.mliphub.com" target="_blank" rel="noopener" aria-describedby="new-tab">www.mliphub.com</a></li>
+            <li><a href="https://github.com/lulelaboratory/mlip-landscape" target="_blank" rel="noopener" aria-describedby="new-tab">GitHub<span class="sr-only">：MLIP Hub</span></a></li>
+          </ul>
+        </li>
+
+        <li class="cell entry tool" id="sw-md-fragment-analyzer" data-area="ai-science">
+          <p class="entry__meta"><span class="badge">軟體</span> <span class="area-tag">AI for Science</span></p>
+          <figure class="shot"><img src="/images/shots/md-fragment-analyzer.webp" alt="MD Fragment Analyzer 輸出的散布圖：在 2000 K 的 H2/O2 分子動力學模擬中，100 個影格內各類片段（H、H2、H2O、O2 等）的數量；隨著 H 原子耗盡，水分子逐漸增加。" width="747" height="467" loading="lazy" decoding="async" /></figure>
+          <h3>MD Fragment Analyzer</h3>
+          <p class="tool__text">
+            用於分子動力學軌跡片段分析的 Python 工具。計算原子間距離，依共價／凡得瓦半徑與可自訂的縮放係數判定化學鍵，再以並查集（union-find）演算法將原子分組為片段。支援週期性邊界條件、Numba JIT 加速、多行程平行運算與選用的 CUDA GPU 加速，並提供 Tkinter 圖形介面。
+          </p>
+          <p class="tool__stack"><span class="sr-only">技術：</span>Python · Numba · CUDA · Tkinter</p>
+          <ul class="links" role="list">
+            <li><a href="https://github.com/lulelaboratory/MD_Fragment_Analyzer" target="_blank" rel="noopener" aria-describedby="new-tab">GitHub<span class="sr-only">：MD Fragment Analyzer</span></a></li>
+            <li><a href="https://doi.org/10.5281/zenodo.14962022" target="_blank" rel="noopener" aria-describedby="new-tab">Zenodo DOI<span class="sr-only">（MD Fragment Analyzer）</span></a></li>
+          </ul>
+        </li>
+
+        <li class="cell entry tool" id="sw-slip-noslip-estimator" data-area="ai-science">
+          <p class="entry__meta"><span class="badge">軟體</span> <span class="area-tag">AI for Science</span></p>
+          <figure class="shot"><img src="/images/shots/slip-noslip.webp" alt="Slip / No-Slip Estimator 視窗：左側為間隙高度、滑動速度與界面摩擦等輸入參數，右側為結果「No-slip condition is appropriate」（適用無滑移條件）與計算出的滑移長度。" width="900" height="562" loading="lazy" decoding="async" /></figure>
+          <h3>Slip / No-Slip Estimator</h3>
+          <p class="tool__text">
+            Python 圖形介面工具，協助 CFD 使用者依分子尺度的摩擦參數選擇合適的邊界條件——滑移或無滑移——將 MD 得到的界面行為銜接到連續體模擬。
+          </p>
+          <p class="tool__stack"><span class="sr-only">技術：</span>Python · 圖形介面</p>
+          <ul class="links" role="list">
+            <li><a href="https://github.com/lulelaboratory/slip-noslip-estimator" target="_blank" rel="noopener" aria-describedby="new-tab">GitHub<span class="sr-only">：Slip / No-Slip Estimator</span></a></li>
+            <li><a href="https://doi.org/10.5281/zenodo.15045268" target="_blank" rel="noopener" aria-describedby="new-tab">Zenodo DOI<span class="sr-only">（Slip / No-Slip Estimator）</span></a></li>
+          </ul>
+        </li>
+
+        <li class="cell entry tool" id="sw-curve-fitting" data-area="ai-science">
+          <p class="entry__meta"><span class="badge">軟體</span> <span class="area-tag">AI for Science</span></p>
+          <figure class="shot"><img src="/images/shots/curve-fitting.webp" alt="曲線擬合模型比較工具的圖表：帶雜訊的正弦波資料，分別以高斯過程（含 ±1 標準差區間）、多層感知器、支援向量迴歸、分箱單純貝氏、隨機森林與梯度提升擬合。" width="960" height="600" loading="lazy" decoding="async" /></figure>
+          <h3>Curve Fitting Model Comparison Tool</h3>
+          <p class="tool__text">
+            在瀏覽器中互動比較各種機器學習模型曲線擬合表現的網頁。
+          </p>
+          <p class="tool__stack"><span class="sr-only">技術：</span>JavaScript · TensorFlow.js · D3</p>
+          <ul class="links" role="list">
+            <li><a class="same-site" href="/ModelsComparison_v1.02.html" target="_blank" rel="noopener" aria-describedby="new-tab">開啟工具<span class="sr-only">：Curve Fitting Model Comparison Tool</span></a></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 7. Experience -->
+    <section class="section wrap" id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">經歷</h2>
+
+      <article class="job" id="exp-tsmc">
+        <h3>台積電（TSMC）</h3>
+        <p class="job__dates">
+          <time datetime="2022-02">2022 年 2 月</time> – 至今<span class="job__duration" data-since="2022-02"></span>
+        </p>
+        <ul class="roles" role="list">
+          <li><span class="roles__title">Member of Technical Staff／課經理</span> <span class="roles__dates">2026 年 1 月 – 至今</span></li>
+          <li><span class="roles__title">主任工程師</span> <span class="roles__dates">2022 年 2 月 – 2026 年 1 月</span></li>
+        </ul>
+        <ul class="bullets" role="list">
+          <li>解決先進製程節點中複雜的材料問題，顯著提升 N3 製程良率。</li>
+          <li>主導 CMP 製程創新與材料模擬，提升後段良率。</li>
+          <li>將深度學習與資料驅動建模應用於晶圓廠的材料問題（AI for Science）。</li>
+        </ul>
+      </article>
+
+      <article class="job" id="exp-tsinghua">
+        <h3>北京清華大學 華瑞茂教授實驗室</h3>
+        <p class="job__dates">2015 – 2021</p>
+        <ul class="roles" role="list">
+          <li><span class="roles__title">研究生暨研究助理</span></li>
+        </ul>
+        <ul class="bullets" role="list">
+          <li>開發新的反應方法學，並以計算化學與光譜學闡明反應機構。</li>
+          <li>直接觀測到芳香烴硝化反應中的 <span class="nw">π 錯合物</span>中間體，促成室溫 HNO<sub>3</sub>/HFIP 硝化系統。</li>
+          <li>發明「單體–聚合物–單體」（MPM）方法，用於可回收聚合物與 <span class="nw">5-取代</span>苯并呋喃。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 8. Education, courses & certifications, languages -->
+    <section class="section section--compact wrap" id="education" aria-label="學歷、課程、證照與語言">
+      <div class="compact">
+        <div>
+          <h2>學歷</h2>
+          <ul class="edu" role="list">
+            <li>
+              <span class="edu__school">美國科羅拉多大學波德分校</span>
+              <span class="edu__degree">人工智慧碩士</span>
+              <span class="edu__dates">就讀中</span>
+            </li>
+            <li>
+              <span class="edu__school">北京清華大學</span>
+              <span class="edu__degree">化學博士</span>
+              <span class="edu__dates">2018 – 2021</span>
+            </li>
+            <li>
+              <span class="edu__school">北京清華大學</span>
+              <span class="edu__degree">化學碩士</span>
+              <span class="edu__dates">2015 – 2018</span>
+            </li>
+            <li>
+              <span class="edu__school">輔仁大學</span>
+              <span class="edu__degree">化學學士</span>
+              <span class="edu__dates">2011 – 2015</span>
+            </li>
+            <li>
+              <span class="edu__school">北京清華大學</span>
+              <span class="edu__degree">化學</span>
+              <span class="edu__dates">2013 – 2014</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="compact__side">
+          <h2>課程與證照</h2>
+          <ul class="plain" role="list">
+            <li>MIT Professional Education — No Code AI &amp; Machine Learning <span class="plain__note">（2024 年 3 月 – 6 月）</span></li>
+            <li>NVIDIA 深度學習學院（Deep Learning Institute）</li>
+            <li>化學丙級技術士</li>
+          </ul>
+
+          <h2>語言</h2>
+          <ul class="plain" role="list">
+            <li>英語 <span class="plain__note">— 專業工作能力</span></li>
+            <li>中文 <span class="plain__note">— 母語</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>&copy; 2026 盧樂</p>
+      <p>最後更新：<time datetime="2026-12">2026 年 12 月</time></p>
+    </div>
+  </footer>
+</body>
+</html>

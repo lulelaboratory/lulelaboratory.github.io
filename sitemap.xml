@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pages for search engines. The home page exists in English and Chinese:
+     each entry lists both, so they are indexed as translations of each other.
+     Update <lastmod> when a page changes. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lulelaboratory.github.io/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lulelaboratory.github.io/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lulelaboratory.github.io/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lulelaboratory.github.io/" />
+  </url>
+  <url>
+    <loc>https://lulelaboratory.github.io/zh/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lulelaboratory.github.io/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lulelaboratory.github.io/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lulelaboratory.github.io/" />
+  </url>
+  <url>
+    <loc>https://lulelaboratory.github.io/ModelsComparison_v1.02.html</loc>
+  </url>
+</urlset>
