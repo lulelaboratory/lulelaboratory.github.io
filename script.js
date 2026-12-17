@@ -6,6 +6,10 @@
    3. Active-section highlight in the top bar
    4. Area filter for publications, patents and software
    5. Time at TSMC, computed from the start date
+   6. Language switch: keep the reader's place on the other page
+
+   The page exists in English (index.html) and Chinese (zh/index.html); the
+   few words this file writes come from the table below, picked by <html lang>.
 
    Each part is started on its own at the bottom of the file, so a failure in
    one of them cannot stop the others. The last statement tells the inline
@@ -27,6 +31,24 @@
     if (typeof list.addEventListener === 'function') list.addEventListener('change', handler);
     else if (typeof list.addListener === 'function') list.addListener(handler);
   };
+
+  const strings = {
+    en: {
+      entries: (n) => (n === 1 ? ' entry' : ' entries'),
+      showingAll: (total) => `Showing all ${total} entries`,
+      showing: (n, total, name) => `Showing ${n} of ${total} — ${name}`,
+      years: (n) => `${n} ${n === 1 ? 'yr' : 'yrs'}`,
+      months: (n) => `${n} ${n === 1 ? 'mo' : 'mos'}`,
+    },
+    zh: {
+      entries: () => ' 項',
+      showingAll: (total) => `顯示全部 ${total} 項`,
+      showing: (n, total, name) => `顯示 ${n}／${total} 項 — ${name}`,
+      years: (n) => `${n} 年`,
+      months: (n) => `${n} 個月`,
+    },
+  };
+  const t = /^zh\b/i.test(root.lang) ? strings.zh : strings.en;
 
   /* 1. Theme toggle -------------------------------------------------------
      The sun / moon icon is switched by the stylesheet, so it is right before
@@ -197,7 +219,7 @@
       count.className = 'chip__count';
       count.textContent = String(total);
       unit.className = 'sr-only';
-      unit.textContent = total === 1 ? ' entry' : ' entries';
+      unit.textContent = t.entries(total);
       count.appendChild(unit);
       chip.appendChild(document.createTextNode(' '));
       chip.appendChild(count);
@@ -237,8 +259,8 @@
 
       if (status) {
         status.textContent = filtered
-          ? `Showing ${visibleIn(document)} of ${entries.length} — ${fullNames[area] || shortNames[area] || area}`
-          : `Showing all ${entries.length} entries`;
+          ? t.showing(visibleIn(document), entries.length, fullNames[area] || shortNames[area] || area)
+          : t.showingAll(entries.length);
       }
     }
 
@@ -307,13 +329,30 @@
       const years = Math.floor(months / 12);
       const rest = months % 12;
       const parts = [];
-      if (years) parts.push(`${years} ${years === 1 ? 'yr' : 'yrs'}`);
-      if (rest) parts.push(`${rest} ${rest === 1 ? 'mo' : 'mos'}`);
+      if (years) parts.push(t.years(years));
+      if (rest) parts.push(t.months(rest));
       node.textContent = ` · ${parts.join(' ')}`;
     });
   }
 
-  [initTheme, initMenu, initScrollSpy, initFilter, initDuration].forEach((init) => {
+  /* 6. Language switch ------------------------------------------------------
+     Both pages use the same section and entry ids, so the link can take the
+     reader to the same place: the address's #fragment if there is one, else
+     the section the top bar marks as current. */
+
+  function initLangSwitch() {
+    const link = $('.lang-switch');
+    if (!link) return;
+    const base = link.getAttribute('href').split('#')[0];
+
+    link.addEventListener('click', () => {
+      const current = $('.nav__list a[aria-current]');
+      const hash = window.location.hash || (current ? current.hash : '');
+      link.setAttribute('href', base + hash);
+    });
+  }
+
+  [initTheme, initMenu, initScrollSpy, initFilter, initDuration, initLangSwitch].forEach((init) => {
     try {
       init();
     } catch (error) {

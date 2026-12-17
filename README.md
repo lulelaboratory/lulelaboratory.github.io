@@ -1,10 +1,15 @@
-# Le Lu — Personal Website
+# Le Lu (盧樂) — Personal Website
 
 Source for [lulelaboratory.github.io](https://lulelaboratory.github.io/).
 
 A research-led, single-page academic site: one centred reading column under a
-compact sticky top bar (name, section links, light/dark toggle). Plain HTML,
-CSS and JavaScript — no build step, no framework, no dependencies.
+compact sticky top bar (name, section links, language link, light/dark
+toggle). Plain HTML, CSS and JavaScript — no build step, no framework, no
+dependencies.
+
+The page exists in two languages: English at `/` (`index.html`) and
+Traditional Chinese at `/zh/` (`zh/index.html`). The 中文 / English link in
+the top bar switches between them and keeps the reader's place.
 
 ## Page structure
 
@@ -37,23 +42,28 @@ filter chip and the dot before the area label of a Recent item.
 
 ## Files
 
-- `index.html` — page markup, metadata (Open Graph, Twitter card, JSON-LD
+- `index.html` — the English page: markup, metadata (Open Graph, Twitter card, JSON-LD
   `Person`) and a small inline script that applies a saved theme before first
   paint and falls back to the no-JavaScript layout if `script.js` fails to
   load or does not run
-- `style.css` — all styling: light and dark themes (follows
+- `zh/index.html` — the same page in Traditional Chinese (see "The Chinese
+  page" below)
+- `style.css` — all styling, for both pages: light and dark themes (follows
   `prefers-color-scheme`, overridable with the toggle), responsive layout from
   phone to desktop, 44px touch targets on small screens and touch devices,
   reduced-motion and forced-colours handling, and a print stylesheet that
   prints the page as a compact CV
-- `script.js` — progressive enhancement only: theme toggle (saved in
-  `localStorage`), section menu on small screens, active-section highlight in
-  the top bar, the area filter, and the time at the current employer computed
-  from its start date. Each feature starts on its own, so one failing does not
-  stop the others
+- `script.js` — progressive enhancement only, for both pages: theme toggle
+  (saved in `localStorage`), section menu on small screens, active-section
+  highlight in the top bar, the area filter, the time at the current employer
+  computed from its start date, and the language link carrying the current
+  section across. Each feature starts on its own, so one failing does not
+  stop the others. The few words it writes (filter status, durations) are in
+  a small English / Chinese table at the top, chosen by `<html lang>`
 - `favicon.svg` — "LL" monogram
 - `images/profile.jpg` — portrait photo
 - `ModelsComparison_v1.02.html` — interactive Curve Fitting Model Comparison tool
+- `robots.txt`, `sitemap.xml` — for search engines (see "Search engines")
 - `ads.txt`, `LICENSE`
 
 The page is fully readable and navigable with JavaScript turned off: the
@@ -105,7 +115,57 @@ follows the system setting.
   script in `index.html` looks for it once the page has been parsed. Keep that
   as the last statement of the file.
 - After changing `style.css` or `script.js`, bump the `?v=` cache-busting
-  query on both in `index.html`, and update "Last updated" in the footer.
+  query on both in `index.html` and `zh/index.html`, and update "Last
+  updated" in both footers.
+- The Chinese name (盧樂) beside the English one in `h1` is
+  `<span class="name-alt" lang="zh-Hant">`; on the Chinese page the two swap
+  places. Its two characters come from a third tiny Google Fonts request,
+  Noto Serif TC at weight 550 with `text=` holding just 盧 and 樂
+  (URL-encoded). Other Chinese text uses the visitor's own Chinese fonts,
+  listed in `--cjk-serif` and `--cjk-sans` at the top of `style.css`.
+
+## The Chinese page
+
+`zh/index.html` is a translation of `index.html`, element for element: same
+sections, same ids, same classes. Keep them in step:
+
+- Any change to one page goes into the other too. Add a new entry to both,
+  with the same `id`, so in-page links and the language link land on it.
+- Paths on the Chinese page start at the site root (`/style.css`,
+  `/images/…`), because the page lives one folder down.
+- Paper and patent titles and the formal citation lines stay in English,
+  marked `lang="en"` (so they keep the italic and Latin typesetting and are
+  read with an English voice). Summaries, captions, alt text and everything
+  else are translated.
+- Do not break a line of source between two Chinese characters: browsers
+  turn that line break into a visible space. Break only next to Latin text
+  or numbers (where a space belongs anyway), or keep the paragraph on one
+  line.
+- The JSON-LD block and the `hreflang` links are in both heads; change both.
+
+## Search engines
+
+Already in place: a descriptive `<title>` and description on each page
+(with the Chinese name), `hreflang` links between the two languages,
+Open Graph tags, JSON-LD (`ProfilePage` with a `Person` that lists the other
+spellings of the name and the profiles in `sameAs`), `robots.txt` and
+`sitemap.xml`. When a page changes, update its `<lastmod>` in `sitemap.xml`
+and `dateModified` in its JSON-LD.
+
+Things only the owner can do, which matter more than anything on the page:
+
+1. **Google Search Console** (search.google.com/search-console): add the
+   URL-prefix property `https://lulelaboratory.github.io/`, verify it with
+   the HTML-tag method (paste the `<meta name="google-site-verification">`
+   tag into the `<head>` of `index.html`), then submit `sitemap.xml` under
+   Sitemaps and use URL Inspection → "Request indexing" for `/` and `/zh/`.
+2. **Bing Webmaster Tools** (its index also serves DuckDuckGo and Yahoo):
+   import the site from Search Console.
+3. **Link to the site** from every profile that has a website field:
+   GitHub profile, LinkedIn (Contact info → Website), ORCID (Websites &
+   social links), Google Scholar (Homepage), the blog, and the MLIP Hub and
+   tool READMEs. Search engines find and rank a personal page mainly through
+   such links.
 
 ## Local preview
 
