@@ -64,9 +64,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@60,550&amp;text=%20Leu&amp;display=swap" rel="stylesheet" />
   <!-- The Chinese name beside it: Noto Serif TC at the same weight, holding only 盧 and 樂. -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@550&amp;text=%E7%9B%A7%E6%A8%82&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261217" />
+  <link rel="stylesheet" href="style.css?v=20261218" />
 
-  <script src="script.js?v=20261217" defer></script>
+  <script src="script.js?v=20261218" defer></script>
 
   <!-- Structured data for search engines: this is a profile page about one
        person. alternateName lists the other spellings people search for
@@ -130,6 +130,7 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         <ul class="nav__list" id="nav-list" role="list">
+          <li><a href="#featured">Work</a></li>
           <li><a href="#recent">Recent</a></li>
           <li><a href="#research">Research</a></li>
           <li><a href="#publications">Publications</a></li>
@@ -152,98 +153,411 @@
   <main id="main" tabindex="-1">
 
     <!-- 1. Identity + intro -->
-    <section class="hero wrap" aria-labelledby="name">
-      <div class="identity">
-        <img class="portrait" src="images/profile.jpg" alt="Portrait of Le Lu" width="756" height="756" decoding="async" fetchpriority="high" />
-        <h1 id="name">Le Lu <span class="name-alt" lang="zh-Hant">盧樂</span></h1>
-        <div class="identity__meta">
-          <p class="role"><span class="nw">Section Manager,</span> Member of Technical Staff <span class="nw">@ TSMC</span></p>
-          <p class="secondary"><span class="nw">AI for Science &amp; CMP Simulation</span> · <span class="nw">PhD in Chemistry</span></p>
-          <p class="location">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.25" /></svg>
-            Hsinchu City, Taiwan
-          </p>
+    <section class="wrap lead" aria-labelledby="name">
+      <div class="headshot">
+        <img src="/images/profile.jpg" width="756" height="756" style="height: auto" alt="Le Lu" />
+      </div>
+      <div class="identity2">
+        <h1 id="name">
+          Le Lu
+          <span class="name-alt" lang="zh-Hant">盧樂</span>
+        </h1>
+        <div class="position">Computational scientist · AI for Science & Materials</div>
+        <div class="affil">
+          Section Manager & Member of Technical Staff at TSMC
+          <br />
+          PhD in Chemistry · Hsinchu, Taiwan
         </div>
       </div>
-
-      <!-- Source order is the phone order: identity, contact, intro, focus areas.
-           Wider screens place contact and focus areas beside the intro (CSS grid). -->
       <div class="contact">
         <h2 class="label" id="contact-h">Contact</h2>
         <ul class="contact__list" role="list" aria-labelledby="contact-h">
           <li class="contact__email">
             <a href="mailto:lulelaboratory@gmail.com">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7.5 8.5 6 8.5-6" /></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3.5 7.5 8.5 6 8.5-6" />
+              </svg>
               <span>lulelaboratory@gmail.com</span>
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/lulelaboratory/" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.6c0-1.9 1.1-3.1 2.6-3.1s2.4 1 2.4 3V17" /></svg>
+            <a
+              href="https://www.linkedin.com/in/lulelaboratory/"
+              rel="me noopener"
+              target="_blank"
+              aria-describedby="new-tab"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.6c0-1.9 1.1-3.1 2.6-3.1s2.4 1 2.4 3V17" />
+              </svg>
               <span>LinkedIn</span>
             </a>
           </li>
           <li>
             <a href="https://github.com/lulelaboratory" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+              </svg>
               <span>GitHub</span>
             </a>
           </li>
           <li>
-            <a href="https://orcid.org/0000-0003-2022-9825" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M8.5 10.5v5.5M8.5 7.7v.1M11.5 16v-5.5h1.9a2.75 2.75 0 0 1 0 5.5Z" /></svg>
+            <a
+              href="https://orcid.org/0000-0003-2022-9825"
+              rel="me noopener"
+              target="_blank"
+              aria-describedby="new-tab"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M8.5 10.5v5.5M8.5 7.7v.1M11.5 16v-5.5h1.9a2.75 2.75 0 0 1 0 5.5Z" />
+              </svg>
               <span>ORCID</span>
             </a>
           </li>
           <li>
-            <a href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5Z" /><path d="M6.5 11.6V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.4M21.5 9.5v5" /></svg>
+            <a
+              href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ"
+              rel="me noopener"
+              target="_blank"
+              aria-describedby="new-tab"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5Z" />
+                <path d="M6.5 11.6V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.4M21.5 9.5v5" />
+              </svg>
               <span>Google Scholar</span>
             </a>
           </li>
           <li>
-            <a href="https://lulelaboratory.blogspot.com/" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19Z" /><path d="m14.5 6.5 3 3" /></svg>
+            <a
+              href="https://lulelaboratory.blogspot.com/"
+              rel="me noopener"
+              target="_blank"
+              aria-describedby="new-tab"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19Z" />
+                <path d="m14.5 6.5 3 3" />
+              </svg>
               <span>Blog</span>
             </a>
           </li>
         </ul>
       </div>
-
-      <div class="intro">
-        <p>
-          I work at the intersection of chemistry, computation, and
-          semiconductor manufacturing. After earning my PhD in Chemistry from
-          Tsinghua University, I joined TSMC in 2022 to tackle complex
-          material challenges at advanced technology nodes; today my focus
-          there is AI for Science and CMP simulation — applying deep
-          learning, molecular simulation, and data-driven modeling to
-          understand material behavior.
-        </p>
-        <p>
-          Alongside that, I am an MS student in Artificial Intelligence at
-          the University of Colorado Boulder, where I pursue
-          independent research in discrete and computational geometry.
-        </p>
-        <p>
-          I have 12 peer-reviewed publications, three preprints, and
-          hold multiple patents as an inventor.
-        </p>
+      <div class="statement">
+        I study how molecular interactions shape the behavior of materials in semiconductor manufacturing. At TSMC, I
+        combine molecular simulation, machine learning, and experiments to investigate chemical mechanical polishing
+        (CMP).
+        <p>I also build open scientific software and independently study the geometry of crystal packing.</p>
       </div>
-
-      <div class="focus">
-        <h2 class="label" id="focus-h">Focus Areas</h2>
-        <ol class="focus__list" role="list" aria-labelledby="focus-h">
-          <li data-n="01">CMP Process &amp; Materials (advanced nodes)</li>
-          <li data-n="02">Molecular Simulation &amp; ML Interatomic Potentials</li>
-          <li data-n="03">AI for Science / Scientific Machine Learning</li>
-          <li data-n="04">Reaction Mechanisms &amp; Computational Chemistry</li>
-          <li data-n="05">Discrete &amp; Computational Geometry</li>
-        </ol>
+      <div class="actions">
+        <a href="#featured">Explore my work ↓</a>
+        <a download="Le_Lu_CV.pdf" href="/Le_Lu_CV.pdf">Download CV ↘</a>
+      </div>
+    </section>
+    <section id="featured" class="wrap showcase">
+      <h2>Selected work</h2>
+      <div class="triptych">
+        <a class="project" href="#sw-mlip-hub">
+          <div class="plate">
+            <svg viewBox="0 0 320 166" aria-hidden="true">
+              <path d="M38,65.0L99,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,65.0L99,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,65.0L99,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,65.0L99,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,65.0L99,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,20.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,20.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,20.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,146.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,146.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,146.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,20.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,20.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,20.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,38.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,38.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,38.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,38.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,128.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,128.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,128.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,128.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,146.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,146.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,146.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,38.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,38.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,56.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,56.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,56.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,74.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,74.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,74.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,92.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,92.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,92.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,110.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,110.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,110.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,128.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,128.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <circle cx="38" cy="65.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="38" cy="83.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="38" cy="101.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="99" cy="38.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="56.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="74.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="92.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="110.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="128.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="160" cy="20.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="38.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="56.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="74.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="92.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="110.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="128.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="146.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="221" cy="38.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="56.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="74.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="92.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="110.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="128.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="282" cy="65.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="282" cy="83.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="282" cy="101.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+            </svg>
+          </div>
+          <small>AI for Science</small>
+          <h3>
+            MLIP Hub
+            <span>↘</span>
+          </h3>
+          <p>Explore how machine-learning interatomic potentials are related and compare their capabilities.</p>
+        </a>
+        <a class="project" href="#pub-kissing-shells">
+          <div class="plate">
+            <svg class="shells" viewBox="0 0 400 200" role="img" aria-hidden="true">
+              <polygon class="f3" points="144.9,159.4 170.2,110.7 164.5,86.2" />
+              <polygon class="f4" points="119.6,26.8 55.1,40.6 29.8,89.3 94.3,75.5" />
+              <polygon class="f3" points="94.3,75.5 29.8,89.3 74.7,148.7" />
+              <polygon class="f3" points="164.5,86.2 119.6,26.8 94.3,75.5" />
+              <polygon class="f4" points="74.7,148.7 29.8,89.3 35.5,113.8 80.4,173.2" />
+              <polygon class="f4" points="164.5,86.2 94.3,75.5 74.7,148.7 144.9,159.4" />
+              <polygon class="f3" points="80.4,173.2 144.9,159.4 74.7,148.7" />
+              <circle class="c" cx="100.0" cy="100.0" r="3" />
+              <line class="h" x1="125.3" y1="51.3" x2="55.1" y2="40.6" />
+              <line class="h" x1="125.3" y1="51.3" x2="105.7" y2="124.5" />
+              <line class="h" x1="105.7" y1="124.5" x2="35.5" y2="113.8" />
+              <line class="h" x1="55.1" y1="40.6" x2="35.5" y2="113.8" />
+              <line class="h" x1="125.3" y1="51.3" x2="170.2" y2="110.7" />
+              <line class="h" x1="125.3" y1="51.3" x2="119.6" y2="26.8" />
+              <line class="h" x1="170.2" y1="110.7" x2="105.7" y2="124.5" />
+              <line class="h" x1="105.7" y1="124.5" x2="80.4" y2="173.2" />
+              <line class="e" x1="170.2" y1="110.7" x2="144.9" y2="159.4" />
+              <line class="e" x1="170.2" y1="110.7" x2="164.5" y2="86.2" />
+              <line class="e" x1="164.5" y1="86.2" x2="144.9" y2="159.4" />
+              <line class="e" x1="55.1" y1="40.6" x2="119.6" y2="26.8" />
+              <line class="e" x1="55.1" y1="40.6" x2="29.8" y2="89.3" />
+              <line class="e" x1="29.8" y1="89.3" x2="94.3" y2="75.5" />
+              <line class="e" x1="119.6" y1="26.8" x2="94.3" y2="75.5" />
+              <line class="e" x1="119.6" y1="26.8" x2="164.5" y2="86.2" />
+              <line class="e" x1="29.8" y1="89.3" x2="74.7" y2="148.7" />
+              <line class="e" x1="94.3" y1="75.5" x2="74.7" y2="148.7" />
+              <line class="e" x1="94.3" y1="75.5" x2="164.5" y2="86.2" />
+              <line class="e" x1="35.5" y1="113.8" x2="29.8" y2="89.3" />
+              <line class="e" x1="35.5" y1="113.8" x2="80.4" y2="173.2" />
+              <line class="e" x1="80.4" y1="173.2" x2="74.7" y2="148.7" />
+              <line class="e" x1="144.9" y1="159.4" x2="74.7" y2="148.7" />
+              <line class="e" x1="144.9" y1="159.4" x2="80.4" y2="173.2" />
+              <circle class="w" cx="105.7" cy="124.5" r="2.4" />
+              <circle class="w" cx="125.3" cy="51.3" r="2.4" />
+              <circle class="v" cx="35.5" cy="113.8" r="3.2" />
+              <circle class="v" cx="170.2" cy="110.7" r="3.2" />
+              <circle class="v" cx="55.1" cy="40.6" r="3.2" />
+              <circle class="v" cx="80.4" cy="173.2" r="3.2" />
+              <circle class="v" cx="119.6" cy="26.8" r="3.2" />
+              <circle class="v" cx="144.9" cy="159.4" r="3.2" />
+              <circle class="v" cx="29.8" cy="89.3" r="3.2" />
+              <circle class="v" cx="164.5" cy="86.2" r="3.2" />
+              <circle class="v" cx="74.7" cy="148.7" r="3.2" />
+              <circle class="v" cx="94.3" cy="75.5" r="3.2" />
+              <polygon class="f4" points="319.6,26.8 255.1,40.6 229.8,89.3 294.3,75.5" />
+              <polygon class="f4" points="325.3,172.2 370.2,110.7 364.5,86.2 319.6,147.7" />
+              <polygon class="f3" points="364.5,86.2 294.3,75.5 319.6,147.7" />
+              <polygon class="f4" points="319.6,147.7 294.3,75.5 229.8,89.3 255.1,161.5" />
+              <polygon class="f3" points="364.5,86.2 319.6,26.8 294.3,75.5" />
+              <polygon class="f3" points="255.1,161.5 325.3,172.2 319.6,147.7" />
+              <polygon class="f3" points="229.8,89.3 235.5,113.8 255.1,161.5" />
+              <circle class="c" cx="300.0" cy="100.0" r="3" />
+              <line class="h" x1="325.3" y1="51.3" x2="255.1" y2="40.6" />
+              <line class="h" x1="325.3" y1="51.3" x2="305.7" y2="124.5" />
+              <line class="h" x1="305.7" y1="124.5" x2="235.5" y2="113.8" />
+              <line class="h" x1="255.1" y1="40.6" x2="235.5" y2="113.8" />
+              <line class="h" x1="370.2" y1="110.7" x2="305.7" y2="124.5" />
+              <line class="h" x1="305.7" y1="124.5" x2="325.3" y2="172.2" />
+              <line class="h" x1="325.3" y1="51.3" x2="370.2" y2="110.7" />
+              <line class="h" x1="325.3" y1="51.3" x2="319.6" y2="26.8" />
+              <line class="e" x1="370.2" y1="110.7" x2="325.3" y2="172.2" />
+              <line class="e" x1="255.1" y1="40.6" x2="319.6" y2="26.8" />
+              <line class="e" x1="255.1" y1="40.6" x2="229.8" y2="89.3" />
+              <line class="e" x1="229.8" y1="89.3" x2="294.3" y2="75.5" />
+              <line class="e" x1="319.6" y1="26.8" x2="294.3" y2="75.5" />
+              <line class="e" x1="370.2" y1="110.7" x2="364.5" y2="86.2" />
+              <line class="e" x1="364.5" y1="86.2" x2="319.6" y2="147.7" />
+              <line class="e" x1="325.3" y1="172.2" x2="319.6" y2="147.7" />
+              <line class="e" x1="294.3" y1="75.5" x2="364.5" y2="86.2" />
+              <line class="e" x1="294.3" y1="75.5" x2="319.6" y2="147.7" />
+              <line class="e" x1="319.6" y1="26.8" x2="364.5" y2="86.2" />
+              <line class="e" x1="229.8" y1="89.3" x2="255.1" y2="161.5" />
+              <line class="e" x1="255.1" y1="161.5" x2="319.6" y2="147.7" />
+              <line class="e" x1="325.3" y1="172.2" x2="255.1" y2="161.5" />
+              <line class="e" x1="235.5" y1="113.8" x2="255.1" y2="161.5" />
+              <line class="e" x1="235.5" y1="113.8" x2="229.8" y2="89.3" />
+              <circle class="w" cx="305.7" cy="124.5" r="2.4" />
+              <circle class="w" cx="325.3" cy="51.3" r="2.4" />
+              <circle class="v" cx="235.5" cy="113.8" r="3.2" />
+              <circle class="v" cx="370.2" cy="110.7" r="3.2" />
+              <circle class="v" cx="255.1" cy="40.6" r="3.2" />
+              <circle class="v" cx="325.3" cy="172.2" r="3.2" />
+              <circle class="v" cx="255.1" cy="161.5" r="3.2" />
+              <circle class="v" cx="319.6" cy="26.8" r="3.2" />
+              <circle class="v" cx="229.8" cy="89.3" r="3.2" />
+              <circle class="v" cx="364.5" cy="86.2" r="3.2" />
+              <circle class="v" cx="319.6" cy="147.7" r="3.2" />
+              <circle class="v" cx="294.3" cy="75.5" r="3.2" />
+            </svg>
+          </div>
+          <small>Discrete geometry</small>
+          <h3>
+            Twelve kissing spheres
+            <span>↘</span>
+          </h3>
+          <p>
+            Which arrangements of twelve neighbors are possible when pairwise distances follow close-packing rules?
+          </p>
+        </a>
+        <a class="project" href="#sw-md-fragment-analyzer">
+          <div class="plate">
+            <svg viewBox="0 0 320 166" aria-hidden="true">
+              <radialGradient id="g0" cx=".3" cy=".23" r=".78">
+                <stop stop-color="#fff" />
+                <stop offset=".58" stop-color="#b05331" />
+                <stop offset="1" stop-color="#201d19" />
+              </radialGradient>
+              <radialGradient id="g1" cx=".3" cy=".23" r=".78">
+                <stop stop-color="#fff" />
+                <stop offset=".58" stop-color="#344b52" />
+                <stop offset="1" stop-color="#201d19" />
+              </radialGradient>
+              <radialGradient id="g2" cx=".3" cy=".23" r=".78">
+                <stop stop-color="#fff" />
+                <stop offset=".58" stop-color="#dcac76" />
+                <stop offset="1" stop-color="#201d19" />
+              </radialGradient>
+              <path d="M45,98L84,65" stroke="#655c51" stroke-width="6" />
+              <path d="M84,65L130,90" stroke="#655c51" stroke-width="6" />
+              <path d="M130,90L171,61" stroke="#655c51" stroke-width="6" />
+              <path d="M171,61L195,88" stroke="#655c51" stroke-width="6" />
+              <path d="M84,65L81,25" stroke="#655c51" stroke-width="6" />
+              <path d="M84,65L84,111" stroke="#655c51" stroke-width="6" />
+              <path d="M130,90L132,134" stroke="#655c51" stroke-width="6" />
+              <path d="M130,90L129,50" stroke="#655c51" stroke-width="6" />
+              <path d="M247,102L277,76" stroke="#655c51" stroke-width="6" />
+              <path d="M247,102L263,137" stroke="#655c51" stroke-width="6" />
+              <path d="M195 88L247 102" stroke="#ac5637" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="45" cy="98" r="10" fill="url(#g2)" />
+              <circle cx="84" cy="65" r="19" fill="url(#g1)" />
+              <circle cx="130" cy="90" r="19" fill="url(#g1)" />
+              <circle cx="171" cy="61" r="17" fill="url(#g0)" />
+              <circle cx="195" cy="88" r="10" fill="url(#g2)" />
+              <circle cx="81" cy="25" r="10" fill="url(#g2)" />
+              <circle cx="84" cy="111" r="11" fill="url(#g2)" />
+              <circle cx="132" cy="134" r="10" fill="url(#g2)" />
+              <circle cx="129" cy="50" r="10" fill="url(#g2)" />
+              <circle cx="247" cy="102" r="17" fill="url(#g0)" />
+              <circle cx="277" cy="76" r="11" fill="url(#g2)" />
+              <circle cx="263" cy="137" r="11" fill="url(#g2)" />
+            </svg>
+          </div>
+          <small>Molecular simulation</small>
+          <h3>
+            MD Fragment Analyzer
+            <span>↘</span>
+          </h3>
+          <p>Identify molecular fragments in simulation trajectories using distance-based bond detection.</p>
+        </a>
       </div>
     </section>
 
-    <!-- 2. Recent -->
     <section class="section wrap" id="recent" aria-labelledby="recent-h">
       <h2 id="recent-h">Recent</h2>
       <ul class="recent" role="list">
@@ -329,7 +643,7 @@
           <p class="area__key">Chemistry</p>
           <h3>Organic Chemistry &amp; Reaction Mechanisms</h3>
           <p class="area__text">
-            PhD work in Prof. Ruimao Hua's laboratory at Tsinghua University:
+            PhD work in Prof. Ruimao Hua's laboratory at Tsinghua University in Beijing:
             new reaction methodology and mechanisms studied with computational
             chemistry and spectroscopy — the HNO<sub>3</sub>/HFIP
             room-temperature nitrating system with direct observation of the
@@ -342,6 +656,27 @@
             <li><a href="#patent-polybenzofuran"><span>The two benzofuran patents</span></a></li>
           </ul>
         </article>
+      </div>
+    
+      <div class="chemistry">
+        <h3>Chemistry in pictures</h3>
+        <div class="triptych">
+          <a href="#pub-xh-pi">
+            <span class="graphic"><img src="/images/papers/dual-xh-pi.webp" alt="" /></span>
+            <b aria-hidden="true">↘</b>
+            Dual XH–π interactions
+          </a>
+          <a href="#pub-hno3-hfip">
+            <span class="graphic"><img src="/images/papers/arene-nitration.webp" alt="" /></span>
+            <b aria-hidden="true">↘</b>
+            Arene nitration in HFIP
+          </a>
+          <a href="#pub-mpm">
+            <span class="graphic"><img src="/images/papers/mpm-method.webp" alt="" /></span>
+            <b aria-hidden="true">↘</b>
+            Monomer–polymer–monomer synthesis
+          </a>
+        </div>
       </div>
     </section>
 
@@ -363,12 +698,12 @@
             <button class="chip" type="button" data-filter="ai-science" data-area="ai-science" aria-pressed="false">AI for Science</button>
             <button class="chip" type="button" data-filter="geometry" data-area="geometry" aria-pressed="false">Geometry</button>
             <button class="chip" type="button" data-filter="chemistry" data-area="chemistry" aria-pressed="false">Chemistry</button>
+            <button class="chip" type="button" data-filter="other" data-area="other" aria-pressed="false">Applied physics</button>
           </div>
           <p class="filter__status" role="status" aria-live="polite"></p>
         </div>
       </div>
 
-      <p class="filter-empty" hidden>No publications in this area. <button class="link-button" type="button" data-filter-reset>Show all areas</button></p>
 
       <div class="group" id="preprints" data-filter-group>
         <div class="group__head">
@@ -688,7 +1023,6 @@
         <h2 id="patents-h">Patents</h2>
         <p class="filter-note" hidden>Area: <strong data-filter-name></strong> <button class="link-button" type="button" data-filter-reset>Show all<span class="sr-only"> areas</span></button></p>
       </div>
-      <p class="filter-empty" hidden>No patents in this area. <button class="link-button" type="button" data-filter-reset>Show all areas</button></p>
 
       <ol class="bib" role="list" data-filter-group>
         <li class="entry" id="patent-target-substance" data-area="semiconductor" data-n="1">
@@ -731,7 +1065,6 @@
         <h2 id="software-h">Software &amp; tools</h2>
         <p class="filter-note" hidden>Area: <strong data-filter-name></strong> <button class="link-button" type="button" data-filter-reset>Show all<span class="sr-only"> areas</span></button></p>
       </div>
-      <p class="filter-empty" hidden>No software in this area. <button class="link-button" type="button" data-filter-reset>Show all areas</button></p>
 
       <ul class="cells" role="list" data-filter-group>
         <li class="cell entry tool" id="sw-mlip-hub" data-area="ai-science">
@@ -822,14 +1155,14 @@
           <li><span class="roles__title">Principal Engineer</span> <span class="roles__dates">Feb 2022 – Jan 2026</span></li>
         </ul>
         <ul class="bullets" role="list">
-          <li>Address complex material challenges in advanced nodes; notably enhanced the yield of N3.</li>
+          <li>Contribute to yield improvement through materials engineering and process modeling.</li>
           <li>Lead CMP process innovation and material simulation for downstream yield impact.</li>
           <li>Apply deep learning and data-driven modeling to fab material problems (AI for Science).</li>
         </ul>
       </article>
 
       <article class="job" id="exp-tsinghua">
-        <h3>Prof. Ruimao Hua's Laboratory, Tsinghua University</h3>
+        <h3>Prof. Ruimao Hua's Laboratory, Tsinghua University, Beijing</h3>
         <p class="job__dates">2015 – 2021</p>
         <ul class="roles" role="list">
           <li><span class="roles__title">Graduate Researcher &amp; Research Assistant</span></li>
@@ -854,12 +1187,12 @@
               <span class="edu__dates">In progress</span>
             </li>
             <li>
-              <span class="edu__school">Tsinghua University</span>
+              <span class="edu__school">Tsinghua University, Beijing</span>
               <span class="edu__degree">PhD, Chemistry</span>
               <span class="edu__dates">2018 – 2021</span>
             </li>
             <li>
-              <span class="edu__school">Tsinghua University</span>
+              <span class="edu__school">Tsinghua University, Beijing</span>
               <span class="edu__degree">MSc, Chemistry</span>
               <span class="edu__dates">2015 – 2018</span>
             </li>
@@ -869,7 +1202,7 @@
               <span class="edu__dates">2011 – 2015</span>
             </li>
             <li>
-              <span class="edu__school">Tsinghua University</span>
+              <span class="edu__school">Tsinghua University, Beijing</span>
               <span class="edu__degree">Chemistry</span>
               <span class="edu__dates">2013 – 2014</span>
             </li>
@@ -895,6 +1228,7 @@
   </main>
 
   <footer class="footer">
+    <p class="wrap disclaimer">The views expressed here are my own and do not represent my employer.</p>
     <div class="wrap footer__inner">
       <p>&copy; 2026 Le Lu</p>
       <p>Last updated <time datetime="2026-12">December 2026</time></p>

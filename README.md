@@ -13,14 +13,10 @@ the top bar switches between them and keeps the reader's place.
 
 ## Page structure
 
-1. **Hero** — in source order: identity (portrait, name, role, location),
-   contact links, short intro, focus areas (numbered 01–05). On a phone they
-   stack in that order, so the contact links are on the first screen; from
-   tablet width up CSS grid puts the intro on the left and contact + focus
-   areas in a column on the right. Each block exists once in the markup.
+1. **Profile and selected work** — contact links, introduction, public CV and three projects
 2. **Recent** — a small dated strip that links to the entries below
 3. **Research areas** — four cells, each with its own colour and a list of
-   links to its related publications, patents, software or experience
+   links to its related publications, patents, software or experience, followed by three linked chemistry graphics
 4. **Publications** — preprints, then journal articles, set as a bibliography
 5. **Patents**
 6. **Software & tools**
@@ -30,7 +26,7 @@ the top bar switches between them and keeps the reader's place.
 
 Every entry in Publications, Patents and Software carries a type badge
 (`Preprint`, `Journal`, `Patent`, `Software`) and a research area
-(`data-area`: `semiconductor`, `ai-science`, `geometry` or `chemistry`).
+(`data-area`: `semiconductor`, `ai-science`, `geometry`, `chemistry` or `other` for applied physics).
 The area filter at the top of Publications shows one area across all three
 sections; its chips show how many entries each area has (counted from the
 markup when the page loads), and the status line names the chosen area in full.
@@ -41,6 +37,8 @@ the short name), the dot before the area label of an entry, the dot on its
 filter chip and the dot before the area label of a Recent item.
 
 ## Files
+
+- `Le_Lu_CV.pdf` — public CV shared by both languages. Use the public contact details when updating it.
 
 - `index.html` — the English page: markup, metadata (Open Graph, Twitter card, JSON-LD
   `Person`) and a small inline script that applies a saved theme before first

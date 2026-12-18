@@ -133,8 +133,8 @@
       if (menuIsOpen() && event.relatedTarget && !nav.contains(event.relatedTarget)) setMenu(false);
     });
 
-    // The menu only exists below 48rem (see style.css): reset it when the link row returns.
-    onMediaChange(media('(min-width: 48rem)'), (event) => {
+    // The menu only exists below 59rem (see style.css): reset it when the link row returns.
+    onMediaChange(media('(min-width: 59rem)'), (event) => {
       if (event.matches && menuIsOpen()) setMenu(false);
     });
   }
@@ -246,10 +246,10 @@
       groups.forEach((group) => group.classList.toggle('is-empty', visibleIn(group) === 0));
 
       sections.forEach((section) => {
-        const empty = $('.filter-empty', section);
         const note = $('.filter-note', section);
         const count = visibleIn(section);
-        if (empty) empty.hidden = count > 0;
+        // Keep the filter controls available even when only software or patents match.
+        section.classList.toggle('is-empty', count === 0 && section.id !== 'publications');
         if (note) {
           $('[data-filter-name]', note).textContent = filtered ? shortNames[area] || '' : '';
           // An emptied section already says so and offers the reset: no second one.
@@ -274,10 +274,9 @@
 
     $$('[data-filter-reset]').forEach((button) => {
       button.addEventListener('click', () => {
-        const fromEmptyState = !!button.closest('.filter-empty');
         apply('all');
         // The empty-state message has just disappeared: keep keyboard focus somewhere sensible.
-        if (fromEmptyState) $('[data-filter="all"]', filter).focus();
+        $('[data-filter="all"]', filter).focus();
       });
     });
 

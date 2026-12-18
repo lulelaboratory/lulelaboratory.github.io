@@ -1667,11 +1667,11 @@ a.patent-no::after {
   }
 }
 
-/* Below 48rem: the hero stacks in source order (identity, contact, intro,
+/* Below 59rem: the hero stacks in source order (identity, contact, intro,
    focus areas) and the link row becomes a section menu. The menu needs
    JavaScript; without it the links simply wrap under the name and the bar is
    not sticky. */
-@media (max-width: 47.99rem) {
+@media (max-width: 58.99rem) {
   .hero {
     display: block;
   }
@@ -2728,4 +2728,277 @@ a.patent-no::after {
     background: none;
     box-shadow: none;
   }
+}
+
+/* Portfolio, selected work and chemistry gallery */
+:root {
+  --page: 62rem;
+}
+.lead {
+  display: grid;
+  grid-template-columns: 146px 1fr 252px;
+  gap: 24px 30px;
+  align-items: center;
+  padding-block: 44px 38px;
+}
+.headshot img {
+  width: 100%;
+  border-radius: 50%;
+  outline: 1px solid var(--rule-strong);
+  outline-offset: 5px;
+}
+.identity2 h1 {
+  font: 500 68px/1 var(--serif);
+  letter-spacing: -0.045em;
+  margin: 0 0 12px;
+}
+.identity2 .name-alt {
+  font-size: 0.48em;
+  letter-spacing: 0;
+}
+.position {
+  font: 500 18px/1.45 var(--sans);
+  color: var(--accent);
+}
+.affil {
+  font: 15px/1.65 var(--sans);
+  color: var(--ink-2);
+  margin-top: 7px;
+}
+.lead .contact {
+  grid-area: 1/3/2/4;
+  padding-left: 22px;
+  border-left: 1px solid var(--rule);
+}
+.statement {
+  grid-column: 1/-1;
+  font: 21px/1.53 var(--serif);
+  max-width: 84ch;
+}
+.statement p {
+  margin-top: 6px;
+}
+.actions {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 12px;
+}
+.actions a {
+  font: 500 14px var(--sans);
+  padding: 12px 19px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.actions a:first-child {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--bg, #fff);
+}
+.actions a:hover {
+  box-shadow: 0 0 0 2px var(--rule-strong);
+}
+.showcase {
+  border-top: 1px solid var(--rule-strong);
+  padding: 26px 0 12px;
+}
+.showcase h2 {
+  font: 500 34px/1.25 var(--serif);
+  letter-spacing: -0.03em;
+  margin-bottom: 21px;
+}
+.triptych {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.project {
+  color: var(--ink);
+  text-decoration: none;
+}
+.plate {
+  aspect-ratio: 2/1;
+  display: grid;
+  place-items: center;
+  background: #e4efe9;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.project:nth-child(2) .plate {
+  background: #e5eaf3;
+  --area: #39547b;
+}
+.project:last-child .plate {
+  background: #f3e8d9;
+}
+.plate svg {
+  width: 90%;
+  transition: transform 0.25s;
+}
+.project:hover svg {
+  transform: scale(1.07);
+}
+.project small {
+  display: block;
+  margin: 18px 0 6px;
+  color: var(--accent);
+  font: 600 11px var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.project h3 {
+  font: 500 23px/1.25 var(--serif);
+  margin: 0;
+}
+.project span {
+  color: var(--accent);
+  float: right;
+  font-size: 18px;
+}
+.project p {
+  font: 16px/1.5 var(--serif);
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.disclaimer {
+  font: 13px var(--sans);
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+@media (max-width: 960px) {
+  .lead {
+    grid-template-columns: 116px 1fr;
+    gap: 20px;
+  }
+  .lead .contact {
+    grid-area: auto;
+    grid-column: 1/-1;
+    border: 0;
+    padding: 0;
+    order: 5;
+  }
+  .lead .contact h2 {
+    display: none;
+  }
+  .contact__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 18px;
+  }
+  .identity2 h1 {
+    font-size: 52px;
+  }
+  .triptych {
+    gap: 14px;
+  }
+  .project h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 710px) {
+  .triptych {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .lead {
+    padding: 28px 0;
+    grid-template-columns: 75px 1fr;
+    gap: 18px;
+  }
+  .identity2 h1 {
+    font-size: 42px;
+    margin-bottom: 5px;
+  }
+  .position {
+    font-size: 15px;
+  }
+  .affil {
+    font-size: 13px;
+  }
+  .statement {
+    font-size: 18px;
+  }
+  .actions a {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+  .project h3 {
+    font-size: 24px;
+  }
+  .lead .contact__list a {
+    min-height: 28px;
+  }
+  .showcase h2 {
+    font-size: 29px;
+  }
+}
+
+.lead .contact__list a span {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (min-width: 961px) {
+  .lead {
+    grid-template-columns: 146px minmax(0, 1fr) 283px;
+  }
+  .lead .contact__list {
+    grid-template-columns: max-content max-content;
+    column-gap: 18px;
+  }
+}
+@media (max-width: 960px) {
+  .lead .contact__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  .lead .contact__list li {
+    flex: none;
+  }
+}
+.chemistry {
+  border-top: 1px solid var(--rule);
+  margin-top: 32px;
+  padding-top: 25px;
+}
+.chemistry h3 {
+  font: 500 25px var(--serif);
+  margin-bottom: 18px;
+}
+.chemistry a {
+  font: 500 16px/1.45 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+}
+.chemistry a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.chemistry img {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.chemistry .graphic {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.6;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.chemistry b {
+  float: right;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+[data-area="other"] {
+  --area: var(--muted);
 }
