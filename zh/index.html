@@ -64,9 +64,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@60,550&amp;text=%20Leu&amp;display=swap" rel="stylesheet" />
   <!-- The Chinese name: Noto Serif TC at the same weight, holding only 盧 and 樂. -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@550&amp;text=%E7%9B%A7%E6%A8%82&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css?v=20261217" />
+  <link rel="stylesheet" href="/style.css?v=20261218" />
 
-  <script src="/script.js?v=20261217" defer></script>
+  <script src="/script.js?v=20261218" defer></script>
 
   <!-- Structured data for search engines: this is a profile page about one
        person. alternateName lists the other spellings people search for
@@ -130,6 +130,7 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         <ul class="nav__list" id="nav-list" role="list">
+          <li><a href="#featured">精選</a></li>
           <li><a href="#recent">近況</a></li>
           <li><a href="#research">研究</a></li>
           <li><a href="#publications">著作</a></li>
@@ -152,90 +153,407 @@
   <main id="main" tabindex="-1">
 
     <!-- 1. Identity + intro -->
-    <section class="hero wrap" aria-labelledby="name">
-      <div class="identity">
-        <img class="portrait" src="/images/profile.jpg" alt="盧樂的照片" width="756" height="756" decoding="async" fetchpriority="high" />
-        <h1 id="name">盧樂 <span class="name-alt" lang="en">Le Lu</span></h1>
-        <div class="identity__meta">
-          <p class="role"><span class="nw">台積電（TSMC）</span><span class="nw">副理</span>、<span class="nw">Member of Technical Staff</span></p>
-          <p class="secondary"><span class="nw">AI for Science 與 CMP 模擬</span> · <span class="nw">化學博士</span></p>
-          <p class="location">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.25" /></svg>
-            台灣新竹市
-          </p>
+    <section class="wrap lead" aria-labelledby="name">
+      <div class="headshot">
+        <img src="/images/profile.jpg" width="756" height="756" style="height: auto" alt="Le Lu" />
+      </div>
+      <div class="identity2">
+        <h1 id="name">
+          盧樂
+          <span class="name-alt" lang="en">Le Lu</span>
+        </h1>
+        <div class="position">計算科學家 · AI for Science 與材料研究</div>
+        <div class="affil">
+          台積電副理、Member of Technical Staff
+          <br />
+          化學博士 · 台灣新竹市
         </div>
       </div>
-
-      <!-- Source order is the phone order: identity, contact, intro, focus areas.
-           Wider screens place contact and focus areas beside the intro (CSS grid). -->
       <div class="contact">
         <h2 class="label" id="contact-h">聯絡方式</h2>
         <ul class="contact__list" role="list" aria-labelledby="contact-h">
           <li class="contact__email">
             <a href="mailto:lulelaboratory@gmail.com">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7.5 8.5 6 8.5-6" /></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3.5 7.5 8.5 6 8.5-6" />
+              </svg>
               <span>lulelaboratory@gmail.com</span>
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/lulelaboratory/" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.6c0-1.9 1.1-3.1 2.6-3.1s2.4 1 2.4 3V17" /></svg>
+            <a
+              href="https://www.linkedin.com/in/lulelaboratory/"
+              rel="me noopener"
+              target="_blank"
+              aria-describedby="new-tab"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.6c0-1.9 1.1-3.1 2.6-3.1s2.4 1 2.4 3V17" />
+              </svg>
               <span>LinkedIn</span>
             </a>
           </li>
           <li>
             <a href="https://github.com/lulelaboratory" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+              </svg>
               <span>GitHub</span>
             </a>
           </li>
           <li>
-            <a href="https://orcid.org/0000-0003-2022-9825" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M8.5 10.5v5.5M8.5 7.7v.1M11.5 16v-5.5h1.9a2.75 2.75 0 0 1 0 5.5Z" /></svg>
+            <a
+              href="https://orcid.org/0000-0003-2022-9825"
+              rel="me noopener"
+              target="_blank"
+              aria-describedby="new-tab"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M8.5 10.5v5.5M8.5 7.7v.1M11.5 16v-5.5h1.9a2.75 2.75 0 0 1 0 5.5Z" />
+              </svg>
               <span>ORCID</span>
             </a>
           </li>
           <li>
-            <a href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5Z" /><path d="M6.5 11.6V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.4M21.5 9.5v5" /></svg>
+            <a
+              href="https://scholar.google.com/citations?user=kQF9vdgAAAAJ"
+              rel="me noopener"
+              target="_blank"
+              aria-describedby="new-tab"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5Z" />
+                <path d="M6.5 11.6V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.4M21.5 9.5v5" />
+              </svg>
               <span>Google 學術</span>
             </a>
           </li>
           <li>
-            <a href="https://lulelaboratory.blogspot.com/" rel="me noopener" target="_blank" aria-describedby="new-tab">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19Z" /><path d="m14.5 6.5 3 3" /></svg>
+            <a
+              href="https://lulelaboratory.blogspot.com/"
+              rel="me noopener"
+              target="_blank"
+              aria-describedby="new-tab"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19Z" />
+                <path d="m14.5 6.5 3 3" />
+              </svg>
               <span>部落格</span>
             </a>
           </li>
         </ul>
       </div>
-
-      <div class="intro">
-        <p>
-          我的工作橫跨化學、計算與半導體製造。在北京清華大學取得化學博士學位後，我於 2022 年加入台積電，處理先進製程節點中複雜的材料問題；目前專注於
-          AI for Science 與 CMP 模擬——運用深度學習、分子模擬與資料驅動建模，理解材料的行為。
-        </p>
-        <p>
-          同時，我在美國科羅拉多大學波德分校攻讀人工智慧碩士，並從事離散與計算幾何的獨立研究。
-        </p>
-        <p>
-          我已發表 12 篇同儕審查論文與 3 篇預印本，並是多項專利的發明人。
-        </p>
+      <div class="statement">
+        我研究分子間作用如何影響半導體製程中的材料行為。在台積電，我結合分子模擬、機器學習與實驗，研究化學機械研磨（CMP）。
+        <p>我也開發開放科學軟體，並獨立研究晶體堆積的幾何問題。</p>
       </div>
-
-      <div class="focus">
-        <h2 class="label" id="focus-h">研究重點</h2>
-        <ol class="focus__list" role="list" aria-labelledby="focus-h">
-          <li data-n="01">CMP 製程與材料（先進製程節點）</li>
-          <li data-n="02">分子模擬與機器學習原子間位能</li>
-          <li data-n="03">AI for Science／科學機器學習</li>
-          <li data-n="04">反應機構與計算化學</li>
-          <li data-n="05">離散與計算幾何</li>
-        </ol>
+      <div class="actions">
+        <a href="#featured">瀏覽作品 ↓</a>
+        <a download="Le_Lu_CV.pdf" href="/Le_Lu_CV.pdf">下載英文履歷 ↘</a>
+      </div>
+    </section>
+    <section id="featured" class="wrap showcase">
+      <h2>精選作品</h2>
+      <div class="triptych">
+        <a class="project" href="#sw-mlip-hub">
+          <div class="plate">
+            <svg viewBox="0 0 320 166" aria-hidden="true">
+              <path d="M38,65.0L99,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,65.0L99,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,65.0L99,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,65.0L99,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,65.0L99,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,83.0L99,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M38,101.0L99,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,20.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,38.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,20.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,56.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,20.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,74.0L160,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,92.0L160,146.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,110.0L160,146.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M99,128.0L160,146.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,20.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,20.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,20.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,38.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,38.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,38.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,38.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,56.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,74.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,38.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,92.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,56.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,110.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,128.0L221,74.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,128.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,128.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,128.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,146.0L221,92.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,146.0L221,110.0" stroke="#36756e" opacity=".33" />
+              <path d="M160,146.0L221,128.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,38.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,38.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,56.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,56.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,56.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,74.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,74.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,74.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,92.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,92.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,92.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,110.0L282,65.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,110.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,110.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,128.0L282,83.0" stroke="#36756e" opacity=".33" />
+              <path d="M221,128.0L282,101.0" stroke="#36756e" opacity=".33" />
+              <circle cx="38" cy="65.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="38" cy="83.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="38" cy="101.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="99" cy="38.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="56.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="74.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="92.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="110.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="99" cy="128.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="160" cy="20.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="38.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="56.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="74.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="92.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="110.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="128.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="160" cy="146.0" r="5.1" fill="#68a698" stroke="#fafaf2" />
+              <circle cx="221" cy="38.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="56.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="74.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="92.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="110.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="221" cy="128.0" r="5.1" fill="#377a74" stroke="#fafaf2" />
+              <circle cx="282" cy="65.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="282" cy="83.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+              <circle cx="282" cy="101.0" r="5.1" fill="#193e3f" stroke="#fafaf2" />
+            </svg>
+          </div>
+          <small>科學人工智慧</small>
+          <h3>
+            MLIP Hub
+            <span>↘</span>
+          </h3>
+          <p>探索機器學習原子間位能模型的技術脈絡，比較各模型的能力。</p>
+        </a>
+        <a class="project" href="#pub-kissing-shells">
+          <div class="plate">
+            <svg class="shells" viewBox="0 0 400 200" role="img" aria-hidden="true">
+              <polygon class="f3" points="144.9,159.4 170.2,110.7 164.5,86.2" />
+              <polygon class="f4" points="119.6,26.8 55.1,40.6 29.8,89.3 94.3,75.5" />
+              <polygon class="f3" points="94.3,75.5 29.8,89.3 74.7,148.7" />
+              <polygon class="f3" points="164.5,86.2 119.6,26.8 94.3,75.5" />
+              <polygon class="f4" points="74.7,148.7 29.8,89.3 35.5,113.8 80.4,173.2" />
+              <polygon class="f4" points="164.5,86.2 94.3,75.5 74.7,148.7 144.9,159.4" />
+              <polygon class="f3" points="80.4,173.2 144.9,159.4 74.7,148.7" />
+              <circle class="c" cx="100.0" cy="100.0" r="3" />
+              <line class="h" x1="125.3" y1="51.3" x2="55.1" y2="40.6" />
+              <line class="h" x1="125.3" y1="51.3" x2="105.7" y2="124.5" />
+              <line class="h" x1="105.7" y1="124.5" x2="35.5" y2="113.8" />
+              <line class="h" x1="55.1" y1="40.6" x2="35.5" y2="113.8" />
+              <line class="h" x1="125.3" y1="51.3" x2="170.2" y2="110.7" />
+              <line class="h" x1="125.3" y1="51.3" x2="119.6" y2="26.8" />
+              <line class="h" x1="170.2" y1="110.7" x2="105.7" y2="124.5" />
+              <line class="h" x1="105.7" y1="124.5" x2="80.4" y2="173.2" />
+              <line class="e" x1="170.2" y1="110.7" x2="144.9" y2="159.4" />
+              <line class="e" x1="170.2" y1="110.7" x2="164.5" y2="86.2" />
+              <line class="e" x1="164.5" y1="86.2" x2="144.9" y2="159.4" />
+              <line class="e" x1="55.1" y1="40.6" x2="119.6" y2="26.8" />
+              <line class="e" x1="55.1" y1="40.6" x2="29.8" y2="89.3" />
+              <line class="e" x1="29.8" y1="89.3" x2="94.3" y2="75.5" />
+              <line class="e" x1="119.6" y1="26.8" x2="94.3" y2="75.5" />
+              <line class="e" x1="119.6" y1="26.8" x2="164.5" y2="86.2" />
+              <line class="e" x1="29.8" y1="89.3" x2="74.7" y2="148.7" />
+              <line class="e" x1="94.3" y1="75.5" x2="74.7" y2="148.7" />
+              <line class="e" x1="94.3" y1="75.5" x2="164.5" y2="86.2" />
+              <line class="e" x1="35.5" y1="113.8" x2="29.8" y2="89.3" />
+              <line class="e" x1="35.5" y1="113.8" x2="80.4" y2="173.2" />
+              <line class="e" x1="80.4" y1="173.2" x2="74.7" y2="148.7" />
+              <line class="e" x1="144.9" y1="159.4" x2="74.7" y2="148.7" />
+              <line class="e" x1="144.9" y1="159.4" x2="80.4" y2="173.2" />
+              <circle class="w" cx="105.7" cy="124.5" r="2.4" />
+              <circle class="w" cx="125.3" cy="51.3" r="2.4" />
+              <circle class="v" cx="35.5" cy="113.8" r="3.2" />
+              <circle class="v" cx="170.2" cy="110.7" r="3.2" />
+              <circle class="v" cx="55.1" cy="40.6" r="3.2" />
+              <circle class="v" cx="80.4" cy="173.2" r="3.2" />
+              <circle class="v" cx="119.6" cy="26.8" r="3.2" />
+              <circle class="v" cx="144.9" cy="159.4" r="3.2" />
+              <circle class="v" cx="29.8" cy="89.3" r="3.2" />
+              <circle class="v" cx="164.5" cy="86.2" r="3.2" />
+              <circle class="v" cx="74.7" cy="148.7" r="3.2" />
+              <circle class="v" cx="94.3" cy="75.5" r="3.2" />
+              <polygon class="f4" points="319.6,26.8 255.1,40.6 229.8,89.3 294.3,75.5" />
+              <polygon class="f4" points="325.3,172.2 370.2,110.7 364.5,86.2 319.6,147.7" />
+              <polygon class="f3" points="364.5,86.2 294.3,75.5 319.6,147.7" />
+              <polygon class="f4" points="319.6,147.7 294.3,75.5 229.8,89.3 255.1,161.5" />
+              <polygon class="f3" points="364.5,86.2 319.6,26.8 294.3,75.5" />
+              <polygon class="f3" points="255.1,161.5 325.3,172.2 319.6,147.7" />
+              <polygon class="f3" points="229.8,89.3 235.5,113.8 255.1,161.5" />
+              <circle class="c" cx="300.0" cy="100.0" r="3" />
+              <line class="h" x1="325.3" y1="51.3" x2="255.1" y2="40.6" />
+              <line class="h" x1="325.3" y1="51.3" x2="305.7" y2="124.5" />
+              <line class="h" x1="305.7" y1="124.5" x2="235.5" y2="113.8" />
+              <line class="h" x1="255.1" y1="40.6" x2="235.5" y2="113.8" />
+              <line class="h" x1="370.2" y1="110.7" x2="305.7" y2="124.5" />
+              <line class="h" x1="305.7" y1="124.5" x2="325.3" y2="172.2" />
+              <line class="h" x1="325.3" y1="51.3" x2="370.2" y2="110.7" />
+              <line class="h" x1="325.3" y1="51.3" x2="319.6" y2="26.8" />
+              <line class="e" x1="370.2" y1="110.7" x2="325.3" y2="172.2" />
+              <line class="e" x1="255.1" y1="40.6" x2="319.6" y2="26.8" />
+              <line class="e" x1="255.1" y1="40.6" x2="229.8" y2="89.3" />
+              <line class="e" x1="229.8" y1="89.3" x2="294.3" y2="75.5" />
+              <line class="e" x1="319.6" y1="26.8" x2="294.3" y2="75.5" />
+              <line class="e" x1="370.2" y1="110.7" x2="364.5" y2="86.2" />
+              <line class="e" x1="364.5" y1="86.2" x2="319.6" y2="147.7" />
+              <line class="e" x1="325.3" y1="172.2" x2="319.6" y2="147.7" />
+              <line class="e" x1="294.3" y1="75.5" x2="364.5" y2="86.2" />
+              <line class="e" x1="294.3" y1="75.5" x2="319.6" y2="147.7" />
+              <line class="e" x1="319.6" y1="26.8" x2="364.5" y2="86.2" />
+              <line class="e" x1="229.8" y1="89.3" x2="255.1" y2="161.5" />
+              <line class="e" x1="255.1" y1="161.5" x2="319.6" y2="147.7" />
+              <line class="e" x1="325.3" y1="172.2" x2="255.1" y2="161.5" />
+              <line class="e" x1="235.5" y1="113.8" x2="255.1" y2="161.5" />
+              <line class="e" x1="235.5" y1="113.8" x2="229.8" y2="89.3" />
+              <circle class="w" cx="305.7" cy="124.5" r="2.4" />
+              <circle class="w" cx="325.3" cy="51.3" r="2.4" />
+              <circle class="v" cx="235.5" cy="113.8" r="3.2" />
+              <circle class="v" cx="370.2" cy="110.7" r="3.2" />
+              <circle class="v" cx="255.1" cy="40.6" r="3.2" />
+              <circle class="v" cx="325.3" cy="172.2" r="3.2" />
+              <circle class="v" cx="255.1" cy="161.5" r="3.2" />
+              <circle class="v" cx="319.6" cy="26.8" r="3.2" />
+              <circle class="v" cx="229.8" cy="89.3" r="3.2" />
+              <circle class="v" cx="364.5" cy="86.2" r="3.2" />
+              <circle class="v" cx="319.6" cy="147.7" r="3.2" />
+              <circle class="v" cx="294.3" cy="75.5" r="3.2" />
+            </svg>
+          </div>
+          <small>離散幾何</small>
+          <h3>
+            十二球接觸構型
+            <span>↘</span>
+          </h3>
+          <p>當球心間距受到密堆積規則限制，十二個鄰球能形成哪些排列？</p>
+        </a>
+        <a class="project" href="#sw-md-fragment-analyzer">
+          <div class="plate">
+            <svg viewBox="0 0 320 166" aria-hidden="true">
+              <radialGradient id="g0" cx=".3" cy=".23" r=".78">
+                <stop stop-color="#fff" />
+                <stop offset=".58" stop-color="#b05331" />
+                <stop offset="1" stop-color="#201d19" />
+              </radialGradient>
+              <radialGradient id="g1" cx=".3" cy=".23" r=".78">
+                <stop stop-color="#fff" />
+                <stop offset=".58" stop-color="#344b52" />
+                <stop offset="1" stop-color="#201d19" />
+              </radialGradient>
+              <radialGradient id="g2" cx=".3" cy=".23" r=".78">
+                <stop stop-color="#fff" />
+                <stop offset=".58" stop-color="#dcac76" />
+                <stop offset="1" stop-color="#201d19" />
+              </radialGradient>
+              <path d="M45,98L84,65" stroke="#655c51" stroke-width="6" />
+              <path d="M84,65L130,90" stroke="#655c51" stroke-width="6" />
+              <path d="M130,90L171,61" stroke="#655c51" stroke-width="6" />
+              <path d="M171,61L195,88" stroke="#655c51" stroke-width="6" />
+              <path d="M84,65L81,25" stroke="#655c51" stroke-width="6" />
+              <path d="M84,65L84,111" stroke="#655c51" stroke-width="6" />
+              <path d="M130,90L132,134" stroke="#655c51" stroke-width="6" />
+              <path d="M130,90L129,50" stroke="#655c51" stroke-width="6" />
+              <path d="M247,102L277,76" stroke="#655c51" stroke-width="6" />
+              <path d="M247,102L263,137" stroke="#655c51" stroke-width="6" />
+              <path d="M195 88L247 102" stroke="#ac5637" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="45" cy="98" r="10" fill="url(#g2)" />
+              <circle cx="84" cy="65" r="19" fill="url(#g1)" />
+              <circle cx="130" cy="90" r="19" fill="url(#g1)" />
+              <circle cx="171" cy="61" r="17" fill="url(#g0)" />
+              <circle cx="195" cy="88" r="10" fill="url(#g2)" />
+              <circle cx="81" cy="25" r="10" fill="url(#g2)" />
+              <circle cx="84" cy="111" r="11" fill="url(#g2)" />
+              <circle cx="132" cy="134" r="10" fill="url(#g2)" />
+              <circle cx="129" cy="50" r="10" fill="url(#g2)" />
+              <circle cx="247" cy="102" r="17" fill="url(#g0)" />
+              <circle cx="277" cy="76" r="11" fill="url(#g2)" />
+              <circle cx="263" cy="137" r="11" fill="url(#g2)" />
+            </svg>
+          </div>
+          <small>分子模擬</small>
+          <h3>
+            MD Fragment Analyzer
+            <span>↘</span>
+          </h3>
+          <p>利用原子間距判定化學鍵，辨識分子動力學軌跡中的分子片段。</p>
+        </a>
       </div>
     </section>
 
-    <!-- 2. Recent -->
     <section class="section wrap" id="recent" aria-labelledby="recent-h">
       <h2 id="recent-h">近況</h2>
       <ul class="recent" role="list">
@@ -324,6 +642,27 @@
           </ul>
         </article>
       </div>
+    
+      <div class="chemistry">
+        <h3>化學研究圖解</h3>
+        <div class="triptych">
+          <a href="#pub-xh-pi">
+            <span class="graphic"><img src="/images/papers/dual-xh-pi.webp" alt="" /></span>
+            <b aria-hidden="true">↘</b>
+            雙重 XH–π 作用
+          </a>
+          <a href="#pub-hno3-hfip">
+            <span class="graphic"><img src="/images/papers/arene-nitration.webp" alt="" /></span>
+            <b aria-hidden="true">↘</b>
+            HFIP 中的芳香烴硝化反應
+          </a>
+          <a href="#pub-mpm">
+            <span class="graphic"><img src="/images/papers/mpm-method.webp" alt="" /></span>
+            <b aria-hidden="true">↘</b>
+            單體–聚合物–單體合成法
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- 4. Publications -->
@@ -344,12 +683,12 @@
             <button class="chip" type="button" data-filter="ai-science" data-area="ai-science" aria-pressed="false">AI for Science</button>
             <button class="chip" type="button" data-filter="geometry" data-area="geometry" aria-pressed="false">幾何</button>
             <button class="chip" type="button" data-filter="chemistry" data-area="chemistry" aria-pressed="false">化學</button>
+            <button class="chip" type="button" data-filter="other" data-area="other" aria-pressed="false">應用物理</button>
           </div>
           <p class="filter__status" role="status" aria-live="polite"></p>
         </div>
       </div>
 
-      <p class="filter-empty" hidden>此領域沒有著作。<button class="link-button" type="button" data-filter-reset>顯示所有領域</button></p>
 
       <div class="group" id="preprints" data-filter-group>
         <div class="group__head">
@@ -660,7 +999,6 @@
         <h2 id="patents-h">專利</h2>
         <p class="filter-note" hidden>領域：<strong data-filter-name></strong> <button class="link-button" type="button" data-filter-reset>顯示全部<span class="sr-only">領域</span></button></p>
       </div>
-      <p class="filter-empty" hidden>此領域沒有專利。<button class="link-button" type="button" data-filter-reset>顯示所有領域</button></p>
 
       <ol class="bib" role="list" data-filter-group>
         <li class="entry" id="patent-target-substance" data-area="semiconductor" data-n="1">
@@ -703,7 +1041,6 @@
         <h2 id="software-h">軟體與工具</h2>
         <p class="filter-note" hidden>領域：<strong data-filter-name></strong> <button class="link-button" type="button" data-filter-reset>顯示全部<span class="sr-only">領域</span></button></p>
       </div>
-      <p class="filter-empty" hidden>此領域沒有軟體。<button class="link-button" type="button" data-filter-reset>顯示所有領域</button></p>
 
       <ul class="cells" role="list" data-filter-group>
         <li class="cell entry tool" id="sw-mlip-hub" data-area="ai-science">
@@ -777,7 +1114,7 @@
           <li><span class="roles__title">主任工程師</span> <span class="roles__dates">2022 年 2 月 – 2026 年 1 月</span></li>
         </ul>
         <ul class="bullets" role="list">
-          <li>解決先進製程節點中複雜的材料問題，顯著提升 N3 製程良率。</li>
+          <li>透過材料工程與製程建模，協助提升先進製程良率。</li>
           <li>主導 CMP 製程創新與材料模擬，提升後段良率。</li>
           <li>將深度學習與資料驅動建模應用於晶圓廠的材料問題（AI for Science）。</li>
         </ul>
@@ -850,6 +1187,7 @@
   </main>
 
   <footer class="footer">
+    <p class="wrap disclaimer">本站內容為個人觀點，不代表雇主立場。</p>
     <div class="wrap footer__inner">
       <p>&copy; 2026 盧樂</p>
       <p>最後更新：<time datetime="2026-12">2026 年 12 月</time></p>
